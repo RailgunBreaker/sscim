@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>SSCIM — page not found</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>(function(){try{var t=localStorage.getItem('sscim-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
   /* A static file served by the host before any bundle loads, so it
@@ -27,6 +30,10 @@
     -webkit-font-smoothing:antialiased;
   }
   main{max-width:46ch}
+  /* The logo, inline: brandSvg() output from src/ui/brand.js, checked by
+     brand.test.js. It takes the text colour, so it follows the theme. */
+  .brand{display:inline-block;color:var(--ink);margin-bottom:28px}
+  .brand svg{display:block}
   h1{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
   p{color:var(--ink-2);line-height:1.6;font-size:14px;margin:0 0 16px}
   code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;background:var(--sunken);border:1px solid var(--rule);padding:1px 5px;border-radius:4px}
@@ -37,6 +44,7 @@
 </head>
 <body>
 <main>
+  <a class="brand" href="/index.html" aria-label="SSCIM home"><svg class="brand-logo" viewBox="0 0 102.6 32" width="83.362" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="butt"><path d="M14.4 28.9A13 13 0 1 1 17.6 28.9L16 26.8Z" stroke-width="2.4"/><path d="M20.5 9H14L11.5 11.5V13L14 15.5H18L20.5 18V19.5L18 22H11.5" stroke-width="2.4"/><circle cx="20.5" cy="9" r="2.2" fill="currentColor" stroke="none"/><circle cx="11.5" cy="22" r="2.8" fill="var(--accent, #7FA3D8)" stroke="none"/><path transform="translate(41 8)" d="M11 1.2H3.4L1.2 3.4V5.8L3.4 8H7.6L9.8 10.2V12.6L7.6 14.8H0"/><path transform="translate(55.2 8)" d="M11 1.2H3.4L1.2 3.4V5.8L3.4 8H7.6L9.8 10.2V12.6L7.6 14.8H0"/><path transform="translate(69.4 8)" d="M11 1.2H3.4L1.2 3.4V12.6L3.4 14.8H11"/><path transform="translate(83 8)" d="M1.2 0V16"/><path transform="translate(89 8)" d="M1.2 0V16M12.4 0V16M1.2 1.2L6.8 6.8L12.4 1.2"/></svg></a>
   <h1 id="title">Page not found</h1>
   <p id="body">That address does not exist on this site.</p>
   <nav>

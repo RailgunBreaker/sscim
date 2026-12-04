@@ -329,9 +329,8 @@ a.card:hover,.card-link:hover{text-decoration:none;border-color:var(--accent-dim
 .site-head .bar{display:flex;align-items:center;gap:var(--s4);min-height:var(--head-h)}
 .brand{display:flex;align-items:center;gap:var(--s3);flex-shrink:0;text-decoration:none;color:var(--ink)}
 .brand:hover{text-decoration:none}
-.brand img{display:block;width:84px;height:auto}
+.brand .brand-logo{display:block;width:auto;height:26px;color:var(--ink)}
 .brand .brand-sub{font-size:var(--t-meta);color:var(--ink-3);padding-left:var(--s3);border-left:1px solid var(--rule);line-height:1.3;max-width:16ch}
-:root:not([data-theme="light"]) .brand img{filter:grayscale(1) brightness(0) invert(1)}
 
 .site-nav{display:flex;align-items:center;gap:2px}
 .site-nav a.nav-link{
@@ -379,7 +378,7 @@ a.card:hover,.card-link:hover{text-decoration:none;border-color:var(--accent-dim
   .site-nav a.nav-link{min-height:44px;font-size:var(--t-body)}
 }
 @media(max-width:640px){
-  .brand img{width:72px}
+  .brand .brand-logo{height:22px}
   .head-tools .btn-primary .label-long{display:none}
 }
 
@@ -473,8 +472,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var
 export const FOOT_CSS = `
 .site-foot{border-top:1px solid var(--rule);margin-top:var(--s8);padding:var(--s7) 0 var(--s6);background:var(--sunken)}
 .site-foot .foot-grid{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1.1fr) minmax(0,3fr)}
-.site-foot .foot-brand img{display:block;width:84px;height:auto;margin-bottom:var(--s3)}
-:root:not([data-theme="light"]) .site-foot .foot-brand img{filter:grayscale(1) brightness(0) invert(1)}
+.site-foot .foot-brand .brand-logo{display:block;width:auto;height:26px;margin-bottom:var(--s3);color:var(--ink)}
 .site-foot .foot-brand p{font-size:var(--t-small);color:var(--ink-2);line-height:1.6;max-width:30ch}
 .site-foot .foot-brand .badge{margin-top:var(--s3)}
 .site-foot h2{font-size:var(--t-meta);font-weight:650;color:var(--ink);margin-bottom:var(--s3);letter-spacing:.02em}

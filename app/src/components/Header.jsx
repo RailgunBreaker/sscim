@@ -8,6 +8,7 @@ import { MODEL_VERSION } from '../engine/registry.js';
 import SearchBox from './SearchBox.jsx';
 import Icon from '../ui/Icon.jsx';
 import Freshness from './Freshness.jsx';
+import BrandLogo from '../ui/BrandLogo.jsx';
 
 /* The header used to carry, in order: the logo, a build label reading
    "v4 · OSM MAP · COMPANY SPREAD", the full product name, three unlabelled
@@ -81,14 +82,9 @@ export default function Header({
       <a
         href="index.html"
         aria-label="SSCIM home"
-        style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}
+        style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0, color: C.text }}
       >
-        <img
-          src="sscim-logo.png"
-          alt="SSCIM"
-          className="dash-logo"
-          style={{ display: 'block', width: 84, height: 'auto', filter: 'grayscale(1) brightness(0) invert(1)' }}
-        />
+        <BrandLogo className="brand-logo dash-logo" height={26} accent={C.accent} />
       </a>
 
       {/* One status, not seven fields: the dataset date and how stale it is,

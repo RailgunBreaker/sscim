@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../ui/Icon.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
+import BrandLogo from '../ui/BrandLogo.jsx';
 import { NAV } from './siteNav.js';
 
 /* ====================================================================
@@ -41,7 +42,7 @@ export default function SiteHeader({
     <header className="site-head" data-open={open} ref={ref}>
       <div className="shell bar">
         <a className="brand" href="index.html" aria-label="SSCIM home">
-          <img src="sscim-logo.png" alt="SSCIM" />
+          <BrandLogo height={26} />
           {subtitle && <span className="brand-sub">{subtitle}</span>}
         </a>
 

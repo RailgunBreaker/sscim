@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="app/public/sscim-logo-dark.svg" />
+  <img src="app/public/sscim-logo.svg" alt="SSCIM" width="240" />
+</picture>
+
 # SSCIM — Semiconductor Supply Chain Intelligence Map
 
 Restored to the September 4 research structure on October 14, 2026, with a

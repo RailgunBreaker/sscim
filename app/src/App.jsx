@@ -75,7 +75,7 @@ const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + SHELL_CSS + `
   @media (max-width: 1080px) { .dash-actions { flex-wrap: wrap; } }
   @media (max-width: 640px) {
     .dash-head { gap: 8px !important; padding: 10px 12px !important; }
-    .dash-logo { width: 64px !important; }
+    .dash-logo { width: auto !important; height: 22px !important; }
     .dash-actions { flex-basis: 100%; margin-left: 0 !important; gap: 6px !important; }
     .dash-search-wrap { flex: 1 1 140px !important; min-width: 0 !important; }
     .dash-break { display: block; flex-basis: 100%; height: 0; }

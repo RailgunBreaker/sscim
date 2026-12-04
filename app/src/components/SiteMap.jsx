@@ -1,4 +1,5 @@
 import { SITE_SECTIONS, SITE_MAP_FOOTNOTE } from './siteMapLinks.js';
+import BrandLogo from '../ui/BrandLogo.jsx';
 
 /* ====================================================================
    SiteMap — every page of the project, at the bottom of every page.
@@ -20,7 +21,7 @@ export default function SiteMap({ current, prefix = '' }) {
       <nav className="shell" aria-label="Site map">
         <div className="foot-grid">
           <div className="foot-brand">
-            <img src={`${prefix}sscim-logo.png`} alt="SSCIM" width="84" />
+            <BrandLogo height={26} title="SSCIM" />
             <p>Trace how a disruption moves through the semiconductor supply chain — with the arithmetic shown.</p>
             <span className="badge"><span className="dot" aria-hidden="true" />Research prototype · not investment advice</span>
           </div>
