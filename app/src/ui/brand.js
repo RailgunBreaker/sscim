@@ -1,166 +1,318 @@
 /* ====================================================================
-   brand.js — the SSCIM mark and wordmark, as geometry.
+   brand.js — the SSCIM logo, as geometry.
 
-   WHY IT CHANGED. The old logo was a raster PNG: a chip outline with pins,
-   a globe inside it, and five network nodes in teal and orange. Three
-   things were wrong with it.
-   - Teal and orange are this palette's `green` and `amber` hues, so the
-     logo carried the risk-state colours in exactly the place the palette
-     rule in theme.js keeps them out of: "the only saturated colours on
-     screen are risk".
-   - It was a fixed bitmap. Every dark surface had to run it through
-     `filter: grayscale(1) brightness(0) invert(1)`, and at favicon size the
-     pins, globe and nodes merged into a blot. No page had a favicon at all.
-   - Its canvas was about two-thirds white space, so every placement sized
-     it by guesswork (84px wide to get a 23px-tall glyph).
+   THE ARTWORK. The logo is brand/sscim-logo-artwork.png (2172 x 724 px):
+   a chip at the centre of a ring of six company nodes. Every node links
+   to its two neighbours on the ring and to one pin of the chip. Two nodes
+   and the chip's core are blue. To its right is the name "SSCIM" with
+   "SEMICONDUCTOR SUPPLY CHAIN INTELLIGENCE MAP" set under it.
 
-   WHAT IT IS NOW. One construction, drawn with one stroke weight:
-   - The mark is a wafer: a ring with the orientation notch at the bottom,
-     which is what a silicon wafer looks like and nothing else does.
-   - Across the wafer runs a routed trace in 45-degree steps, the way a
-     package or board routes a signal. It bends into an S, for supply.
-   - The trace runs between two nodes: a supplier where it starts and the
-     company it reaches. Only the second is coloured, in the interface
-     accent: the logo shows a chain traced to the point where a shock
-     lands. (A third node at the S's midpoint was tried and dropped: at
-     any size it read as a bulge in the trace, not as a node.)
-   - The wordmark is built from the same strokes and the same chamfered
-     corners, so mark and name read as one object at any size.
+   WHY IT IS REDRAWN. A bitmap cannot take the text colour of the page it
+   sits on, so a dark surface would need a second image or a CSS filter.
+   It also blurs when scaled. So the mark is redrawn here from coordinates
+   measured on the artwork, and the lettering is traced from it by
+   scripts/trace-brand.mjs into brandArtwork.js. The measurements:
+   - Node centres, from the artwork's six filled circles: the side nodes
+     sit 209-212 px either side of the centre line and 98 px above or
+     below the centre; the top and bottom nodes 207-209 px above and below
+     it. The radius is 37.5 px. One unit here is 210.45 / 42.5 px, so the
+     mark fills a 100-unit square: side nodes at x = 7.5 and 92.5, y = 30
+     and 70; top and bottom at y = 8 and 92; radius 7.5.
+   - Links are 18 px wide in the artwork: 3.6 units.
+   - The chip body is 176 px square with 25 px corners (36 units, 5); the
+     window in it 107 px (22 units, 3); the core 74 px (15 units, 1.8).
+     Each side has three pins, 20 px wide, 29 px long and 44 px apart (4,
+     6 and 9 units). The chip sits 1 unit low and right of the ring's
+     centre in the artwork; it is centred here.
+   - The artwork is not consistent about where links meet nodes: some
+     touch, some stop short by up to 13 px. Here every link stops 1.2
+     units short of the node it reaches, with an end that follows the
+     node's curve. Links to the chip end flush with the tip of a pin.
 
-   Everything except the end node is `currentColor`, so the logo takes the
-   text colour of wherever it sits, in either theme, with no filter. The
-   path data below is the single source: the React component
+   Colours, sampled from the artwork's flat interiors: ink #1A2023, links
+   #5C6980, blue #345883. In the interface the ink is `currentColor`, so
+   the logo takes the text colour of wherever it sits, and the blue is
+   the interface accent, so it follows the theme. The links keep the
+   artwork's slate, which reads on light and dark surfaces alike.
+
+   The path data below is the single source: the React component
    (BrandLogo.jsx), the static documentation generator and the files in
    public/ (written by scripts/build-brand.mjs) all draw from it, and a
    test fails if a public file drifts from what this module would write.
    ==================================================================== */
+import { NAME, TAGLINE } from './brandArtwork.js';
 
-/* The one stroke weight, in mark units (the mark is a 32-unit square). */
-export const STROKE = 2.4;
+export { NAME, TAGLINE };
 
-/* The accent the end node takes on each surface. The values are theme.js's
-   accent (dark surfaces) and the light theme's accent in ui/css.js. */
+/* The colours each surface uses. `light` is the artwork's own; `dark`
+   swaps the ink for theme.js's text colour and the blue for its accent. */
 export const BRAND_COLORS = {
-  dark: { ink: '#E8EAEC', accent: '#7FA3D8', tile: '#15181B' },
-  light: { ink: '#1C1F23', accent: '#2C5B96', tile: '#FFFFFF' },
+  light: { ink: '#1A2023', link: '#5C6980', accent: '#345883', tile: '#FFFFFF' },
+  dark: { ink: '#E8EAEC', link: '#5C6980', accent: '#7FA3D8', tile: '#15181B' },
 };
 
-/* ---- the mark, in a 32 x 32 box ---------------------------------- */
+/* ---- the mark, in a 100 x 100 box ---------------------------------- */
 
-/* The wafer: a ring of radius 13 about (16,16), opened at the bottom for
-   the notch, a V 3.2 units wide and about 2.1 deep. The notch's end points are
-   where x = 16 +/- 1.6 meets the circle: y = 16 + sqrt(13^2 - 1.6^2). */
-const R = 13;
-const NOTCH_HALF = 1.6;
-const NOTCH_Y = +(16 + Math.sqrt(R * R - NOTCH_HALF * NOTCH_HALF)).toFixed(2);
-export const WAFER_PATH = `M${16 - NOTCH_HALF} ${NOTCH_Y}A${R} ${R} 0 1 1 ${16 + NOTCH_HALF} ${NOTCH_Y}L16 26.8Z`;
+/* The artwork's proportions, as measured above. */
+export const MARK_SPEC = {
+  nodeR: 7.5,
+  linkWidth: 3.6,
+  linkGap: 1.2,
+  spread: 1,
+  chip: {
+    size: 36, radius: 5,
+    window: 22, windowRadius: 3,
+    core: 15, coreRadius: 1.8,
+    pins: { width: 4, length: 6 }, pitch: 9,
+  },
+};
 
-/* The trace: an S with chamfered corners, 9 units wide and 13 tall,
-   centred half a unit above the ring's centre so it sits optically
-   centred over the notch. Each node clears the ring's inner edge (radius
-   13 - 1.2 = 11.8) by more than a unit; a test checks that. */
+/* The favicon's. At 16 px a unit of the mark is a sixth of a pixel, so the
+   pins, the window and the gaps would blur into grey. The icon keeps the
+   six nodes, the ring, the spokes and the blue core, and drops the rest:
+   bigger nodes pulled slightly in, links twice as thick, a solid chip. */
+export const ICON_SPEC = {
+  nodeR: 10,
+  linkWidth: 7,
+  linkGap: 0,
+  spread: 0.94,
+  chip: {
+    size: 40, radius: 6,
+    window: 0, windowRadius: 0,
+    core: 18, coreRadius: 2.5,
+    pins: null, pitch: 10,
+  },
+};
+
+const C = 50;
+
+/* The six nodes at the artwork's spread. `side` and `slot` name the pin a
+   node links to: the middle pin for the top and bottom nodes, the outer
+   pin on the near side for the others. */
 export const NODES = [
-  { x: 20.5, y: 9, r: 2.2, role: 'supplier' },
-  { x: 11.5, y: 22, r: 2.8, role: 'reached' },
+  { id: 'top', x: 50, y: 8, tone: 'ink', side: 'top', slot: 0 },
+  { id: 'upper-left', x: 7.5, y: 30, tone: 'ink', side: 'left', slot: -1 },
+  { id: 'upper-right', x: 92.5, y: 30, tone: 'ink', side: 'right', slot: -1 },
+  { id: 'lower-left', x: 7.5, y: 70, tone: 'accent', side: 'left', slot: 1 },
+  { id: 'lower-right', x: 92.5, y: 70, tone: 'accent', side: 'right', slot: 1 },
+  { id: 'bottom', x: 50, y: 92, tone: 'ink', side: 'bottom', slot: 0 },
 ];
-export const TRACE_PATH = 'M20.5 9H14L11.5 11.5V13L14 15.5H18L20.5 18V19.5L18 22H11.5';
 
-/* ---- the wordmark, cap height 16 ---------------------------------- */
+/* The ring: each node to its neighbours. */
+export const RING = [
+  ['top', 'upper-left'], ['top', 'upper-right'],
+  ['upper-left', 'lower-left'], ['upper-right', 'lower-right'],
+  ['lower-left', 'bottom'], ['lower-right', 'bottom'],
+];
 
-/* Each letter is drawn with its left edge at x = 0 and its stroke centred
-   1.2 units (half the stroke) inside its outline, so terminals sit flush
-   with the cap height and the baseline. Widths are the outline widths. */
-const S = 'M11 1.2H3.4L1.2 3.4V5.8L3.4 8H7.6L9.8 10.2V12.6L7.6 14.8H0';
-const LETTERS = {
-  S: { d: S, width: 11 },
-  C: { d: 'M11 1.2H3.4L1.2 3.4V12.6L3.4 14.8H11', width: 11 },
-  I: { d: 'M1.2 0V16', width: 2.4 },
-  M: { d: 'M1.2 0V16M12.4 0V16M1.2 1.2L6.8 6.8L12.4 1.2', width: 13.6 },
-};
-/* Spacing set by eye for each pair, not one tracking value: the open side
-   of the C needs less space after it, and two straight stems (I then M)
-   need more between them than two S curves do. */
-const WORD = [['S', 0], ['S', 3.2], ['C', 3.2], ['I', 2.6], ['M', 3.6]];
+const f = (n) => +n.toFixed(3);
+const pt = (p) => `${f(p.x)} ${f(p.y)}`;
 
-export const WORDMARK = (() => {
-  let x = 0;
-  const letters = WORD.map(([ch, gap], i) => {
-    if (i > 0) x += gap;
-    const at = { ch, x: +x.toFixed(2), d: LETTERS[ch].d };
-    x += LETTERS[ch].width;
-    return at;
+function circle(x, y, r) {
+  return `M${f(x - r)} ${f(y)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+}
+
+const rect = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}Z`;
+
+/* A rounded rectangle, clockwise; `ccw` reverses it, to cut a hole. */
+function roundRect(x, y, w, h, r, ccw = false) {
+  if (!ccw) {
+    return `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}`
+      + `A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}`
+      + `V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`;
+  }
+  return `M${f(x + r)} ${f(y)}A${r} ${r} 0 0 0 ${f(x)} ${f(y + r)}V${f(y + h - r)}`
+    + `A${r} ${r} 0 0 0 ${f(x + r)} ${f(y + h)}H${f(x + w - r)}A${r} ${r} 0 0 0 ${f(x + w)} ${f(y + h - r)}`
+    + `V${f(y + r)}A${r} ${r} 0 0 0 ${f(x + w - r)} ${f(y)}Z`;
+}
+
+/* One link as a filled outline, from node `a` to `b`. Where `b` is a node,
+   the link stops `gap` short of each node's edge, with an end that follows
+   the node's curve. Where `b` is a line on the chip (`b.axis` is the
+   coordinate it fixes), the link is cut flush along it. */
+function link(a, b, { width, gap, nodeR }) {
+  const to = b.axis ? b.toward : b;
+  const len = Math.hypot(to.x - a.x, to.y - a.y);
+  const u = { x: (to.x - a.x) / len, y: (to.y - a.y) / len };
+  const n = { x: -u.y, y: u.x };
+  const h = width / 2;
+  const R = nodeR + gap;
+  const t = Math.sqrt(R * R - h * h);
+  const edge = (s) => ({ x: n.x * h * s, y: n.y * h * s });
+  const atNode = (c, s, dir) => ({ x: c.x + edge(s).x + u.x * t * dir, y: c.y + edge(s).y + u.y * t * dir });
+  const atLine = (s) => {
+    const o = edge(s);
+    const k = b.axis;
+    const along = (b.at - a[k] - o[k]) / u[k];
+    return { x: a.x + o.x + u.x * along, y: a.y + o.y + u.y * along };
+  };
+  const arc = (c, p, q) => {
+    const cross = (p.x - c.x) * (q.y - c.y) - (p.y - c.y) * (q.x - c.x);
+    return `A${f(R)} ${f(R)} 0 0 ${cross > 0 ? 1 : 0} ${pt(q)}`;
+  };
+  const p1 = atNode(a, 1, 1);
+  const p4 = atNode(a, -1, 1);
+  const p2 = b.axis ? atLine(1) : atNode(b, 1, -1);
+  const p3 = b.axis ? atLine(-1) : atNode(b, -1, -1);
+  return `M${pt(p1)}L${pt(p2)}${b.axis ? `L${pt(p3)}` : arc(b, p2, p3)}L${pt(p4)}${arc(a, p4, p1)}Z`;
+}
+
+/* The mark's three filled paths, one per colour role, for a spec:
+   `link` (the ring and the spokes), `ink` (the chip and the ink nodes) and
+   `accent` (the blue nodes and the chip's core). */
+export function markPaths(spec = MARK_SPEC) {
+  const { chip } = spec;
+  const body = chip.size / 2;
+  const reach = body + (chip.pins ? chip.pins.length : 0);
+  const nodes = NODES.map((nd) => ({ ...nd, x: C + (nd.x - C) * spec.spread, y: C + (nd.y - C) * spec.spread }));
+  const byId = Object.fromEntries(nodes.map((nd) => [nd.id, nd]));
+  const opts = { width: spec.linkWidth, gap: spec.linkGap, nodeR: spec.nodeR };
+
+  /* A spoke runs from its node to the tip of its pin, or, on a chip with
+     no pins, half a unit into the body, which is drawn over it. */
+  const spoke = (nd) => {
+    const stop = chip.pins ? reach : body - 0.5;
+    const o = nd.slot * chip.pitch;
+    if (nd.side === 'top') return { axis: 'y', at: C - stop, toward: { x: C, y: C - stop } };
+    if (nd.side === 'bottom') return { axis: 'y', at: C + stop, toward: { x: C, y: C + stop } };
+    const x = nd.side === 'left' ? C - stop : C + stop;
+    return { axis: 'x', at: x, toward: { x, y: C + o } };
+  };
+
+  const linkPath = [
+    ...RING.map(([a, b]) => link(byId[a], byId[b], opts)),
+    ...nodes.map((nd) => link(nd, spoke(nd), opts)),
+  ].join('');
+
+  /* The pins reach 1 unit into the body so they join it without a seam.
+     The path is filled with the nonzero rule, which keeps that overlap
+     solid while the window, drawn the other way round, stays open. */
+  const pins = !chip.pins ? [] : [-chip.pitch, 0, chip.pitch].flatMap((o) => {
+    const w = chip.pins.width, l = chip.pins.length + 1;
+    return [
+      rect(C + o - w / 2, C - reach, w, l),
+      rect(C + o - w / 2, C + body - 1, w, l),
+      rect(C - reach, C + o - w / 2, l, w),
+      rect(C + body - 1, C + o - w / 2, l, w),
+    ];
   });
-  return { letters, width: +x.toFixed(2), height: 16 };
-})();
+  const inkPath = [
+    roundRect(C - body, C - body, chip.size, chip.size, chip.radius),
+    ...(chip.window ? [roundRect(C - chip.window / 2, C - chip.window / 2, chip.window, chip.window, chip.windowRadius, true)] : []),
+    ...pins,
+    ...nodes.filter((nd) => nd.tone === 'ink').map((nd) => circle(nd.x, nd.y, spec.nodeR)),
+  ].join('');
 
-/* ---- the lockup ---------------------------------------------------- */
+  const accentPath = [
+    roundRect(C - chip.core / 2, C - chip.core / 2, chip.core, chip.core, chip.coreRadius),
+    ...nodes.filter((nd) => nd.tone === 'accent').map((nd) => circle(nd.x, nd.y, spec.nodeR)),
+  ].join('');
 
-/* Mark, a gap of 9, then the wordmark centred on the mark's height. */
-export const LOCKUP = {
-  gap: 9,
-  wordX: 32 + 9,
-  wordY: (32 - WORDMARK.height) / 2,
-  width: +(32 + 9 + WORDMARK.width).toFixed(2),
-  height: 32,
+  return { link: linkPath, ink: inkPath, accent: accentPath };
+}
+
+export const MARK = markPaths(MARK_SPEC);
+export const ICON_MARK = markPaths(ICON_SPEC);
+
+/* ---- the lockups ---------------------------------------------------- */
+
+/* `lockup`: the mark and the name, centred on the mark's middle. This is
+   the one the interface uses; at header size the line under the name
+   would be under 2 px tall.
+   `full`: mark, name and the line under it, placed as in the artwork.
+   `mark`: the mark alone.
+   `icon`: the favicon's bolder mark alone, for anything under 24 px. */
+export const LAYOUTS = {
+  mark: { width: 100, height: 100, name: null, tagline: null },
+  icon: { width: 100, height: 100, name: null, tagline: null },
+  lockup: {
+    width: f(NAME.box.x + NAME.box.width),
+    height: 100,
+    name: { x: NAME.box.x, y: f(50 - NAME.box.height / 2) },
+    tagline: null,
+  },
+  full: {
+    width: f(Math.max(NAME.box.x + NAME.box.width, TAGLINE.box.x + TAGLINE.box.width)),
+    height: 100,
+    name: { x: NAME.box.x, y: NAME.box.y },
+    tagline: { x: TAGLINE.box.x, y: TAGLINE.box.y },
+  },
+};
+
+/* The shapes of one variant, in drawing order, with the colour role each
+   takes. Both renderers (brandSvg below and BrandLogo.jsx) draw these. */
+export function brandShapes(variant = 'lockup') {
+  const layout = LAYOUTS[variant];
+  if (!layout) throw new Error(`unknown logo variant: ${variant}`);
+  const mark = variant === 'icon' ? ICON_MARK : MARK;
+  const shapes = [
+    { role: 'link', d: mark.link },
+    { role: 'ink', d: mark.ink },
+    { role: 'accent', d: mark.accent },
+  ];
+  if (layout.name) shapes.push({ role: 'ink', d: NAME.d, at: layout.name, evenOdd: true });
+  if (layout.tagline) shapes.push({ role: 'ink', d: TAGLINE.d, at: layout.tagline, evenOdd: true });
+  return shapes;
+}
+
+/* The defaults the interface uses: ink from the surrounding text, the
+   blue from the theme's accent. */
+export const DEFAULT_TONES = {
+  ink: 'currentColor',
+  link: BRAND_COLORS.light.link,
+  accent: 'var(--accent, #7FA3D8)',
 };
 
 /* ---- markup --------------------------------------------------------- */
 
-const fmt = (n) => +n.toFixed(3);
-
-/* The mark's elements, for an SVG already set up with stroke attributes. */
-function markBody({ accent, ink = 'currentColor', stroke = STROKE }) {
-  const nodes = NODES.map((n) =>
-    `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.role === 'reached' ? accent : ink}" stroke="none"/>`).join('');
-  return `<path d="${WAFER_PATH}" stroke-width="${stroke}"/><path d="${TRACE_PATH}" stroke-width="${stroke}"/>${nodes}`;
+function shapesMarkup(variant, tones) {
+  return brandShapes(variant).map((s) => {
+    const move = s.at ? ` transform="translate(${s.at.x} ${s.at.y})"` : '';
+    const rule = s.evenOdd ? ' fill-rule="evenodd"' : '';
+    return `<path${move}${rule} fill="${tones[s.role]}" d="${s.d}"/>`;
+  }).join('');
 }
 
-function wordBody(dx, dy) {
-  return WORDMARK.letters
-    .map((l) => `<path transform="translate(${fmt(dx + l.x)} ${fmt(dy)})" d="${l.d}"/>`)
-    .join('');
-}
-
-/* An SVG string. `variant` is 'lockup' (mark and name) or 'mark'.
-   `title` makes it a labelled image; without one it is decoration, for
-   use inside a link or control that carries its own accessible name. */
+/* An SVG string. `variant` is 'lockup', 'full', 'mark' or 'icon'. `title` makes it
+   a labelled image; without one it is decoration, for use inside a link or
+   control that carries its own accessible name. */
 export function brandSvg({
-  variant = 'lockup', height = 32, ink = 'currentColor', accent = 'var(--accent, #7FA3D8)',
-  title = null, className = 'brand-logo', standalone = false,
+  variant = 'lockup', height = 32, ink = DEFAULT_TONES.ink, link: linkTone = DEFAULT_TONES.link,
+  accent = DEFAULT_TONES.accent, title = null, className = 'brand-logo', standalone = false,
 } = {}) {
-  const w = variant === 'mark' ? 32 : LOCKUP.width;
-  const width = fmt((height * w) / 32);
+  const { width: w, height: h } = LAYOUTS[variant];
+  const width = f((height * w) / h);
   const a11y = title ? `role="img" aria-label="${title}"` : 'aria-hidden="true" focusable="false"';
   const ns = standalone ? ' xmlns="http://www.w3.org/2000/svg"' : '';
   const cls = className ? ` class="${className}"` : '';
-  const body = markBody({ accent, ink }) + (variant === 'mark' ? '' : wordBody(LOCKUP.wordX, LOCKUP.wordY));
-  return `<svg${ns}${cls} viewBox="0 0 ${w} 32" width="${width}" height="${height}" ${a11y}`
-    + ` fill="none" stroke="${ink}" stroke-width="${STROKE}" stroke-linejoin="miter" stroke-linecap="butt">`
-    + `${title ? `<title>${title}</title>` : ''}${body}</svg>`;
+  return `<svg${ns}${cls} viewBox="0 0 ${w} ${h}" width="${width}" height="${height}" ${a11y}>`
+    + `${title ? `<title>${title}</title>` : ''}${shapesMarkup(variant, { ink, link: linkTone, accent })}</svg>`;
 }
 
-/* The favicon and app icon: the mark on a rounded graphite tile, so it
-   holds up on a light tab strip and a dark one alike. `inset` is the
-   share of the tile the mark's 32-unit box occupies; the app icon uses
-   a smaller one because the platform rounds and crops its corners. */
-export function appIconSvg({ inset = 0.86, radius = 7.5, stroke = 2.8 } = {}) {
-  const { ink, accent, tile } = BRAND_COLORS.dark;
-  const s = fmt(inset);
-  const t = fmt(16 - 16 * inset);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">`
-    + `<rect width="32" height="32" rx="${radius}" fill="${tile}"/>`
-    + `<g transform="translate(${t} ${t}) scale(${s})" fill="none" stroke="${ink}" stroke-linejoin="miter" stroke-linecap="butt">`
-    + `${markBody({ accent, ink, stroke })}</g></svg>`;
+/* The favicon and app icon: the mark on a white rounded tile, in the
+   artwork's own colours, so it reads on a light tab strip and a dark one
+   alike. `inset` is the share of the tile the mark's square occupies.
+   The favicon (`small`) draws the bolder ICON_SPEC mark; the home-screen
+   icon, shown at 60 px and up, draws the full one, with a smaller inset
+   and square corners because the platform rounds and crops them itself. */
+export function appIconSvg({ small = true, inset = small ? 0.92 : 0.8, radius = small ? 20 : 0 } = {}) {
+  const { ink, link: linkTone, accent, tile } = BRAND_COLORS.light;
+  const t = f(50 - 50 * inset);
+  const tileShape = radius ? `<rect width="100" height="100" rx="${radius}" fill="${tile}"/>` : `<rect width="100" height="100" fill="${tile}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${tileShape}`
+    + `<g transform="translate(${t} ${t}) scale(${f(inset)})">`
+    + `${shapesMarkup(small ? 'icon' : 'mark', { ink, link: linkTone, accent })}</g></svg>`;
 }
 
 /* The files scripts/build-brand.mjs writes into public/, keyed by name.
    Standalone files cannot inherit a text colour, so each names its ink. */
 export function brandFiles() {
   const { dark, light } = BRAND_COLORS;
+  const file = { title: 'SSCIM', className: null, standalone: true };
   return {
     'favicon.svg': appIconSvg(),
-    'sscim-mark.svg': brandSvg({ variant: 'mark', ink: light.ink, accent: light.accent, title: 'SSCIM', className: null, standalone: true }),
-    'sscim-logo.svg': brandSvg({ ink: light.ink, accent: light.accent, title: 'SSCIM', className: null, standalone: true, height: 64 }),
-    'sscim-logo-dark.svg': brandSvg({ ink: dark.ink, accent: dark.accent, title: 'SSCIM', className: null, standalone: true, height: 64 }),
+    'sscim-mark.svg': brandSvg({ ...file, variant: 'mark', ...light, height: 100 }),
+    'sscim-logo.svg': brandSvg({ ...file, variant: 'full', ...light, height: 120 }),
+    'sscim-logo-dark.svg': brandSvg({ ...file, variant: 'full', ...dark, height: 120 }),
   };
 }

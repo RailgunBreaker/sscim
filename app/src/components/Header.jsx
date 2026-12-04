@@ -84,7 +84,7 @@ export default function Header({
         aria-label="SSCIM home"
         style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0, color: C.text }}
       >
-        <BrandLogo className="brand-logo dash-logo" height={26} accent={C.accent} />
+        <BrandLogo className="brand-logo dash-logo" height={30} accent={C.accent} />
       </a>
 
       {/* One status, not seven fields: the dataset date and how stale it is,

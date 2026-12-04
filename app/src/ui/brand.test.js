@@ -1,13 +1,14 @@
-/* The logo has one source, src/ui/brand.js. These tests fail when a copy
-   of it drifts, when a page loses its icon links, or when the geometry
-   stops holding together. */
+/* The logo has one source, src/ui/brand.js, which redraws the artwork in
+   brand/ and draws its lettering from the trace in brandArtwork.js. These
+   tests fail when a copy of it drifts, when a page loses its icon links,
+   or when the geometry stops holding together. */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import {
-  brandFiles, brandSvg, appIconSvg, STROKE, NODES, TRACE_PATH, WORDMARK, LOCKUP, BRAND_COLORS,
+  brandFiles, brandSvg, appIconSvg, NODES, MARK, MARK_SPEC, ICON_SPEC, LAYOUTS, NAME, TAGLINE, BRAND_COLORS,
 } from './brand.js';
 import BrandLogo from './BrandLogo.jsx';
 
@@ -42,7 +43,7 @@ describe('the committed logo files', () => {
   /* The 404 page is a static file served before any bundle loads, so it
      carries the logo inline rather than importing it. */
   it('is inlined verbatim on the 404 page', () => {
-    expect(read('public/404.html').toString('utf8')).toContain(brandSvg({ height: 26 }));
+    expect(read('public/404.html').toString('utf8')).toContain(brandSvg({ height: 32 }));
   });
 });
 
@@ -85,43 +86,87 @@ describe('every page carries the icon links', () => {
 });
 
 describe('the geometry', () => {
-  /* The ring's inner edge is at radius 13 minus half the stroke. */
-  const inner = 13 - STROKE / 2;
+  const node = (spec, nd) => ({ x: 50 + (nd.x - 50) * spec.spread, y: 50 + (nd.y - 50) * spec.spread, r: spec.nodeR });
 
-  it('keeps every node inside the wafer with clear space', () => {
-    for (const n of NODES) {
-      const reach = Math.hypot(n.x - 16, n.y - 16) + n.r;
-      expect(inner - reach, n.role).toBeGreaterThan(1);
+  it.each([['mark', MARK_SPEC], ['icon', ICON_SPEC]])('keeps every %s node inside the 100-unit square', (_, spec) => {
+    for (const nd of NODES.map((n) => node(spec, n))) {
+      expect(nd.x - nd.r).toBeGreaterThanOrEqual(-1e-9);
+      expect(nd.x + nd.r).toBeLessThanOrEqual(100 + 1e-9);
+      expect(nd.y - nd.r).toBeGreaterThanOrEqual(-1e-9);
+      expect(nd.y + nd.r).toBeLessThanOrEqual(100 + 1e-9);
     }
   });
 
-  it('keeps the trace inside the wafer', () => {
-    /* Every absolute coordinate in the trace lies within the 32-unit box's
-       inner square (x and y between 9 and 23), which sits inside the ring. */
-    const nums = TRACE_PATH.match(/-?\d+(\.\d+)?/g).map(Number);
-    for (const v of nums) expect(v > 9 - 1e-9 && v < 23 + 1e-9, String(v)).toBe(true);
-    expect(Math.hypot(23 - 16, 23 - 16) + STROKE / 2).toBeLessThan(inner);
+  it.each([['mark', MARK_SPEC], ['icon', ICON_SPEC]])('keeps the %s chip, pins included, clear of every node', (_, spec) => {
+    const reach = spec.chip.size / 2 + (spec.chip.pins ? spec.chip.pins.length : 0);
+    for (const nd of NODES.map((n) => node(spec, n))) {
+      /* Distance from the node's centre to the square the pins reach. */
+      const dx = Math.max(Math.abs(nd.x - 50) - reach, 0);
+      const dy = Math.max(Math.abs(nd.y - 50) - reach, 0);
+      expect(Math.hypot(dx, dy) - nd.r).toBeGreaterThan(spec.linkGap + 1);
+    }
   });
 
-  it('colours one node only, with the accent', () => {
-    expect(NODES.filter((n) => n.role === 'reached')).toHaveLength(1);
+  it("ends each spoke on the tip of a pin, within the pin's width", () => {
+    /* The six spokes are the last six outlines of the link path. Their
+       chip ends are the two corners on the tip line. */
+    const outlines = MARK.link.split('M').filter(Boolean).slice(-6);
+    const { pins, size, pitch } = MARK_SPEC.chip;
+    const tip = size / 2 + pins.length;
+    outlines.forEach((o, i) => {
+      const nd = NODES[i];
+      const nums = o.match(/-?\d+(\.\d+)?/g).map(Number);
+      const corners = [[nums[2], nums[3]], [nums[4], nums[5]]];
+      const vertical = nd.side === 'top' || nd.side === 'bottom';
+      const centre = vertical ? 50 : 50 + nd.slot * pitch;
+      for (const [x, y] of corners) {
+        expect(vertical ? Math.abs(y - 50) : Math.abs(x - 50), nd.id).toBeCloseTo(tip, 3);
+        expect(Math.abs((vertical ? x : y) - centre), nd.id).toBeLessThanOrEqual(pins.width / 2 + 0.1);
+      }
+    });
+  });
+
+  it('colours the two lower nodes and the core, with the accent, and nothing else', () => {
+    expect(NODES.filter((n) => n.tone === 'accent').map((n) => n.id)).toEqual(['lower-left', 'lower-right']);
     const svg = brandSvg();
-    /* One accent, and no other colour: everything else is currentColor.
-       The accent's own fallback is the only hex value allowed. */
-    expect(svg.match(/var\(--accent, #7FA3D8\)/g)).toHaveLength(1);
-    expect(svg.replace('var(--accent, #7FA3D8)', '')).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    /* Ink is currentColor; the only colours named are the accent's
+       fallback and the links' slate. */
+    expect(svg.match(/fill="var\(--accent, #7FA3D8\)"/g)).toHaveLength(1);
+    const hexes = new Set(svg.match(/#[0-9A-F]{6}/gi));
+    expect([...hexes].sort()).toEqual(['#5C6980', '#7FA3D8']);
   });
 
-  it('sets the wordmark on the mark\'s centre line', () => {
-    expect(WORDMARK.letters.map((l) => l.ch).join('')).toBe('SSCIM');
-    expect(LOCKUP.wordY * 2 + WORDMARK.height).toBe(32);
-    expect(LOCKUP.width).toBeCloseTo(LOCKUP.wordX + WORDMARK.width, 6);
+  it("sets the name on the mark's centre line, and the full logo as in the artwork", () => {
+    expect(LAYOUTS.lockup.name.y * 2 + NAME.box.height).toBeCloseTo(100, 2);
+    expect(LAYOUTS.full.name).toEqual({ x: NAME.box.x, y: NAME.box.y });
+    expect(LAYOUTS.full.tagline).toEqual({ x: TAGLINE.box.x, y: TAGLINE.box.y });
+    expect(TAGLINE.box.y + TAGLINE.box.height).toBeLessThan(100);
+    expect(NAME.box.x).toBeGreaterThan(100);
   });
 
-  it('uses only the palette\'s ink, accent and surface values in the favicon', () => {
-    const { ink, accent, tile } = BRAND_COLORS.dark;
-    const hexes = new Set(appIconSvg().match(/#[0-9A-F]{6}/gi));
-    expect([...hexes].sort()).toEqual([ink, accent, tile].sort());
+  it("uses only the artwork's colours in the favicon and the home-screen icon", () => {
+    const { ink, link, accent, tile } = BRAND_COLORS.light;
+    for (const svg of [appIconSvg(), appIconSvg({ small: false })]) {
+      const hexes = new Set(svg.match(/#[0-9A-F]{6}/gi));
+      expect([...hexes].sort()).toEqual([ink, link, accent, tile].sort());
+    }
+  });
+});
+
+describe('the traced lettering', () => {
+  /* brandArtwork.js is written by scripts/trace-brand.mjs from the
+     artwork; if either changes without the other, this fails. */
+  it('matches a fresh trace of the artwork', async () => {
+    const { traceArtwork, ARTWORK_MODULE } = await import('../../scripts/trace-brand.mjs');
+    /* A Windows checkout may turn the committed file's line ends to CRLF. */
+    const committed = read(ARTWORK_MODULE).toString('utf8').replace(/\r\n/g, '\n');
+    expect(committed).toBe(await traceArtwork());
+  }, 20000);
+
+  it('has every letter: five in the name, 39 letters and nine counters under it', () => {
+    const outlines = (d) => d.split('M').filter(Boolean).length;
+    expect(outlines(NAME.d)).toBe(5);
+    expect(outlines(TAGLINE.d)).toBe(48);
   });
 });
 
@@ -141,7 +186,9 @@ describe('<BrandLogo>', () => {
     const jsx = renderToStaticMarkup(createElement(BrandLogo));
     const paths = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
     expect(paths(jsx)).toEqual(paths(brandSvg()));
-    const mark = renderToStaticMarkup(createElement(BrandLogo, { variant: 'mark' }));
-    expect(paths(mark)).toEqual(paths(brandSvg({ variant: 'mark' })));
+    for (const variant of ['mark', 'icon', 'full']) {
+      const jsx2 = renderToStaticMarkup(createElement(BrandLogo, { variant }));
+      expect(paths(jsx2), variant).toEqual(paths(brandSvg({ variant })));
+    }
   });
 });

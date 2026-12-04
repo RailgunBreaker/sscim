@@ -42,7 +42,7 @@ export default function SiteHeader({
     <header className="site-head" data-open={open} ref={ref}>
       <div className="shell bar">
         <a className="brand" href="index.html" aria-label="SSCIM home">
-          <BrandLogo height={26} />
+          <BrandLogo height={32} />
           {subtitle && <span className="brand-sub">{subtitle}</span>}
         </a>
 

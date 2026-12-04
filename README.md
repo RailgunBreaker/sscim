@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="app/public/sscim-logo-dark.svg" />
-  <img src="app/public/sscim-logo.svg" alt="SSCIM" width="240" />
+  <img src="app/public/sscim-logo.svg" alt="SSCIM — Semiconductor Supply Chain Intelligence Map" width="480" />
 </picture>
 
 # SSCIM — Semiconductor Supply Chain Intelligence Map

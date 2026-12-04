@@ -82,36 +82,51 @@ specific muted value that once failed, so it cannot return unnoticed.
 
 ## The logo
 
-The mark is a silicon wafer: a ring with the orientation notch at the
-bottom. A circuit trace with 45° bends crosses it and turns into an S. The
-trace runs from a supplier node at its top end to the company it reaches
-at its bottom end. Only that second node is coloured, in the accent. The
-wordmark uses the same stroke weight and the same chamfered corners as
-the trace.
+The master artwork is `app/brand/sscim-logo-artwork.png`. It shows a chip
+at the centre of a ring of six company nodes. Each node links to its two
+neighbours on the ring and to one pin of the chip. The two lower nodes
+and the chip's core are blue. The name "SSCIM" sits to the right, with
+"SEMICONDUCTOR SUPPLY CHAIN INTELLIGENCE MAP" under it.
 
-It replaced a raster PNG with three problems:
+The interface never shows the bitmap. A bitmap cannot take the text
+colour of the page, and it blurs when scaled. Instead:
 
-- Its teal and orange nodes were the `green` and `amber` state hues, which
-  break the rule above.
-- Dark surfaces had to invert it with a CSS filter.
-- At favicon size it blurred, and no page had a favicon.
+- `app/src/ui/brand.js` redraws the mark from coordinates measured on the
+  artwork, in a 100-unit square.
+- `npm run brand:trace` traces the lettering from the artwork into
+  `app/src/ui/brandArtwork.js`, so the letterforms are the artwork's own.
+
+The redraw tidies three things the artwork leaves uneven:
+
+- The chip is centred in the ring. In the artwork it sits about 1% low.
+- Every link stops the same short distance from its node. In the artwork
+  some links touch their node and some stop short.
+- Each link runs exactly between node centres.
+
+Where either the trace or the artwork has lettering, the two agree on
+98.9% of those pixels.
 
 | Rule | Detail |
 | --- | --- |
-| Colour | Everything but the reached node is `currentColor`, so the logo takes the text colour around it in either theme. The reached node is `var(--accent)`, or `C.accent` in the dashboard. No other colour is used. |
-| Sizes | 26px tall in the headers and footer, 22px below 640px. The mark alone is used from 16px up. |
-| Favicon | The mark on a graphite tile (`favicon.svg`, with `favicon.ico` as a fallback), so it shows on light and dark tab strips. The home-screen icon is `apple-touch-icon.png`. |
+| Colour | The nodes, the chip and the lettering are `currentColor`, so they take the text colour around them in either theme. The blue nodes and the core are `var(--accent)`, or `C.accent` in the dashboard. The links keep the artwork's slate, `#5C6980`, which reads on light and dark surfaces. The standalone files use the artwork's own colours: ink `#1A2023`, slate `#5C6980`, blue `#345883`. |
+| Variants | `lockup` is the mark and the name, centred on each other, for the interface. `full` adds the line under the name, placed as in the artwork, for the README and `sscim-logo.png`. `mark` is the mark alone. `icon` is a bolder mark for anything under 24px. |
+| Sizes | 32px tall in the site headers, 26px below 640px. 30px in the dashboard header, 26px below 640px. 36px in the footer. |
+| Favicon | `favicon.svg`, with `favicon.ico` as a fallback, shows the `icon` mark on a white rounded tile. At 16px the full mark's pins, window and gaps would be a sixth of a pixel and blur into grey. So the icon keeps the nodes, the ring, the spokes and the blue core, with thicker links and a solid chip. The home-screen icon, `apple-touch-icon.png`, is shown at 60px and up, so it uses the full mark. |
 | Accessibility | Inside a link that has its own name, the logo is hidden from assistive technology. Where it stands alone, it is an image labelled "SSCIM". |
 
-Every copy comes from `app/src/ui/brand.js`. `npm run brand` rewrites the
-files in `app/public/` from it. It needs a local Edge or Chrome to draw
-the PNG and ICO files, so it is run by hand when the logo changes.
+Every copy comes from `brand.js`. `npm run brand` rewrites the files in
+`app/public/` from it. It needs a local Edge or Chrome to draw the PNG and
+ICO files, so it is run by hand when the logo changes. Change the artwork
+and run `npm run brand:trace`, then `npm run brand`.
+
 `app/src/ui/brand.test.js` fails in these cases:
 
-- a committed SVG differs from the geometry in `brand.js`;
-- the inline copy in `404.html` differs from it;
+- a committed SVG differs from what `brand.js` would write;
+- `brandArtwork.js` differs from a fresh trace of the artwork;
+- the inline copy in `404.html` differs from `brand.js`;
 - a page is missing its icon links;
-- a node touches the wafer ring.
+- a node leaves the mark's square or comes near the chip;
+- a link to the chip misses the tip of its pin.
 
 ## Typography
 

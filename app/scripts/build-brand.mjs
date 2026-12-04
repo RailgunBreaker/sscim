@@ -5,9 +5,11 @@
 
    The SVG files are written directly from brand.js, and src/ui/brand.test.js
    fails if a committed copy differs from what this script would write: the
-   geometry has one source. The raster files (favicon.ico, the home-screen
-   icon and sscim-logo.png, kept so links to the old file show the new
-   logo) need a browser to draw them. This script uses the same local
+   geometry has one source. (brand.js draws the lettering from
+   src/ui/brandArtwork.js, which scripts/trace-brand.mjs traces from the
+   artwork in brand/.) The raster files (favicon.ico, the home-screen icon
+   and sscim-logo.png, kept so links to the old file show the new logo)
+   need a browser to draw them. This script uses the same local
    Edge or Chrome the browser smoke test does, so it is run by hand when
    the logo changes, not on every build. The files it writes are committed.
    ==================================================================== */
@@ -72,13 +74,15 @@ await writeFile(path.join(PUBLIC, 'favicon.ico'), ico(images));
 console.log(`  favicon.ico (${sizes.join(', ')} px)`);
 
 /* The home-screen icon fills its square: the platform rounds the corners
-   itself and shows black through anything transparent. */
-await writeFile(path.join(PUBLIC, 'apple-touch-icon.png'), await png(appIconSvg({ inset: 0.66, radius: 0 }), 180, 180));
+   itself and shows black through anything transparent. It is shown at
+   60 px and up, so it draws the full mark, not the favicon's bolder one. */
+await writeFile(path.join(PUBLIC, 'apple-touch-icon.png'), await png(appIconSvg({ small: false }), 180, 180));
 console.log('  apple-touch-icon.png (180 px)');
 
-/* The old raster logo's name, redrawn: ink on white, 960 x 300. */
-const { ink, accent } = BRAND_COLORS.light;
-const lockup = brandSvg({ ink, accent, height: 150, className: null, standalone: true });
+/* The old raster logo's name, redrawn: the full logo, with the line under
+   the name, in the artwork's colours on white, 960 x 300. */
+const { ink, link, accent } = BRAND_COLORS.light;
+const lockup = brandSvg({ variant: 'full', ink, link, accent, height: 210, className: null, standalone: true });
 await page.setViewportSize({ width: 960, height: 300 });
 await page.setContent(`<body style="margin:0;width:960px;height:300px;display:grid;place-items:center;background:#FFFFFF">${lockup}</body>`);
 await writeFile(path.join(PUBLIC, 'sscim-logo.png'), await page.screenshot());

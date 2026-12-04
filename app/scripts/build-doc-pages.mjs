@@ -358,7 +358,7 @@ ${faviconLinks(root)}
 <body>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-head" data-open="false"><div class="shell bar">
-  <a class="brand" href="${root}index.html" aria-label="SSCIM home">${brandSvg({ height: 26 })}</a>
+  <a class="brand" href="${root}index.html" aria-label="SSCIM home">${brandSvg({ height: 32 })}</a>
   <nav class="site-nav" id="site-nav" aria-label="Site">
     ${NAV.map((item) => `<a class="nav-link" href="${root}${item.href}"${item.id === 'docs' ? ' aria-current="page"' : ''}>${iconSvg(item.icon, 16)}${escape(item.label)}</a>`).join('\n    ')}
   </nav>
@@ -414,7 +414,7 @@ function siteMap(root) {
   return `<footer class="site-foot"><div class="shell">
   <div class="foot-grid">
     <div class="foot-brand">
-      ${brandSvg({ height: 26, title: 'SSCIM' })}
+      ${brandSvg({ height: 36, title: 'SSCIM' })}
       <p>Trace how a disruption moves through the semiconductor supply chain — with the arithmetic shown.</p>
       <span class="badge"><span class="dot" aria-hidden="true"></span>Research prototype · not investment advice</span>
     </div>
