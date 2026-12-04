@@ -27,6 +27,7 @@
     "benchmark": "node scripts/build-v6-v7-benchmark.mjs",
     "shots": "node scripts/screenshots.mjs",
     "brand": "node scripts/build-brand.mjs",
+    "brand:trace": "node scripts/trace-brand.mjs",
     "audit:licenses": "node scripts/license-audit.mjs",
     "digest": "node scripts/model-digest.mjs",
     "recovery": "node ../docs/computation-demo/validation/mle-validation.mjs",

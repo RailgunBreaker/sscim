@@ -21,7 +21,7 @@ export default function SiteMap({ current, prefix = '' }) {
       <nav className="shell" aria-label="Site map">
         <div className="foot-grid">
           <div className="foot-brand">
-            <BrandLogo height={26} title="SSCIM" />
+            <BrandLogo height={36} title="SSCIM" />
             <p>Trace how a disruption moves through the semiconductor supply chain — with the arithmetic shown.</p>
             <span className="badge"><span className="dot" aria-hidden="true" />Research prototype · not investment advice</span>
           </div>
