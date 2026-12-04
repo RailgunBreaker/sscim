@@ -119,18 +119,31 @@ export const tabular = { fontVariantNumeric: 'tabular-nums' };
 
 /* ------------------------------------------------------------- shape */
 
-export const radius = { sm: 4, md: 6, lg: 10, pill: 999 };
+/* December 2026: rounder, to match the shared stylesheet (6/8/12/16). */
+export const radius = { sm: 6, md: 8, lg: 12, xl: 16, pill: 999 };
 
 /* One height per control class, so that a row of mixed controls lines up
    without anyone nudging padding. 32px is the desktop control; 44px is the
    minimum touch target and is applied at small viewports. */
-export const control = { sm: 26, md: 32, lg: 38, touch: 44 };
+export const control = { sm: 30, md: 34, lg: 40, touch: 44 };
 
 /* Used almost nowhere. A shadow on a dark interface reads as haze, not
    elevation. Reserved for things that genuinely float above the page. */
 export const shadow = {
   none: 'none',
-  overlay: '0 10px 34px rgba(0,0,0,.5)',
+  /* A card: enough to separate it from the page, not enough to float. */
+  card: '0 1px 2px rgba(0,0,0,.28), 0 1px 1px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.035)',
+  raised: '0 6px 20px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.22)',
+  overlay: '0 18px 48px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.3)',
+};
+
+/* A palette hex as rgba, for tinted fills behind a state colour — so a
+   badge can carry a wash of its own colour without a second hex value. */
+export const withAlpha = (hex, alpha) => {
+  const h = String(hex).replace('#', '');
+  if (h.length !== 6) return hex;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  return `rgba(${r},${g},${b},${alpha})`;
 };
 
 /* A focus ring must be visible against every surface, and must not be
@@ -157,4 +170,4 @@ export const typeStyle = {
   number: { ...tabular, fontWeight: font.weight.semibold, color: color.text.primary },
 };
 
-export default { color, space, font, radius, control, shadow, focusRing, typeStyle, tabular };
+export default { color, space, font, radius, control, shadow, focusRing, typeStyle, tabular, withAlpha };

@@ -301,6 +301,24 @@ export const T = {
     ja: 'ここには因果的あるいは確率的な予測は一切含まれません。スコアはこのスナップショット内での比較・ランキングを支えるためのものです——企業や国の数値は予測される財務的損失ではなく、投資助言でもありません。',
   },
 
+  /* --- December 2026 redesign: short interface labels ------------------ */
+  navHome: { en: 'Home', zh: '首页', tw: '首頁', ja: 'ホーム' },
+  navGuide: { en: 'Guide', zh: '指南', tw: '指南', ja: 'ガイド' },
+  navDocs: { en: 'Documentation', zh: '文档', tw: '文件', ja: 'ドキュメント' },
+  statStages: { en: 'chain stages', zh: '个产业链环节', tw: '個產業鏈環節', ja: 'のチェーン工程' },
+  statCompanies: { en: 'companies', zh: '家公司', tw: '家公司', ja: '社' },
+  statFacilities: { en: 'named facilities', zh: '座具名厂址', tw: '座具名廠址', ja: 'の実名施設' },
+  statEvents: { en: 'reviewed events', zh: '条已审核事件', tw: '條已審核事件', ja: '件のレビュー済みイベント' },
+  statCountries: { en: 'scored countries', zh: '个计分国家', tw: '個計分國家', ja: 'のスコア対象国' },
+  trustFormulas: { en: 'Every formula shown', zh: '公开每一个公式', tw: '公開每一個公式', ja: 'すべての数式を公開' },
+  trustNoSignup: { en: 'No sign-up', zh: '无需注册', tw: '無需註冊', ja: '登録不要' },
+  trustDataset: { en: `Dataset ${n('snapshotDate')}`, zh: `数据 ${n('snapshotDate')}`, tw: `資料 ${n('snapshotDate')}`, ja: `データ ${n('snapshotDate')}` },
+  featured: { en: 'Headline capability', zh: '核心功能', tw: '核心功能', ja: '主要機能' },
+  ctaTitle: { en: 'Start with the newest event, or pick a plant.', zh: '从最新事件开始，或选择一座工厂。', tw: '從最新事件開始，或選擇一座工廠。', ja: '最新のイベントから、あるいは工場を一つ選んで始めましょう。' },
+  ctaSub: { en: 'The dashboard opens on the most recent reviewed event, with the map, the industry flow and the intelligence panel side by side.', zh: '仪表盘默认打开最新一条已审核事件，地图、产业流与情报面板并排呈现。', tw: '儀表板預設開啟最新一條已審核事件，地圖、產業流與情報面板並排呈現。', ja: 'ダッシュボードは最新のレビュー済みイベントで開き、地図・産業フロー・インテリジェンスパネルを並べて表示します。' },
+  readGuide: { en: 'Read the guide', zh: '阅读指南', tw: '閱讀指南', ja: 'ガイドを読む' },
+  shotUrl: { en: 'sscim · dashboard', zh: 'sscim · 仪表盘', tw: 'sscim · 儀表板', ja: 'sscim · ダッシュボード' },
+
   footerText: {
     en: 'SSCIM uses declared, unvalidated propagation priors and is not a calibrated forecasting system. All output is descriptive sensitivity analysis. Nothing on this site or in the product constitutes investment advice or a recommendation to buy or sell any security.',
     zh: '这是一个研究原型：一份冻结的演示快照，配备声明的、未经验证的传导先验值，而非经过校准或实时运行的预测系统。所有输出均为描述性的敏感性分析。本网站及产品中的任何内容均不构成投资建议或买卖任何证券的推荐。',

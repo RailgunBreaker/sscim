@@ -123,6 +123,23 @@ function isExpectedVaultFailure(text, message, base) {
   return urls.some((u) => !u.startsWith(base));
 }
 
+/* THE DESKTOP FRAME (≥1080px). The dashboard is an application there: a
+   navigation rail picks the view (Overview, Facilities, Intelligence), the
+   selection has a details panel of its own, and the frame never scrolls —
+   each region scrolls inside itself. Below 1080px it is still one column
+   with the panes behind tabs. These two helpers reach a view the way a
+   reader would at either width. */
+async function openView(page, label) {
+  const rail = page.locator('nav[aria-label="Dashboard views"] button').filter({ hasText: new RegExp(`^${label}$`, 'i') }).first();
+  if (await rail.count()) { await rail.click(); await page.waitForTimeout(400); return true; }
+  return false;
+}
+async function openIntelligence(page) {
+  if (await openView(page, 'Intelligence')) return;
+  const intelTab = page.locator('button', { hasText: /^Intel$/ }).first();
+  if (await intelTab.count()) { await intelTab.click(); await page.waitForTimeout(250); }
+}
+
 let nav = 0;
 async function openDashboard(page, base, hash = '') {
   /* A unique query string per navigation. Without it, going from
@@ -191,12 +208,14 @@ async function main() {
       check(overflow <= 2, `${vp.name} no horizontal page overflow`, `${overflow}px`);
 
       const wide = vp.width >= 1080;
-      if (!wide) {
-        // Layer 3 is behind a tab on narrow layouts.
-        const intelTab = page.locator('button', { hasText: /^Intel$/ }).first();
-        if (await intelTab.count()) await intelTab.click();
-        await page.waitForTimeout(250);
+      if (wide) {
+        /* The frame itself never scrolls: the document is exactly the
+           viewport, and every region scrolls inside itself. */
+        const frame = await page.evaluate(() => ({ docH: document.documentElement.scrollHeight, vh: window.innerHeight }));
+        check(frame.docH <= frame.vh + 2, `${vp.name} the application frame fits the window`, `${frame.docH}px for a ${frame.vh}px window`);
       }
+      // The feed and rankings: a view of their own on desktop, a tab on narrow.
+      await openIntelligence(page);
 
       /* ---- THE LAYOUT DEFECT: blank space under the active tab ---- */
       for (const tab of ['WATCH', 'EXPLORE', 'EVENTS', 'HISTORY', 'COMPANIES', 'MOVERS', 'CAPITAL']) {
@@ -208,30 +227,29 @@ async function main() {
         const box = await page.evaluate(() => {
           const panel = document.querySelector('[role="tabpanel"]');
           if (!panel) return null;
-          const column = panel.parentElement;
-          const grid = column?.parentElement;
-          const left = grid?.firstElementChild;
+          const r = panel.getBoundingClientRect();
           return {
-            panelH: Math.round(panel.getBoundingClientRect().height),
-            contentH: Math.round(panel.scrollHeight),
-            columnH: Math.round(column.getBoundingClientRect().height),
-            leftH: left ? Math.round(left.getBoundingClientRect().height) : 0,
+            panelH: Math.round(r.height),
+            top: Math.round(r.top),
+            bottom: Math.round(r.bottom),
+            overflowY: getComputedStyle(panel).overflowY,
             scrolls: panel.scrollHeight > panel.clientHeight + 1,
             docH: Math.round(document.documentElement.scrollHeight),
+            vh: window.innerHeight,
           };
         });
         if (!box) { fail(`${vp.name} ${tab} panel found`); continue; }
 
         if (wide) {
-          /* The gap that used to be ~900px: panel height minus the height
-             its content actually occupies, when the content does not fill
-             it. A scrolling panel has no gap by definition. */
-          const gap = box.scrolls ? 0 : Math.max(0, box.panelH - box.contentH);
-          check(gap < 260, `${vp.name} ${tab}: no large blank region`, `gap ${gap}px (panel ${box.panelH}, content ${box.contentH}${box.scrolls ? ', scrolls' : ''})`);
-          // The right column should track the left detail column's height.
-          const diff = Math.abs(box.columnH - box.leftH);
-          check(diff < 40, `${vp.name} ${tab}: right column matches the detail column`, `${box.columnH} vs ${box.leftH}`);
-          check(box.docH < 9000, `${vp.name} ${tab}: page height stays sane`, `${box.docH}px`);
+          /* The old defect was a feed pinned to a 420px scroller inside a
+             panel three times that height. In the frame the list fills the
+             view down to the status bar and scrolls by itself: its box ends
+             inside the window, it is the scroller, and the page does not
+             grow to fit 186 events. */
+          check(box.overflowY === 'auto' && box.bottom <= box.vh && box.panelH >= 240,
+            `${vp.name} ${tab}: the list fills the view and scrolls inside it`,
+            `panel ${box.top}–${box.bottom} of ${box.vh}px, overflow ${box.overflowY}${box.scrolls ? ', scrolls' : ''}`);
+          check(box.docH <= box.vh + 2, `${vp.name} ${tab}: the page itself does not scroll`, `${box.docH}px`);
         } else {
           // Narrow: no nested scroller — the content flows into the document.
           check(!box.scrolls, `${vp.name} ${tab}: no nested scroll box on narrow`, `panel ${box.panelH}px`);
@@ -253,8 +271,8 @@ async function main() {
          first in the document. */
       const pgBtn = page.locator('[role="radiogroup"][aria-label="Workspace"] [role="radio"]')
         .filter({ hasText: /^Facilities$/i }).first();
-      if (await pgBtn.count()) {
-        await pgBtn.click();
+      if (wide ? await openView(page, 'Facilities') : await pgBtn.count()) {
+        if (!wide) await pgBtn.click();
         await page.waitForTimeout(400);
         if (!wide) {
           // Below 1080px the three panes are one-at-a-time tabs, and the
@@ -364,6 +382,7 @@ async function main() {
     // Focus survives a Layer-3 tab switch (the state-loss defect).
     await openDashboard(page, base, '#fac=asml_veldhoven');
     await page.waitForTimeout(600);
+    await openIntelligence(page);
     await page.locator('[role="tab"]').filter({ hasText: /EVENTS/i }).first().click();
     await page.waitForTimeout(300);
     await page.locator('[role="tab"]').filter({ hasText: /EXPLORE/i }).first().click();
@@ -432,35 +451,57 @@ async function main() {
        The documented supplier network was never a view of the world — it is
        one firm and its counterparties — so it is a section of that firm's
        profile, asserted below where it actually lives. */
+    /* In the desktop frame the views are a navigation rail: Overview (the
+       map and the industry flow), Facilities, and Intelligence. The two
+       workspaces each render their own Layer 1 into #pane-map; the current
+       view is announced with aria-current. */
     for (const [label, expect] of [
-      ['Map', /World map/i],
+      ['Overview', /World map/i],
       ['Facilities', /Facility network/i],
     ]) {
-      const btn = vp.locator('[role="radiogroup"][aria-label="Workspace"] [role="radio"]').filter({ hasText: new RegExp(`^${label}$`, 'i') }).first();
-      if (!(await btn.count())) { fail(`view "${label}" is offered`); continue; }
-      await btn.click();
-      await vp.waitForTimeout(700);
+      if (!(await openView(vp, label))) { fail(`view "${label}" is offered`); continue; }
+      await vp.waitForTimeout(500);
       const title = await vp.locator('#pane-map').first().innerText();
-      check(expect.test(title), `view "${label}" renders its own Layer 1`, title.split('\n')[0].slice(0, 70));
+      check(expect.test(title), `view "${label}" renders its own Layer 1`, title.split(/\r?\n/)[0].slice(0, 70));
       const ov = await vp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       check(ov <= 2, `view "${label}": no horizontal overflow`, `${ov}px`);
-      /* Scoped to the VIEW radiogroup: the lens bar has a second one, so
-         counting checked radios across the page always finds two. */
-      const checkedView = await vp.locator('[role="radiogroup"][aria-label="Workspace"] [role="radio"][aria-checked="true"]').count();
-      const checkedLabel = await vp.locator('[role="radiogroup"][aria-label="Workspace"] [role="radio"][aria-checked="true"]').first().innerText();
-      check(checkedView === 1 && new RegExp(label, 'i').test(checkedLabel),
-        `view "${label}" is announced as selected`, checkedLabel.trim());
+      const current = await vp.locator('nav[aria-label="Dashboard views"] [aria-current="page"]').allInnerTexts();
+      check(current.length === 1 && new RegExp(label, 'i').test(current[0]),
+        `view "${label}" is announced as the current page`, current.join(' · '));
     }
 
     /* The Network workspace and the side-by-side modifier that existed to
        place it beside the map are both gone, and must not come back as
-       page-level chrome competing with Map and Facilities. */
+       page-level chrome competing with the two workspaces. */
     {
-      const views = await vp.locator('[role="radiogroup"][aria-label="Workspace"] [role="radio"]').allInnerTexts();
-      check(views.length === 2, 'the workspace control offers exactly two views', views.join(' · '));
+      const views = await vp.locator('nav[aria-label="Dashboard views"] button').allInnerTexts();
+      check(views.length === 4 && ['Overview', 'Facilities', 'Intelligence'].every((v) => views.some((x) => x.trim() === v)),
+        'the rail offers Overview, Facilities and Intelligence (and Help)', views.map((v) => v.trim()).join(' · '));
       check(!views.some((v) => /network/i.test(v)), 'no Network workspace competes with the company profile');
       check(!(await vp.locator('button', { hasText: /^Side by side/ }).count()),
         'no side-by-side modifier is left behind');
+    }
+
+    /* The details panel: resizable by keyboard, and closable and
+       re-openable from the header. */
+    {
+      const handle = vp.locator('#pane-intel [role="separator"]').first();
+      if (!(await handle.count())) { fail('the details panel has a resize handle'); } else {
+        const before = Math.round((await vp.locator('#pane-intel').boundingBox()).width);
+        await handle.focus();
+        for (let i = 0; i < 4; i += 1) await vp.keyboard.press('ArrowLeft');
+        await vp.waitForTimeout(250);
+        const after = Math.round((await vp.locator('#pane-intel').boundingBox()).width);
+        check(after > before, 'the details panel widens from the keyboard', `${before} -> ${after}px`);
+        await handle.dblclick();
+        await vp.waitForTimeout(250);
+      }
+      await vp.locator('button[aria-label="Close the details panel"]').first().click();
+      await vp.waitForTimeout(250);
+      check(!(await vp.locator('#pane-intel').count()), 'the details panel closes');
+      await vp.locator('button[aria-label="Show the details panel"]').first().click();
+      await vp.waitForTimeout(250);
+      check(await vp.locator('#pane-intel').count() === 1, 'and opens again from the header');
     }
 
     /* ---- THE COMPANY PROFILE IS THE WHOLE COMPANY ----
@@ -497,8 +538,10 @@ async function main() {
         await vp.waitForTimeout(1500);
         const nodes = await net.locator('svg circle').count();
         check(nodes > 10, 'the network actually draws firms, not an empty canvas', `${nodes} nodes`);
-        /* The rail is the point of the layout change: a reader reading the
-           network must still be able to see the chain it belongs to. */
+        /* The point of the layout: a reader reading the network in the
+           details panel must still be able to see the chain it belongs to,
+           which sits in the Overview beside the panel and does not move
+           when the panel scrolls. */
         const railVisible = await vp.evaluate(() => {
           const r = document.getElementById('pane-flow')?.getBoundingClientRect();
           return Boolean(r && r.bottom > 0 && r.top < window.innerHeight && r.width > 100);
@@ -615,7 +658,7 @@ async function main() {
 
     /* History review: a past date, then back to the live reading. The two
        are different claims and must be labelled differently. */
-    await vp.locator('[role="radiogroup"][aria-label="Workspace"] [role="radio"]').filter({ hasText: /^Map$/i }).first().click();
+    await openView(vp, 'Overview');
     await vp.waitForTimeout(500);
     const liveLabel = await vp.locator('body').innerText();
     check(/static snapshot/i.test(liveLabel), 'starts on the current snapshot, labelled as such');
@@ -653,6 +696,7 @@ async function main() {
     const ap = await actx.newPage();
     ap.on('pageerror', (e) => consoleErrors.push(`a11y: ${e.message}`));
     await openDashboard(ap, base);
+    await openIntelligence(ap);
 
     // Layer 3 is a real tablist with the standard keyboard contract.
     const tabs = ap.locator('[role="tab"]');

@@ -177,6 +177,35 @@ describe('label placement', () => {
     expect(wide.size).toBe(1);
   });
 
+  it('moves a crowded name to another side when the caller offers one', () => {
+    /* The same two nodes a pixel apart: with only "above" the second name
+       is dropped; offered "below" as well, it moves there and is kept. */
+    const pos = { a: { x: 0, y: 0 }, b: { x: 1, y: 0 } };
+    const above = placeLabels(['a', 'b'], pos, opts);
+    expect(above.has('b')).toBe(false);
+    const moved = placeLabels(['a', 'b'], pos, { ...opts, sides: ['above', 'below'] });
+    expect(moved.has('b')).toBe(true);
+    expect(moved.where.get('a')).toBe('above');
+    expect(moved.where.get('b')).toBe('below');
+  });
+
+  it('never places a moved name over another dot', () => {
+    // c sits right under b, so "below" would cover it; "right" is free.
+    const pos = { a: { x: 0, y: 0 }, b: { x: 1, y: 0 }, c: { x: 1, y: 20 } };
+    const keep = placeLabels(['a', 'b'], pos, { ...opts, sides: ['above', 'below', 'right'] });
+    expect(keep.where.get('b')).toBe('right');
+  });
+
+  it('keeps a name inside the visible area when it is given one', () => {
+    const pos = { a: { x: 0, y: 0 } };
+    const bounds = { x0: -5, x1: 200, y0: -100, y1: 100 };
+    // "above" is centred and would run past x0; "right" fits.
+    const keep = placeLabels(['a'], pos, { ...opts, labelOf: () => 'a long name', sides: ['above', 'right'], bounds });
+    expect(keep.where.get('a')).toBe('right');
+    const none = placeLabels(['a'], pos, { ...opts, labelOf: () => 'a long name', bounds: { x0: -5, x1: 5, y0: -100, y1: 100 } });
+    expect(none.size).toBe(0);
+  });
+
   it('skips nodes it has no position for rather than throwing', () => {
     expect(() => placeLabels(['ghost'], {}, opts)).not.toThrow();
     expect(placeLabels(['ghost'], {}, opts).size).toBe(0);

@@ -101,7 +101,7 @@ export default function Watchlist({ model, setSel }) {
         <span className="mono" style={{ fontSize: 12, color: C.faint }}>{items.length}/{MAX_WATCHED}</span>
         {items.length > 0 && (
           <button type="button" onClick={clearAll}
-            style={{ marginLeft: 'auto', fontSize: 12, padding: '2px 8px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.dim, border: `1px solid ${C.line}` }}>
+            style={{ marginLeft: 'auto', fontSize: 12, padding: '2px 8px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.dim, border: `1px solid ${C.line}` }}>
             Clear all
           </button>
         )}
@@ -115,7 +115,7 @@ export default function Watchlist({ model, setSel }) {
             <button key={tp} type="button" disabled={full && !on}
               onClick={() => { setAdding(on ? null : tp); setQuery(''); setRouteFrom(''); }}
               title={full ? `Watchlist is full (${MAX_WATCHED})` : `Track a ${WATCH_TYPE_LABEL[tp].toLowerCase()}`}
-              style={{ fontSize: 12, padding: '3px 9px', borderRadius: 4, fontFamily: 'inherit',
+              style={{ fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit',
                 cursor: full && !on ? 'not-allowed' : 'pointer', opacity: full && !on ? 0.45 : 1,
                 background: on ? C.copper : 'transparent', color: on ? '#101214' : C.dim,
                 border: `1px solid ${on ? C.copper : C.line}`, fontWeight: on ? 700 : 400 }}>
@@ -126,7 +126,7 @@ export default function Watchlist({ model, setSel }) {
       </div>
 
       {adding && (
-        <div style={{ border: `1px solid ${C.copperDim}`, borderRadius: 5, padding: 7, marginBottom: 8, background: C.panel }}>
+        <div style={{ border: `1px solid ${C.copperDim}`, borderRadius: 8, padding: 7, marginBottom: 8, background: C.panel }}>
           {adding === 'route' && routeFrom && (
             <div className="mono" style={{ fontSize: 12, color: C.copper, marginBottom: 4 }}>
               from {engine.STAGE_BY_ID[routeFrom]?.name} — now pick where it goes
@@ -137,7 +137,7 @@ export default function Watchlist({ model, setSel }) {
           <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus
             placeholder={adding === 'route' && !routeFrom ? 'Search an origin stage…' : `Search ${WATCH_TYPE_LABEL[adding].toLowerCase()}…`}
             aria-label={`Search ${WATCH_TYPE_LABEL[adding]}`}
-            style={{ width: '100%', background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 4, color: C.text, fontFamily: 'inherit', fontSize: 12, padding: '4px 7px' }} />
+            style={{ width: '100%', background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 6, color: C.text, fontFamily: 'inherit', fontSize: 12, padding: '4px 7px' }} />
           <ul style={{ listStyle: 'none', margin: '5px 0 0', padding: 0, maxHeight: 150, overflowY: 'auto', display: 'grid', gap: 2 }}>
             {candidates.length === 0 && (
               <li className="mono" style={{ fontSize: 12, color: C.faint, padding: '3px 2px' }}>
@@ -147,7 +147,7 @@ export default function Watchlist({ model, setSel }) {
             {candidates.map((cand) => (
               <li key={`${cand.type}:${cand.id}`}>
                 <button type="button" onClick={() => pick(cand)}
-                  style={{ width: '100%', textAlign: 'left', fontSize: 12, padding: '3px 7px', borderRadius: 3, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.text, border: `1px solid ${C.line}` }}>
+                  style={{ width: '100%', textAlign: 'left', fontSize: 12, padding: '3px 7px', borderRadius: 5, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.text, border: `1px solid ${C.line}` }}>
                   {cand.label}
                 </button>
               </li>
@@ -169,7 +169,7 @@ export default function Watchlist({ model, setSel }) {
             <li key={`${row.type}:${row.id}`}
               role="button" tabIndex={0}
               onClick={() => openRow(row)} onKeyDown={onEnterSpace(() => openRow(row))}
-              style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '4px 8px', borderRadius: 4,
+              style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '4px 8px', borderRadius: 6,
                 border: `1px solid ${row.missing ? C.red : C.line}`, background: C.panel,
                 cursor: row.missing ? 'default' : 'pointer', opacity: row.missing ? 0.65 : 1 }}>
               <span aria-hidden className="mono" style={{ fontSize: 12, color: C.copper, width: 12, flexShrink: 0 }}>{TYPE_GLYPH[row.type]}</span>

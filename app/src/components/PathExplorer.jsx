@@ -37,10 +37,10 @@ export default function PathExplorer({ defaultOrigin, activePath, onPick }) {
   const activeKey = (p) => p.edges.map((e) => `${e.from}|${e.to}`).join('>');
   const activeSig = activePath ? activeKey(activePath) : null;
 
-  const selectStyle = { background: C.panel, border: `1px solid ${C.line}`, borderRadius: 4, color: C.text, padding: '3px 6px', fontSize: 12, fontFamily: 'inherit', outline: 'none' };
+  const selectStyle = { background: C.panel, border: `1px solid ${C.line}`, borderRadius: 6, color: C.text, padding: '3px 6px', fontSize: 12, fontFamily: 'inherit', outline: 'none' };
 
   return (
-    <div style={{ marginTop: 8, border: `1px solid ${C.line}`, borderRadius: 6, background: C.panel2, padding: '8px 10px' }}>
+    <div style={{ marginTop: 8, border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel2, padding: '8px 10px' }}>
       <div className="mono" style={{ fontSize: 12, color: C.copper, marginBottom: 6 }}>Propagation paths</div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
@@ -58,7 +58,7 @@ export default function PathExplorer({ defaultOrigin, activePath, onPick }) {
           </select>
         </label>
         {activePath && (
-          <button type="button" onClick={() => onPick(null)} style={{ fontSize: 12, padding: '3px 8px', borderRadius: 4, background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, cursor: 'pointer', fontFamily: 'inherit' }}>
+          <button type="button" onClick={() => onPick(null)} style={{ fontSize: 12, padding: '3px 8px', borderRadius: 6, background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, cursor: 'pointer', fontFamily: 'inherit' }}>
             Clear highlight
           </button>
         )}
@@ -75,7 +75,7 @@ export default function PathExplorer({ defaultOrigin, activePath, onPick }) {
         return (
           <button key={i} type="button" onClick={() => onPick(on ? null : p)}
             aria-pressed={on}
-            style={{ display: 'block', width: '100%', textAlign: 'left', marginBottom: 6, padding: '6px 8px', borderRadius: 5, cursor: 'pointer', fontFamily: 'inherit',
+            style={{ display: 'block', width: '100%', textAlign: 'left', marginBottom: 6, padding: '6px 8px', borderRadius: 8, cursor: 'pointer', fontFamily: 'inherit',
               background: on ? 'rgba(127,163,216,.14)' : C.panel, border: `1px solid ${on ? C.copper : C.line}`, color: C.text }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <span className="mono" style={{ fontSize: 12, color: C.faint }}>ROUTE {i + 1} · {p.channel === 'upstream' ? 'upstream echo' : 'downstream'}</span>
@@ -98,7 +98,7 @@ export default function PathExplorer({ defaultOrigin, activePath, onPick }) {
 
       <div style={{ marginTop: 6 }}>
         <button type="button" onClick={() => setShowEdges((v) => !v)} aria-expanded={showEdges}
-          style={{ fontSize: 12, padding: '2px 8px', borderRadius: 4, background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, cursor: 'pointer', fontFamily: 'inherit' }}>
+          style={{ fontSize: 12, padding: '2px 8px', borderRadius: 6, background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, cursor: 'pointer', fontFamily: 'inherit' }}>
           {showEdges ? '▾' : '▸'} All modeled edges ({FLOW_EDGES.length})
         </button>
         {showEdges && (

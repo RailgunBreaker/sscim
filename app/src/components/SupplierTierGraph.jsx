@@ -47,7 +47,10 @@ import { createLayout, neighbourhood, placeLabels } from '../engine/supplierForc
 
 const NODE_MIN = 5.5;
 const NODE_MAX = 17;
-const FS_NAME = 12;
+/* Screen pixels: every size below is divided by the full layout-to-screen
+   scale (see `ks`), so these are what the reader actually gets. 11px is
+   this project's floor for dense graph labels. */
+const FS_NAME = 11;
 const FS_SUB = 11;
 const LABEL_BUDGET = 70;
 
@@ -94,7 +97,7 @@ const btn = (active) => ({
   background: active ? C.accent : C.panel,
   color: active ? '#0C1218' : C.dim,
   border: `1px solid ${active ? C.accent : C.line}`,
-  borderRadius: 4,
+  borderRadius: 6,
   width: 30,
   height: 28,
   fontSize: 13,
@@ -239,6 +242,25 @@ export default function SupplierTierGraph({
     [layout, compact, progress],
   );
 
+  /* The drawing's size on screen, for the fit scale below. Re-attached
+     whenever the surface itself appears (it is absent while there is
+     nothing to lay out). */
+  const [surf, setSurf] = useState(null);
+  const hasSurface = Boolean(box);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return undefined;
+    const read = () => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) setSurf((prev) => (prev && Math.abs(prev.w - r.width) < 1 && Math.abs(prev.h - r.height) < 1 ? prev : { w: r.width, h: r.height }));
+    };
+    read();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hasSurface, fullscreen]);
+
   /* Pointer position in LAYOUT coordinates, undoing both the viewBox
      mapping and the current zoom/pan. Everything that has to agree with
      where the reader is pointing goes through this one function. */
@@ -368,11 +390,32 @@ export default function SupplierTierGraph({
     return <div style={{ height: compact ? 260 : 360 }} aria-hidden="true" />;
   }
 
+  /* SCREEN-CONSTANT SIZES. Text, strokes and offsets were divided by the
+     zoom so they stayed one size while zooming — but not by the fit, the
+     scale at which a 1180-unit layout is drawn into a panel a third of
+     that wide. In the details panel that put 12px names on screen at
+     about 5px. `ks` is the whole scale from layout units to pixels, and
+     every size that is meant in pixels is divided by it. Node dots are
+     data-sized, so they keep scaling with the picture, lifted a little
+     when the picture is drawn very small. */
+  const fitScale = surf && box.w > 0 && box.h > 0 ? Math.min(surf.w / box.w, surf.h / box.h) : 1;
+  const ks = view.k * Math.max(0.05, fitScale);
+  const rBoost = Math.min(1.8, Math.max(1, 1 / Math.sqrt(Math.max(0.05, fitScale))));
+  /* What is on screen, in layout coordinates: the viewBox is centred in the
+     surface (preserveAspectRatio meet), then the zoom and pan apply. */
+  const visible = surf ? (() => {
+    const s = Math.max(0.05, fitScale);
+    const vx0 = box.minX + box.w / 2 - surf.w / (2 * s), vx1 = box.minX + box.w / 2 + surf.w / (2 * s);
+    const vy0 = box.minY + box.h / 2 - surf.h / (2 * s), vy1 = box.minY + box.h / 2 + surf.h / (2 * s);
+    const m = 4 / ks;
+    return { x0: (vx0 - view.tx) / view.k + m, x1: (vx1 - view.tx) / view.k - m, y0: (vy0 - view.ty) / view.k + m, y1: (vy1 - view.ty) / view.k - m };
+  })() : null;
+
   const maxDeg = Math.max(1, ...nodeIds.map((id) => pos[id]?.deg ?? 0));
   const radius = (id) => {
-    if (id === traversal.rootId) return NODE_MAX;
+    if (id === traversal.rootId) return NODE_MAX * rBoost;
     const d = pos[id]?.deg ?? 0;
-    return NODE_MIN + (NODE_MAX - NODE_MIN - 3) * Math.sqrt(d / maxDeg);
+    return (NODE_MIN + (NODE_MAX - NODE_MIN - 3) * Math.sqrt(d / maxDeg)) * rBoost;
   };
 
   const fillOf = (id) =>
@@ -391,9 +434,15 @@ export default function SupplierTierGraph({
     }
     return (pos[b]?.deg ?? 0) - (pos[a]?.deg ?? 0);
   });
+  /* A label is for recognising a firm, not for its legal form: "Honda
+     Motor" carries the name, "Co., Ltd." only costs the room another
+     label needed. The full registered name stays in the node's
+     accessible name, its tooltip and the record. */
   const shortName = (id) => {
-    const n = companies[id].name;
-    return n.length > 34 ? `${n.slice(0, 33)}…` : n;
+    const n = companies[id].name
+      .replace(/(,?\s+(Inc\.?|Co\.?,?\s*Ltd\.?|Ltd\.?|Limited|Corporation|Corp\.?|GmbH|AG|S\.A\.|N\.V\.|PLC|plc|LLC|SE|K\.K\.))+$/i, '')
+      .trim() || companies[id].name;
+    return n.length > 30 ? `${n.slice(0, 29)}…` : n;
   };
   /* The label budget grows as the reader zooms in: at 3x there is three
      times the room between nodes, and withholding names then would be
@@ -402,9 +451,20 @@ export default function SupplierTierGraph({
   const labelled = placeLabels(labelOrder.slice(0, budget), pos, {
     radiusOf: radius,
     labelOf: shortName,
-    charWidth: 6.1 / view.k,
-    lineHeight: 15 / view.k,
+    charWidth: (FS_NAME * 0.52) / ks,
+    lineHeight: (FS_NAME + 3) / ks,
+    gap: 6 / ks,
+    sides: ['above', 'below', 'right', 'left'],
+    bounds: visible,
   });
+
+  /* Where a name is drawn, for the side the placer chose for it. */
+  const labelAt = (p, r, side = 'above') => {
+    if (side === 'below') return { x: p.x, y: p.y + r + (6 + FS_NAME - 2) / ks, textAnchor: 'middle' };
+    if (side === 'right') return { x: p.x + r + 5 / ks, y: p.y + (FS_NAME * 0.35) / ks, textAnchor: 'start' };
+    if (side === 'left') return { x: p.x - r - 5 / ks, y: p.y + (FS_NAME * 0.35) / ks, textAnchor: 'end' };
+    return { x: p.x, y: p.y - r - 6 / ks, textAnchor: 'middle' };
+  };
 
   const edge = (l) => {
     const a = pos[l.supplier];
@@ -423,18 +483,18 @@ export default function SupplierTierGraph({
     // Keep arrowheads outside the node circles, including while zooming.
     const al = Math.hypot(cx - a.x, cy - a.y) || 1;
     const bl = Math.hypot(b.x - cx, b.y - cy) || 1;
-    const ap = Math.min(radius(l.supplier) + 3 / view.k, d / 3);
-    const bp = Math.min(radius(l.customer) + 5 / view.k, d / 3);
+    const ap = Math.min(radius(l.supplier) + 3 / ks, d / 3);
+    const bp = Math.min(radius(l.customer) + 5 / ks, d / 3);
     const path = `M ${a.x + (cx - a.x) / al * ap} ${a.y + (cy - a.y) / al * ap} Q ${cx} ${cy} ${b.x - (b.x - cx) / bl * bp} ${b.y - (b.y - cy) / bl * bp}`;
 
     return (
       <g key={l.key} className="stg-edge" opacity={faded ? 0.07 : selected ? 1 : 0.7}>
         <path d={path} fill="none"
           stroke={selected ? C.accent : C.dim}
-          strokeWidth={(selected ? 2 : 1.2) / view.k}
-          strokeDasharray={ev.dash ? ev.dash.split(' ').map((v) => Number(v) / view.k).join(' ') : undefined}
+          strokeWidth={(selected ? 2 : 1.2) / ks}
+          strokeDasharray={ev.dash ? ev.dash.split(' ').map((v) => Number(v) / ks).join(' ') : undefined}
           markerEnd={`url(#${markerId}-arrow${selected ? '-sel' : ''})`} />
-        <path d={path} fill="none" stroke="transparent" strokeWidth={12 / view.k}
+        <path d={path} fill="none" stroke="transparent" strokeWidth={12 / ks}
           style={{ cursor: onSelectLink ? 'pointer' : 'default' }}
           role="button" tabIndex={0}
           aria-label={`${companies[l.supplier].name} supplies ${companies[l.customer].name}. ${ev.label}. Open the citation.`}
@@ -491,27 +551,27 @@ export default function SupplierTierGraph({
             + (pinnedHere ? '\npinned where you put it' : '')
             + '\ndrag to move it · click to lift its neighbourhood · double-click to centre on it'}
         </title>
-        {isRoot && <circle cx={p.x} cy={p.y} r={r + 5} fill="none" stroke={C.text} strokeWidth={1.1 / view.k} opacity={faded ? 0.3 : 0.75} />}
+        {isRoot && <circle cx={p.x} cy={p.y} r={r + 5} fill="none" stroke={C.text} strokeWidth={1.1 / ks} opacity={faded ? 0.3 : 0.75} />}
         {onFrontier && !isRoot && (
-          <circle cx={p.x} cy={p.y} r={r + 3.5} fill="none" stroke={C.faint} strokeWidth={0.8 / view.k} strokeDasharray={`${2 / view.k} ${3 / view.k}`} opacity={faded ? 0.25 : 0.9} />
+          <circle cx={p.x} cy={p.y} r={r + 3.5} fill="none" stroke={C.faint} strokeWidth={0.8 / ks} strokeDasharray={`${2 / ks} ${3 / ks}`} opacity={faded ? 0.25 : 0.9} />
         )}
         {/* A pinned node is marked, because a reader who drags one and
             then wonders why the layout stopped obeying the physics is
             owed the reason on the node itself. */}
         {pinnedHere && !faded && (
-          <circle cx={p.x} cy={p.y} r={r + 2.5} fill="none" stroke={C.accent} strokeWidth={1.4 / view.k} />
+          <circle cx={p.x} cy={p.y} r={r + 2.5} fill="none" stroke={C.accent} strokeWidth={1.4 / ks} />
         )}
         <circle className="stg-dot" cx={p.x} cy={p.y} r={r} fill={fill} />
         {showLabel && (
           <>
-            <text x={p.x} y={p.y - r - 6 / view.k} textAnchor="middle" fill={C.text} fontSize={FS_NAME / view.k}
-              stroke={C.panel2} strokeWidth={3.5 / view.k} paintOrder="stroke" strokeLinejoin="round"
+            <text {...labelAt(p, r, labelled.where?.get(id))} fill={C.text} fontSize={FS_NAME / ks}
+              stroke={C.panel2} strokeWidth={3.5 / ks} paintOrder="stroke" strokeLinejoin="round"
               style={{ pointerEvents: 'none' }}>
               {shortName(id)}
             </text>
             {(isRoot || (halo && degree <= 1)) && (
-              <text x={p.x} y={p.y + r + (FS_SUB + 3) / view.k} textAnchor="middle" fill={C.faint} fontSize={FS_SUB / view.k}
-                stroke={C.panel2} strokeWidth={3 / view.k} paintOrder="stroke" strokeLinejoin="round"
+              <text x={p.x} y={p.y + r + (FS_SUB + 3) / ks + (labelled.where?.get(id) === 'below' ? (FS_NAME + 4) / ks : 0)} textAnchor="middle" fill={C.faint} fontSize={FS_SUB / ks}
+                stroke={C.panel2} strokeWidth={3 / ks} paintOrder="stroke" strokeLinejoin="round"
                 style={{ pointerEvents: 'none' }}>
                 {`T${t} · ${index.countryName(c.country)}`}
               </text>
@@ -609,7 +669,7 @@ export default function SupplierTierGraph({
       {/* Reserved legend space; stacks below the graph on narrow screens. */}
       {overlay && (
         <aside className="stg-legend" aria-label="Graph legend and selection" style={{
-          background: C.panel, border: `1px solid ${C.line}`, borderRadius: 6,
+          background: C.panel, border: `1px solid ${C.line}`, borderRadius: 8,
           padding: 16, overscrollBehavior: 'contain',
         }}>
           {overlay}
@@ -618,14 +678,14 @@ export default function SupplierTierGraph({
 
       <div className="mono" style={{
         position: 'absolute', right: 10, bottom: 10, fontSize: 12, color: C.faint,
-        background: C.panel, border: `1px solid ${C.line}`, borderRadius: 4, padding: '2px 7px',
+        background: C.panel, border: `1px solid ${C.line}`, borderRadius: 6, padding: '2px 7px',
         pointerEvents: 'none',
       }}>{zoomPct}</div>
 
       {settling && (
         <div className="mono" aria-live="polite" style={{
           position: 'absolute', left: 10, bottom: 10, background: C.panel, border: `1px solid ${C.line}`,
-          borderRadius: 4, padding: '5px 9px', fontSize: 12, color: C.dim, pointerEvents: 'none',
+          borderRadius: 6, padding: '5px 9px', fontSize: 12, color: C.dim, pointerEvents: 'none',
         }}>
           {`Settling ${nodeIds.length} firms… ${Math.round(progress * 100)}%`}
         </div>

@@ -119,19 +119,19 @@ export default function FacilitySearch({ onPick, suggestionCount = 8, autoFocus 
    of the row was empty. The list flows into as many columns as the width
    allows, which is what a full-width workspace is for. */
 const listStyle = {
-  listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '0 24px',
+  listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8,
   gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
 };
-/* These ARE interactive, so they keep a pointer cursor and a hover state —
-   but a full border on every row turned a ranked list into eight competing
-   boxes. Structure comes from a divider; the boundary is the list's, not
-   each row's. */
+/* These ARE interactive, so they keep a pointer cursor and a hover state.
+   A full border on every row once turned a ranked list into eight
+   competing boxes; a soft filled tile with no outline reads as one list of
+   pickable things, and the hover wash says which one is under the pointer. */
 const rowButtonStyle = {
-  width: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left',
-  background: 'transparent', border: 'none', borderBottom: `1px solid ${C.line}`, borderRadius: 4,
-  padding: '9px 10px', fontFamily: 'inherit', fontSize: 13, color: C.text, cursor: 'pointer', minHeight: 0,
+  width: '100%', height: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left',
+  background: 'rgba(255,255,255,.025)', border: '1px solid transparent', borderRadius: 10,
+  padding: '10px 12px', fontFamily: 'inherit', fontSize: 13, color: C.text, cursor: 'pointer', minHeight: 0,
 };
 const inputStyle = {
-  width: '100%', background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 5,
-  color: C.text, fontFamily: 'inherit', fontSize: 14, padding: '10px 12px',
+  width: '100%', background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 10,
+  color: C.text, fontFamily: 'inherit', fontSize: 14, padding: '10px 14px', minHeight: 44,
 };

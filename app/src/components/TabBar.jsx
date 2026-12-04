@@ -11,13 +11,15 @@ import { Tabs } from '../ui/primitives.jsx';
    panels it controls are the Pane elements in App, which carry ids of the
    form "pane-<key>". */
 
+const ICONS = { map: 'map', flow: 'flow', intel: 'activity' };
+
 export default function TabBar({ panes, tab, setTab }) {
   return (
     <Tabs
       label="Panel"
       idPrefix="panetab"
       panelIdFor={(v) => `pane-${v}`}
-      tabs={Object.entries(panes).map(([value, label]) => ({ value, label }))}
+      tabs={Object.entries(panes).map(([value, label]) => ({ value, label, icon: ICONS[value] }))}
       value={tab}
       onChange={setTab}
       style={{ display: 'flex' }}

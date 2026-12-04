@@ -40,8 +40,8 @@ import Logo from './Logo.jsx';
    ==================================================================== */
 
 const card = {
-  border: `1px solid ${C.line}`, borderRadius: 4, background: C.panel,
-  padding: '5px 7px', marginBottom: 4,
+  border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel,
+  padding: '7px 9px', marginBottom: 6,
 };
 
 function Col({ title, note, children }) {
@@ -51,8 +51,8 @@ function Col({ title, note, children }) {
        name on two lines without clipping it; past that the row scrolls, as
        it always could. */
     <div style={{ minWidth: 126, flex: 1 }}>
-      <div className="mono" style={{ fontSize: 11, color: C.faint, marginBottom: 4 }}>{title}</div>
-      {note && <div className="mono" style={{ fontSize: 11, color: C.faint, opacity: 0.8, marginBottom: 4 }}>{note}</div>}
+      <div className="mono" style={{ fontSize: 12, color: C.faint, marginBottom: 4 }}>{title}</div>
+      {note && <div className="mono" style={{ fontSize: 12, color: C.faint, opacity: 0.8, marginBottom: 4 }}>{note}</div>}
       {children}
     </div>
   );
@@ -89,14 +89,14 @@ export default function CompanyChainSpread({ cid, field, setSel }) {
         onClick={() => open(r.cid)} onKeyDown={onEnterSpace(() => open(r.cid))}
         style={{ ...card, borderLeft: `3px solid ${tone}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-          <span style={{ fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-            <Logo cid={r.cid} size={13} />{co.name}
+          <span style={{ fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+            <Logo cid={r.cid} size={14} />{co.name}
           </span>
           {side === 'down'
-            ? <span className="mono" style={{ fontSize: 11, color: tone, fontWeight: 600 }}>{(r.contribution || 0).toFixed(3)}</span>
-            : showPct && <span className="mono" style={{ fontSize: 11, color: C.dim }}>{`${(r.rel * 100).toFixed(0)}%`}</span>}
+            ? <span className="mono" style={{ fontSize: 12, color: C.text, fontWeight: 600 }}>{(r.contribution || 0).toFixed(3)}</span>
+            : showPct && <span className="mono" style={{ fontSize: 12, color: C.dim }}>{`${(r.rel * 100).toFixed(0)}%`}</span>}
         </div>
-        <div className="mono" style={{ fontSize: 11, color: C.faint }}>
+        <div className="mono" style={{ fontSize: 12, color: C.faint }}>
           {side === 'down'
             ? `${(r.rel * 100).toFixed(0)}% supplier-revenue share`
             : `HQ: ${COUNTRY_NAMES[co.country] || co.country}`}
@@ -105,12 +105,12 @@ export default function CompanyChainSpread({ cid, field, setSel }) {
     );
   };
 
-  const empty = <div className="mono" style={{ fontSize: 11, color: C.faint }}>—</div>;
+  const empty = <div className="mono" style={{ fontSize: 12, color: C.faint }}>—</div>;
   const selfContribution = field ? companyContribution(self, field) : null;
 
   return (
     <div>
-      <div className="mono" style={{ fontSize: 11, color: C.copper, margin: '10px 0 5px', lineHeight: 1.5 }}>
+      <div className="mono" style={{ fontSize: 12, color: C.copper, margin: '10px 0 5px', lineHeight: 1.5 }}>
         MODELED CHAIN · TWO LAYERS EACH SIDE
         <span style={{ color: C.faint }}>
           {' · upstream % = supplier’s sales share along the path · downstream % = supplier-revenue share, value = modeled contribution'}
@@ -130,14 +130,14 @@ export default function CompanyChainSpread({ cid, field, setSel }) {
         <Col title="THIS COMPANY">
           <div style={{ ...card, borderLeft: `3px solid ${C.copper}`, background: C.panel2 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-              <span style={{ fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-                <Logo cid={cid} size={13} />{self.name}
+              <span style={{ fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                <Logo cid={cid} size={14} />{self.name}
               </span>
               {selfContribution != null && (
-                <span className="mono" style={{ fontSize: 11, color: C.copper, fontWeight: 600 }}>{selfContribution.toFixed(3)}</span>
+                <span className="mono" style={{ fontSize: 12, color: C.text, fontWeight: 600 }}>{selfContribution.toFixed(3)}</span>
               )}
             </div>
-            <div className="mono" style={{ fontSize: 11, color: C.faint }}>
+            <div className="mono" style={{ fontSize: 12, color: C.faint }}>
               {`HQ: ${COUNTRY_NAMES[self.country] || self.country}`}
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function CompanyChainSpread({ cid, field, setSel }) {
         </Col>
       </div>
       {!field && (
-        <p className="mono" style={{ fontSize: 11, color: C.faint, margin: '6px 0 0', lineHeight: 1.55 }}>
+        <p className="mono" style={{ fontSize: 12, color: C.faint, margin: '6px 0 0', lineHeight: 1.55 }}>
           The downstream half is share-weighted against the active operational field, which is not available in this
           context, so only the upstream half is drawn.
         </p>

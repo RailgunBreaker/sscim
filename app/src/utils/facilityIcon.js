@@ -139,15 +139,21 @@ export function clusterIconHtml({ count, impact = 0, size = 22, selected = false
      reaches it should be able to carry markup. */
   const n = Math.max(0, Math.floor(Number(count) || 0));
   const label = n > 99 ? '99+' : String(n).replace(/[^\d]/g, '');
-  const fontSize = Math.max(8, Math.round(size * (label.length > 2 ? 0.34 : 0.42)));
+  const fontSize = Math.max(10, Math.round(size * (label.length > 2 ? 0.36 : 0.44)));
 
+  /* The count is written in the text colour and the state is carried by
+     the ring and a tint of the fill, so a number is never read off a
+     colour; the outer ring in the page colour separates a group from the
+     links and halos underneath it. */
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"
     style="overflow:visible;display:block">
-    <rect x="1" y="1" width="${size - 2}" height="${size - 2}" rx="${size * 0.3}"
-      fill="${C.panel}" fill-opacity="0.94" stroke="${stroke}" stroke-width="${selected || inHazard ? 2 : 1.4}"/>
+    <rect x="-1" y="-1" width="${size + 2}" height="${size + 2}" rx="${size * 0.34 + 1}" fill="none" stroke="#101214" stroke-width="2.5" stroke-opacity="0.9"/>
+    <rect x="1" y="1" width="${size - 2}" height="${size - 2}" rx="${size * 0.32}"
+      fill="${C.panel}" fill-opacity="0.96" stroke="${stroke}" stroke-width="${selected || inHazard ? 2.2 : 1.8}"/>
+    <rect x="2.5" y="2.5" width="${size - 5}" height="${size - 5}" rx="${size * 0.26}" fill="${accent}" fill-opacity="0.18"/>
     <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
-      font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-      font-size="${fontSize}" font-weight="700" fill="${accent}">${label}</text>
+      font-family="Segoe UI Variable Text, Segoe UI, Inter, Roboto, Helvetica, Arial, sans-serif"
+      font-size="${fontSize}" font-weight="700" fill="${C.text}">${label}</text>
   </svg>`;
 }
 

@@ -60,7 +60,7 @@ export default function FacilityDetail({ facilityId, setSel, model }) {
     const other = FACILITY_LAYER.FACILITY_BY_ID[otherId];
     if (!other) return null;
     return (
-      <li key={`${dir}:${l.from}:${l.to}`} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 6px', border: `1px solid ${C.line}`, borderRadius: 4, background: C.panel }}>
+      <li key={`${dir}:${l.from}:${l.to}`} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 6px', border: `1px solid ${C.line}`, borderRadius: 6, background: C.panel }}>
         <span aria-hidden style={{ fontSize: 12 }}>{flagEmoji(other.country)}</span>
         <button type="button" onClick={() => setSel({ type: 'facility', id: other.id })}
           style={{ flex: 1, textAlign: 'left', background: 'transparent', border: 'none', padding: 0, font: 'inherit', fontSize: 12, color: C.text, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -115,7 +115,7 @@ export default function FacilityDetail({ facilityId, setSel, model }) {
               style={{ flex: '0 0 150px', textAlign: 'left', background: 'transparent', border: 'none', padding: 0, font: 'inherit', fontSize: 12, color: C.text, cursor: 'pointer' }}>
               {r.stageName}
             </button>
-            <div style={{ flex: 1, height: 5, background: C.panel, borderRadius: 3, overflow: 'hidden' }}>
+            <div style={{ flex: 1, height: 5, background: C.panel, borderRadius: 5, overflow: 'hidden' }}>
               <div style={{ width: `${Math.min(100, r.share * 100)}%`, height: '100%', background: C.copper, opacity: 0.8 }} />
             </div>
             <span className="mono" style={{ fontSize: 12, width: 38, textAlign: 'right', color: live ? C.copper : C.faint }}>

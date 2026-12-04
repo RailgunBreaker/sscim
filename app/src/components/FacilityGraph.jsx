@@ -290,6 +290,26 @@ export default function FacilityGraph({
   const box = view || baseBox;
   const viewBox = `${box.x} ${box.y} ${box.w} ${box.h}`;
 
+  /* When the drawing is wider than its column it scrolls (see below), and
+     it used to open scrolled to the far left: a column of suppliers, with
+     the plant the reader asked about at the very edge and every customer
+     out of sight. It opens centred on the plant in focus instead. */
+  const scrollRef = useRef(null);
+  useEffect(() => {
+    const el = scrollRef.current;
+    const svg = svgRef.current;
+    if (!el || !svg || !layout || el.scrollWidth <= el.clientWidth + 2) return;
+    const scale = svg.getBoundingClientRect().width / baseBox.w;
+    const cxPx = (layout.cx - baseBox.x) * scale;
+    // Room for a full column of names either side: centre the plant.
+    // Otherwise keep it near the right edge with its own name whole and
+    // its direct suppliers' names in view, rather than a centred plant
+    // with nothing legible around it.
+    const roomy = el.clientWidth >= (2 * COL_W + 2 * LABEL_GUTTER) * scale;
+    el.scrollLeft = Math.max(0, roomy ? cxPx - el.clientWidth / 2 : cxPx - el.clientWidth + 120);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusId, traversal?.nodes.length, baseBox.w]);
+
   const zoomBy = useCallback((factor) => {
     setView((prev) => {
       const cur = prev || baseBox;
@@ -543,9 +563,9 @@ export default function FacilityGraph({
           scrolls instead. Below that width the picture is pannable (and
           scrollable) rather than illegible; above it, it still fills the
           space. Type size is therefore never a function of hop depth. */}
-      <div style={{ overflowX: 'auto', overflowY: 'hidden', maxWidth: '100%' }}>
+      <div ref={scrollRef} style={{ overflowX: 'auto', overflowY: 'hidden', maxWidth: '100%' }}>
       <svg ref={svgRef} viewBox={viewBox} width="100%"
-        style={{ display: 'block', minWidth: baseBox.w, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 6, touchAction: 'none', maxHeight: compact ? 380 : '62vh' }}
+        style={{ display: 'block', minWidth: baseBox.w, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 8, touchAction: 'none', maxHeight: compact ? 380 : '62vh' }}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}
         role="img"
         aria-label={a11yLabel}>
@@ -626,6 +646,6 @@ export default function FacilityGraph({
 }
 
 const ctrlStyle = {
-  fontSize: 11, padding: '3px 8px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer',
+  fontSize: 11, padding: '3px 8px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer',
   background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, minHeight: 0, minWidth: 28,
 };

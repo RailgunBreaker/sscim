@@ -43,7 +43,7 @@ export default function FacilityConnectionDetail({ link, viewFrom, onFocus, onSe
 
   return (
     <section aria-label="Explanation of the selected modeled connection"
-      style={{ border: `1px solid ${C.copperDim}`, borderRadius: 6, background: C.panel, padding: '10px 12px' }}>
+      style={{ border: `1px solid ${C.copperDim}`, borderRadius: 8, background: C.panel, padding: '10px 12px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 7, flexWrap: 'wrap' }}>
         <span className="mono" style={{ fontSize: 12, color: C.copper }}>
           MODELED STAGE-MEDIATED RELATIONSHIP
@@ -134,6 +134,6 @@ function shortName(name) {
 }
 
 const chipStyle = {
-  fontSize: 12, padding: '3px 9px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer',
+  fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer',
   background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, minHeight: 0,
 };

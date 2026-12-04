@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { RELEASES, KIND_LABEL, KIND_COLOR } from '../data/releases.js';
 import { T, LANG_LABELS } from './i18n.js';
 import SiteMap from '../components/SiteMap.jsx';
-import ThemeToggle from '../components/ThemeToggle.jsx';
+import SiteHeader from '../components/SiteHeader.jsx';
+import Icon from '../ui/Icon.jsx';
+import { useScrollSpy, BackToTop, TOC_CSS } from '../components/ReadingAids.jsx';
 import { BASE_CSS, FOOT_CSS } from '../ui/css.js';
 
 /* ====================================================================
@@ -10,162 +12,204 @@ import { BASE_CSS, FOOT_CSS } from '../ui/css.js';
 
    Every date on this page is the date the work actually landed in the
    repository, and every entry says what was built rather than what it
-   means. Release notes are the easiest place in a project to start
-   overclaiming, so each release also carries a "still doesn't know"
-   block: a reader who only ever reads this page should come away with an
-   accurate sense of what the tool can and cannot do.
+   means. Each release also carries a "still doesn't know" block, so a
+   reader who only ever reads this page comes away with an accurate sense
+   of what the tool can and cannot do.
 
    The page chrome is translated; the release entries themselves are kept
-   in English and labelled as such. Machine-translating technical release
-   notes into three languages would produce three subtly different
-   accounts of what the model does, which is precisely the kind of drift
-   this project spends its effort avoiding.
+   in English and labelled as such.
 
-   ON THE PRESENTATION. Each change used to be a bordered card with a
-   coloured, letter-spaced, 8.5px all-caps pill welded to its left edge —
-   a hundred boxes and a hundred pills down one page. The kind is now a
-   word in a fixed column with a small dot beside it, and the changes
-   share one set of hairline rules. The timeline rail stays, because a
-   changelog is a sequence and the rail is the one piece of decoration
-   here that says so.
+   December 2026 redesign: each release is a card on the timeline, with its
+   version and date as badges; the kinds of change can be filtered (a reader
+   looking for fixes should not have to read past every addition); and a
+   release index on the right tracks where you are on a long page.
    ==================================================================== */
 
 const STYLE = `
 ${BASE_CSS}
 ${FOOT_CSS}
+${TOC_CSS}
 
-.lead-in{padding:var(--s7) 0 var(--s5);border-bottom:1px solid var(--rule)}
-.lead-in h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.022em}
+.lead-in{padding:var(--s8) 0 var(--s6);border-bottom:1px solid var(--rule)}
+.lead-in .eyebrow{color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.lead-in h1{font-size:clamp(32px,4vw,50px);line-height:1.06;letter-spacing:-.032em;margin-top:var(--s4);font-weight:700}
 .lead-in h1 em{font-style:normal;color:var(--accent)}
-.lead-in .lede{margin-top:var(--s4);max-width:58ch}
+.lead-in .lede{margin-top:var(--s4);max-width:62ch}
+.lead-in .callout{margin-top:var(--s5);max-width:72ch}
 
-.timeline{position:relative;padding:var(--s6) 0 var(--s5);max-width:860px}
-.timeline::before{content:"";position:absolute;left:5px;top:0;bottom:var(--s6);width:1px;background:var(--rule)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:var(--s8);align-items:start;padding-top:var(--s6)}
 
-.rel{position:relative;padding:0 0 var(--s7) var(--s6)}
+.filters{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;position:sticky;top:var(--head-h);z-index:5;padding:var(--s3) 0;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule-soft);margin-bottom:var(--s5)}
+.filters > span{font-size:var(--t-meta);color:var(--ink-3);margin-right:var(--s1)}
+.filters .chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+.timeline{position:relative;max-width:880px}
+.timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:var(--s6);width:2px;background:linear-gradient(var(--accent-dim),var(--rule) 30%,var(--rule-soft))}
+
+.rel{position:relative;padding:0 0 var(--s6) var(--s6)}
 .rel::before{
-  content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;
-  background:var(--page);border:2px solid var(--control);
+  content:"";position:absolute;left:0;top:22px;width:16px;height:16px;border-radius:50%;
+  background:var(--page);border:2px solid var(--control);box-shadow:0 0 0 4px var(--page);
 }
 .rel.first::before{border-color:var(--accent);background:var(--accent)}
-.relhead{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
-.relhead time{font-size:var(--t-meta);color:var(--ink-3);font-variant-numeric:tabular-nums}
-.relhead .ver{font-family:var(--mono);font-size:var(--t-meta);color:var(--ink-3)}
-.relhead .newest{font-size:var(--t-meta);color:var(--accent);font-weight:600}
-.rel h2{font-size:var(--t-h2);line-height:1.22;margin:var(--s2) 0 var(--s3);max-width:34ch}
-.rel .relled{font-size:var(--t-body);color:var(--ink-2);line-height:1.6;max-width:66ch;margin-bottom:var(--s4)}
+.rel .card{padding:var(--s5)}
+.relhead{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.relhead .badge{font-variant-numeric:tabular-nums}
+.relhead .ver{font-family:var(--mono)}
+.relhead .count{margin-left:auto;font-size:var(--t-meta);color:var(--ink-3)}
+.rel h2{font-size:var(--t-h2);line-height:1.22;margin:var(--s3) 0 var(--s2);letter-spacing:-.02em}
+.rel .relled{font-size:var(--t-body);color:var(--ink-2);line-height:1.65;max-width:70ch;margin-bottom:var(--s4)}
 
-.changes{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.changes{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .changes > li{
   display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--s2) var(--s4);
-  padding:var(--s3) 0;border-bottom:1px solid var(--rule-soft);align-items:baseline;
+  padding:var(--s3);border-radius:var(--r2);align-items:baseline;
 }
-.changes .kind{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-meta);color:var(--ink-3)}
-.changes .kind i{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
-.changes p{font-size:var(--t-small);color:var(--ink-2);line-height:1.6;margin:0}
+.changes > li:nth-child(odd){background:var(--sunken)}
+.changes .kind{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-meta);font-weight:600;color:var(--ink-2)}
+.changes .kind i{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
+.changes p{font-size:var(--t-small);color:var(--ink-2);line-height:1.65;margin:0}
+.empty-kind{font-size:var(--t-small);color:var(--ink-3);padding:var(--s3);border:1px dashed var(--rule);border-radius:var(--r2)}
 
-.limits{margin-top:var(--s4);border-left:2px solid var(--warning);padding:var(--s2) 0 var(--s2) var(--s4);max-width:72ch}
-.limits b{display:block;font-size:var(--t-meta);color:var(--ink-3);margin-bottom:3px;font-weight:600}
-.limits{font-size:var(--t-small);color:var(--ink-2);line-height:1.65}
+.limits{margin-top:var(--s4)}
+.limits b{display:block;font-size:var(--t-meta);color:var(--ink);margin-bottom:3px;font-weight:650}
 
-.langbar{display:flex;gap:2px;padding:2px;background:var(--sunken);border:1px solid var(--control);border-radius:var(--r2)}
-.langbar button{min-height:26px;padding:0 9px;border:0;border-radius:var(--r1);background:transparent;color:var(--ink-2);font-size:var(--t-meta);cursor:pointer}
-.langbar button:hover{color:var(--ink)}
-.langbar button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.source{padding:var(--s2) 0 var(--s6) var(--s6);max-width:880px}
 
+@media(max-width:1060px){.layout{grid-template-columns:minmax(0,1fr)}.layout > .toc{display:none}}
 @media(max-width:640px){
-  .langbar button{min-height:40px}
+  .lead-in{padding:var(--s6) 0 var(--s5)}
   .rel{padding-left:var(--s5)}
+  .timeline::before{left:5px}
+  .rel::before{width:12px;height:12px}
+  .rel .card{padding:var(--s4)}
   .changes > li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .source{padding-left:0}
 }
 `;
 
-const LANG_NAMES = { en: 'English', zh: '简体中文 — Simplified Chinese', tw: '繁體中文 — Traditional Chinese', ja: '日本語 — Japanese' };
+const KINDS = Object.keys(KIND_LABEL);
 
 export default function Updates() {
   const [lang, setLang] = useState('en');
+  const [kind, setKind] = useState('all');
   const t = (key) => T[key][lang] ?? T[key].en;
+  const active = useScrollSpy(RELEASES.map((r) => r.id), 160);
+
+  /* How many changes of each kind exist across every release, so a filter
+     says what it will show before it is pressed. */
+  const kindCounts = useMemo(() => {
+    const c = Object.fromEntries(KINDS.map((k) => [k, 0]));
+    for (const rel of RELEASES) for (const ch of rel.changes) c[ch.kind] = (c[ch.kind] || 0) + 1;
+    return c;
+  }, []);
+  const total = Object.values(kindCounts).reduce((a, b) => a + b, 0);
 
   return (
     <>
       <style>{STYLE}</style>
 
-      <header className="site-head">
-        <div className="shell bar">
-          <a className="brand" href="index.html" aria-label="SSCIM home"><img src="sscim-logo.png" alt="SSCIM" /></a>
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="index.html">SSCIM</a>
-            <span className="sep" aria-hidden="true">/</span>
-            <span className="here" aria-current="page">Updates</span>
-          </nav>
-          <nav className="site-nav" aria-label="Site">
-            <div className="langbar" role="group" aria-label="Language">
-              {Object.entries(LANG_LABELS).map(([l, label]) => (
-                <button key={l} type="button" aria-pressed={lang === l}
-                  aria-label={LANG_NAMES[l] || label} onClick={() => setLang(l)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-            <a href="intro.html">{t('navGuide')}</a>
-            <a href="docs.html">{t('navDocs')}</a>
-            <ThemeToggle />
-            <a className="btn btn-primary btn-sm" href="sscim-app.html">{t('navDashboard')}</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader
+        current="updates"
+        labels={{ home: t('navHome'), intro: t('navGuideShort'), docs: t('navDocs'), updates: t('navUpdates') }}
+        lang={lang}
+        setLang={setLang}
+        langLabels={LANG_LABELS}
+        theme
+        cta={t('navDashboard').replace(/\s*→\s*$/, '')}
+      />
 
-      <div className="lead-in">
+      <div className="lead-in glow-bg">
         <div className="shell">
+          <span className="eyebrow"><Icon name="spark" size={15} />{t('tag')}</span>
           <h1>{t('h1a')} <em>{t('h1b')}</em></h1>
           <p className="lede">{t('lede')}</p>
-          <p className="note" style={{ marginTop: 'var(--s4)', maxWidth: '66ch' }}>{t('noteEnglish')}</p>
+          <p className="callout"><Icon name="languages" size={18} /><span>{t('noteEnglish')}</span></p>
         </div>
       </div>
 
-      <div className="shell">
-        <div className="timeline">
-          {RELEASES.map((rel, i) => (
-            <article key={rel.id} id={rel.id} className={`rel${i === 0 ? ' first' : ''}`}>
-              <div className="relhead">
-                <time dateTime={rel.date}>{rel.date}</time>
-                <span className="ver">{rel.version}</span>
-                {i === 0 && <span className="newest">{t('newest')}</span>}
-              </div>
-              <h2>{rel.title}</h2>
-              <p className="relled">{rel.lede}</p>
+      <div className="shell layout">
+        <div>
+          <div className="filters" role="group" aria-label="Filter changes by kind">
+            <span>{t('filterLabel')}</span>
+            <button type="button" className="chip" aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
+              {t('allKinds')} <span className="n">{total}</span>
+            </button>
+            {KINDS.filter((k) => kindCounts[k]).map((k) => (
+              <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? 'all' : k)}>
+                <i aria-hidden="true" style={{ background: KIND_COLOR[k] }} />
+                {KIND_LABEL[k]} <span className="n">{kindCounts[k]}</span>
+              </button>
+            ))}
+          </div>
 
-              <ul className="changes">
-                {rel.changes.map((ch) => (
-                  <li key={ch.text}>
-                    {/* The word carries the meaning; the dot only helps the
-                        eye group them. Nobody has to tell the colours
-                        apart to read this page. */}
-                    <span className="kind">
-                      <i aria-hidden="true" style={{ background: KIND_COLOR[ch.kind] }} />
-                      {KIND_LABEL[ch.kind]}
-                    </span>
-                    <p>{ch.text}</p>
-                  </li>
-                ))}
-              </ul>
+          <div className="timeline">
+            {RELEASES.map((rel, i) => {
+              const shown = kind === 'all' ? rel.changes : rel.changes.filter((ch) => ch.kind === kind);
+              return (
+                <article key={rel.id} id={rel.id} className={`rel${i === 0 ? ' first' : ''}`}>
+                  <div className="card">
+                    <div className="relhead">
+                      {i === 0 && <span className="badge badge-accent"><span className="dot" aria-hidden="true" />{t('newest')}</span>}
+                      <span className="badge ver">{rel.version}</span>
+                      <span className="badge"><Icon name="calendar" size={13} /><time dateTime={rel.date}>{rel.date}</time></span>
+                      <span className="count">{rel.changes.length} {t('changesCount')}</span>
+                    </div>
+                    <h2>{rel.title}</h2>
+                    <p className="relled">{rel.lede}</p>
 
-              {rel.limits && (
-                <p className="limits">
-                  <b>{t('limitsLabel')}</b>
-                  {rel.limits}
-                </p>
-              )}
-            </article>
-          ))}
+                    {shown.length ? (
+                      <ul className="changes">
+                        {shown.map((ch) => (
+                          <li key={ch.text}>
+                            {/* The word carries the meaning; the dot only helps
+                                the eye group them. */}
+                            <span className="kind">
+                              <i aria-hidden="true" style={{ background: KIND_COLOR[ch.kind] }} />
+                              {KIND_LABEL[ch.kind]}
+                            </span>
+                            <p>{ch.text}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="empty-kind">{t('noneOfKind')}</p>
+                    )}
+
+                    {rel.limits && (
+                      <p className="callout callout-warn limits">
+                        <Icon name="alert" size={17} />
+                        <span><b>{t('limitsLabel')}</b>{rel.limits}</span>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="meta source">
+            {t('sourceNote')}{' '}
+            <a href="docs/MODEL_ROADMAP.md.html">{t('roadmapLink')}</a>.
+          </p>
         </div>
 
-        <p className="meta" style={{ paddingBottom: 'var(--s5)' }}>
-          {t('sourceNote')}{' '}
-          <a href="docs/MODEL_ROADMAP.md.html">{t('roadmapLink')}</a>.
-        </p>
+        <nav className="toc" aria-label={t('releasesLabel')}>
+          <p><Icon name="list" size={14} />{t('releasesLabel')}</p>
+          <ul>
+            {RELEASES.map((rel) => (
+              <li key={rel.id}>
+                <a href={`#${rel.id}`} className={active === rel.id ? 'here' : undefined} aria-current={active === rel.id ? 'location' : undefined}>
+                  <span className="mono" style={{ display: 'block', fontSize: 'var(--t-meta)', color: 'var(--ink-3)', fontWeight: 400 }}>{rel.version} · {rel.date}</span>
+                  {rel.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
+      <BackToTop />
       <SiteMap current="updates" />
     </>
   );

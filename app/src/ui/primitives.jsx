@@ -17,7 +17,8 @@
         in colour, a word or a shape carries it too.
    ==================================================================== */
 import { forwardRef, useId, useState, useRef, useEffect } from 'react';
-import { color, space, font, radius, control, focusRing, typeStyle, tabular } from './tokens.js';
+import { color, space, font, radius, control, focusRing, typeStyle, tabular, shadow, withAlpha } from './tokens.js';
+import Icon from './Icon.jsx';
 
 /* Touch targets. Below 560px every control grows to 44px, which is the
    floor for a finger. Applied here rather than in each component so that
@@ -48,12 +49,14 @@ const BUTTON_VARIANTS = {
     color: color.text.onAccent,
     border: `1px solid ${color.state.accent}`,
     fontWeight: font.weight.semibold,
+    boxShadow: '0 1px 2px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22)',
   },
   secondary: {
-    background: 'transparent',
+    background: color.surface.panel,
     color: color.text.primary,
     border: `1px solid ${color.border.control}`,
     fontWeight: font.weight.medium,
+    boxShadow: '0 1px 2px rgba(0,0,0,.22)',
   },
   /* No border at all. For tertiary actions that must not compete. */
   quiet: {
@@ -88,10 +91,11 @@ export const Button = forwardRef(function Button(
         justifyContent: 'center',
         gap: space.xs + 2,
         minHeight: h,
-        padding: `0 ${size === 'sm' ? space.sm + 2 : space.md}px`,
+        padding: `0 ${size === 'sm' ? space.sm + 2 : space.md + 2}px`,
         borderRadius: radius.md,
         fontFamily: 'inherit',
         fontSize: size === 'sm' ? font.size.meta : font.size.secondary,
+        transition: 'background-color .15s, border-color .15s, color .15s, box-shadow .15s, filter .15s',
         lineHeight: 1,
         cursor: 'pointer',
         textDecoration: 'none',
@@ -127,13 +131,14 @@ export const IconButton = forwardRef(function IconButton({ label, size = 'md', s
         justifyContent: 'center',
         width: h,
         height: h,
-        background: 'transparent',
+        background: color.surface.panel,
         color: color.text.secondary,
         border: `1px solid ${color.border.control}`,
         borderRadius: radius.md,
         cursor: 'pointer',
         fontFamily: 'inherit',
         fontSize: font.size.secondary,
+        transition: 'background-color .15s, border-color .15s, color .15s, box-shadow .15s',
         ...style,
       }}
       {...rest}
@@ -157,10 +162,11 @@ export function SegmentedControl({ options, value, onChange, label, size = 'md',
       style={{
         display: 'inline-flex',
         background: color.surface.sunken,
-        border: `1px solid ${color.border.control}`,
-        borderRadius: radius.md,
-        padding: 2,
+        border: `1px solid ${color.border.subtle}`,
+        borderRadius: radius.lg - 2,
+        padding: 3,
         gap: 2,
+        boxShadow: 'inset 0 1px 2px rgba(0,0,0,.2)',
         /* At 375px a four-option control is wider than the viewport. It
            scrolls ITSELF rather than widening the page — horizontal page
            scroll is the defect, a scrollable control is not. */
@@ -184,12 +190,17 @@ export function SegmentedControl({ options, value, onChange, label, size = 'md',
             className="ui-button"
             style={{
               ...focusable,
-              minHeight: h - 4,
+              minHeight: h - 6,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
               padding: `0 ${space.md}px`,
               background: active ? color.state.accent : 'transparent',
               color: o.disabled ? color.text.muted : active ? color.text.onAccent : color.text.secondary,
               border: 'none',
-              borderRadius: radius.sm,
+              borderRadius: radius.md - 1,
+              boxShadow: active ? '0 1px 2px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.2)' : 'none',
+              transition: 'background-color .15s, color .15s',
               fontFamily: 'inherit',
               fontSize: font.size.secondary,
               fontWeight: active ? font.weight.semibold : font.weight.regular,
@@ -198,6 +209,7 @@ export function SegmentedControl({ options, value, onChange, label, size = 'md',
               whiteSpace: 'nowrap',
             }}
           >
+            {o.icon && <Icon name={o.icon} size={15} />}
             {o.label}
           </button>
         );
@@ -240,7 +252,7 @@ export function Tabs({ tabs, value, onChange, label, idPrefix = 'tab', panelIdFo
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
-      style={{ display: 'flex', gap: space.xs, borderBottom: `1px solid ${color.border.subtle}`, overflowX: 'auto', ...style }}
+      style={{ display: 'flex', gap: 2, borderBottom: `1px solid ${color.border.subtle}`, overflowX: 'auto', scrollbarWidth: 'thin', ...style }}
     >
       {tabs.map((t) => {
         const active = t.value === value;
@@ -263,8 +275,13 @@ export function Tabs({ tabs, value, onChange, label, idPrefix = 'tab', panelIdFo
               /* The active tab is marked by a rule under it, not a box
                  around it. */
               borderBottom: `2px solid ${active ? color.state.accent : 'transparent'}`,
-              padding: `${space.sm}px ${space.md}px`,
+              borderRadius: `${radius.sm}px ${radius.sm}px 0 0`,
+              padding: `${space.sm + 2}px ${space.md}px`,
               marginBottom: -1,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              transition: 'color .15s, border-color .15s, background-color .15s',
               fontFamily: 'inherit',
               fontSize: font.size.secondary,
               fontWeight: active ? font.weight.semibold : font.weight.regular,
@@ -272,9 +289,10 @@ export function Tabs({ tabs, value, onChange, label, idPrefix = 'tab', panelIdFo
               whiteSpace: 'nowrap',
             }}
           >
+            {t.icon && <Icon name={t.icon} size={15} />}
             {t.label}
             {t.count != null && (
-              <span style={{ ...tabular, marginLeft: space.xs + 2, color: color.text.muted, fontSize: font.size.meta }}>{t.count}</span>
+              <span style={{ ...tabular, color: active ? color.text.accent : color.text.muted, fontSize: 12, padding: '0 7px', borderRadius: radius.pill, background: active ? color.surface.selected : color.surface.sunken }}>{t.count}</span>
             )}
           </button>
         );
@@ -293,7 +311,8 @@ export function Panel({ children, flush = false, tone = 'panel', style, ...rest 
       style={{
         background: tone === 'sunken' ? color.surface.sunken : color.surface.panel,
         border: `1px solid ${color.border.default}`,
-        borderRadius: radius.lg,
+        borderRadius: radius.xl,
+        boxShadow: shadow.card,
         padding: flush ? 0 : space.lg,
         ...style,
       }}
@@ -346,10 +365,10 @@ export function StatusBadge({ tone = 'neutral', children, title, style }) {
         display: 'inline-flex',
         alignItems: 'center',
         gap: space.xs + 2,
-        padding: `2px ${space.sm}px`,
-        borderRadius: radius.sm,
-        background: 'transparent',
-        border: `1px solid ${c}`,
+        padding: `2px ${space.sm + 2}px`,
+        borderRadius: radius.pill,
+        background: withAlpha(c, 0.1),
+        border: `1px solid ${withAlpha(c, 0.45)}`,
         color: c,
         fontSize: font.size.meta,
         fontWeight: font.weight.medium,
@@ -416,7 +435,7 @@ export function Disclosure({ summary, children, defaultOpen = false, style }) {
           textAlign: 'left',
         }}
       >
-        <span aria-hidden="true" style={{ display: 'inline-block', width: 10, transform: open ? 'rotate(90deg)' : 'none' }}>›</span>
+        <Icon name="chevronRight" size={14} style={{ transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }} />
         {summary}
       </button>
       <div id={id} hidden={!open} style={{ ...typeStyle.secondary, paddingLeft: space.lg, paddingBottom: space.sm }}>
@@ -430,9 +449,12 @@ export function Disclosure({ summary, children, defaultOpen = false, style }) {
 
 /* An empty panel must say what to do next. "No data" is not an empty
    state; it is an unanswered question. */
-export function EmptyState({ title, description, action, style }) {
+export function EmptyState({ title, description, action, icon, style }) {
   return (
     <div style={{ padding: `${space.xl}px ${space.lg}px`, textAlign: 'center', ...style }}>
+      <div aria-hidden="true" style={{ width: 44, height: 44, margin: `0 auto ${space.md}px`, borderRadius: radius.lg, display: 'flex', alignItems: 'center', justifyContent: 'center', background: color.surface.selected, color: color.text.accent }}>
+        <Icon name={icon || 'search'} size={20} />
+      </div>
       <div style={{ ...typeStyle.heading, marginBottom: space.xs }}>{title}</div>
       {description && (
         <p style={{ ...typeStyle.secondary, margin: `0 auto ${space.md}px`, maxWidth: '46ch' }}>{description}</p>

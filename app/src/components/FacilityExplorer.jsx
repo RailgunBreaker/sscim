@@ -96,7 +96,7 @@ export default function FacilityExplorer({ setSel, model }) {
       </div>
 
       {/* the focused plant */}
-      <div style={{ border: `1px solid ${C.copperDim}`, borderRadius: 6, padding: '9px 11px', background: C.panel, marginBottom: 9 }}>
+      <div style={{ border: `1px solid ${C.copperDim}`, borderRadius: 8, padding: '9px 11px', background: C.panel, marginBottom: 9 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, flexWrap: 'wrap' }}>
           <span aria-hidden style={{ fontSize: 13 }}>{flagEmoji(focus.country)}</span>
           <span style={{ flex: 1, fontSize: 13, color: C.text, fontWeight: 600 }}>{focus.name}</span>
@@ -176,7 +176,7 @@ function Header({ onOpenFull }) {
 }
 
 const chipStyle = {
-  fontSize: 12, padding: '3px 9px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer',
+  fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer',
   background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, minHeight: 0,
 };
 function btn(enabled) {

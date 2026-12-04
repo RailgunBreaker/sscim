@@ -4,7 +4,8 @@ import { pageFor } from './docLinks.js';
 import { TAG_ORDER, labelFor } from './docTags.js';
 import { BASE_CSS, FOOT_CSS } from '../ui/css.js';
 import SiteMap from '../components/SiteMap.jsx';
-import ThemeToggle from '../components/ThemeToggle.jsx';
+import SiteHeader from '../components/SiteHeader.jsx';
+import Icon from '../ui/Icon.jsx';
 
 /* ====================================================================
    Docs — the library over every document in the repository.
@@ -48,102 +49,112 @@ const STYLE = `
 ${BASE_CSS}
 ${FOOT_CSS}
 
-.lib{display:grid;grid-template-columns:232px minmax(0,1fr);gap:var(--s7);align-items:start;padding:var(--s6) 0 0}
+/* --- hero: the search is the page's first and largest control --------- */
 
-/* The persistent folder rail. A library of sixty documents in eight
-   folders needs a shape the reader can hold in their head; a flat grid
-   does not have one. */
-.rail{position:sticky;top:76px;max-height:calc(100vh - 110px);overflow:auto}
-.rail h2{font-size:var(--t-meta);font-weight:600;color:var(--ink-3);margin:0 0 var(--s2);padding:0 var(--s2)}
-/* The second heading follows a GROUP, not the first heading, so the
-   adjacent-sibling selector this used never matched and "Topics" sat
-   flush against the last folder. */
-.rail > div + h2{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--rule)}
-.rail button{
-  display:flex;width:100%;gap:var(--s2);align-items:baseline;justify-content:space-between;
-  padding:6px var(--s2);border:0;border-radius:var(--r1);background:transparent;
-  color:var(--ink-2);font-size:var(--t-small);text-align:left;cursor:pointer;line-height:1.35;
-}
-.rail button:hover{background:var(--hover);color:var(--ink)}
-.rail button[aria-pressed="true"]{background:var(--wash);color:var(--ink);font-weight:600;box-shadow:inset 2px 0 var(--accent)}
-.rail button .n{font-variant-numeric:tabular-nums;font-size:var(--t-meta);color:var(--ink-3);font-weight:400;flex-shrink:0}
+.lib-hero{padding:var(--s8) 0 var(--s6);text-align:center;border-bottom:1px solid var(--rule)}
+.lib-hero .eyebrow{color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.lib-hero h1{font-size:clamp(32px,4vw,48px);line-height:1.06;letter-spacing:-.032em;margin-top:var(--s3);font-weight:700}
+.lib-hero .lede{margin:var(--s3) auto 0;max-width:60ch}
 
-/* The toolbar. Every option this page has, on one line, in the order a
-   reader reaches for them — find, narrow, then arrange. Nothing is hidden
-   behind a gear, and nothing shouts. */
-.tools{display:grid;gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid var(--rule)}
-.search-wrap{position:relative;max-width:520px}
-.search-wrap .field{padding-left:34px;padding-right:76px;min-height:40px}
-.search-wrap .glyph{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;font-size:var(--t-small)}
-.search-wrap kbd{
-  position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  font-family:var(--mono);font-size:var(--t-meta);color:var(--ink-3);
-  border:1px solid var(--rule);border-radius:var(--r1);padding:2px 5px;background:var(--panel);
-  pointer-events:none;
-}
-.search-wrap .clearq{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:var(--t-body);padding:4px 6px;border-radius:var(--r1)}
+.search-wrap{position:relative;max-width:680px;margin:var(--s6) auto 0}
+.search-wrap .field{padding-left:48px;padding-right:96px;min-height:56px;font-size:var(--t-lede);border-radius:var(--r4);background:var(--panel);box-shadow:var(--shadow-md),var(--highlight)}
+.search-wrap .glyph{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;display:flex}
+.search-wrap .keys{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;gap:4px;pointer-events:none}
+.search-wrap .clearq{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:var(--sunken);color:var(--ink-2);cursor:pointer;padding:6px;border-radius:var(--r2);display:flex}
 .search-wrap .clearq:hover{color:var(--ink);background:var(--hover)}
 
+/* Topic shortcuts: the library's shape at a glance, one click to narrow. */
+.topics{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center;margin:var(--s5) auto 0;max-width:900px}
+
+.lede-note{max-width:70ch;margin:var(--s5) auto 0;text-align:left}
+
+/* --- the library -------------------------------------------------------- */
+
+.lib{display:grid;grid-template-columns:248px minmax(0,1fr);gap:var(--s6);align-items:start;padding:var(--s6) 0 0}
+
+.rail{position:sticky;top:calc(var(--head-h) + 20px);max-height:calc(100vh - var(--head-h) - 40px);overflow:auto;padding:var(--s3)}
+.rail h2{display:flex;align-items:center;gap:6px;font-size:var(--t-meta);font-weight:650;color:var(--ink);margin:0 0 var(--s2);padding:0 var(--s2)}
+.rail h2 .ico{color:var(--ink-3)}
+.rail > div + h2{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--rule)}
+.rail button{
+  display:flex;width:100%;gap:var(--s2);align-items:center;justify-content:space-between;
+  padding:7px var(--s2);border:0;border-radius:var(--r2);background:transparent;
+  color:var(--ink-2);font-size:var(--t-small);text-align:left;cursor:pointer;line-height:1.35;
+  transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
+}
+.rail button:hover{background:var(--hover);color:var(--ink)}
+.rail button[aria-pressed="true"]{background:var(--wash);color:var(--ink);font-weight:600}
+.rail button .n{font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-3);font-weight:500;flex-shrink:0;min-width:24px;text-align:center;padding:1px 6px;border-radius:999px;background:var(--sunken)}
+.rail button[aria-pressed="true"] .n{background:var(--accent);color:var(--on-accent)}
+.rail .folder{font-family:var(--mono);font-size:var(--t-meta);min-width:0;overflow-wrap:anywhere}
+
+.tools{display:flex;gap:var(--s2) var(--s3);align-items:center;flex-wrap:wrap;padding:var(--s3);border:1px solid var(--rule);border-radius:var(--r3);background:var(--panel);box-shadow:var(--shadow-sm)}
 .opt{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
 .opt > label{font-size:var(--t-meta);color:var(--ink-3)}
 .opt select{
-  min-height:30px;padding:0 var(--s2);background:var(--sunken);
+  min-height:32px;padding:0 var(--s3);background-color:var(--sunken);
   border:1px solid var(--control);border-radius:var(--r2);color:var(--ink);font-size:var(--t-meta);cursor:pointer;
 }
-.opt .div{width:1px;align-self:stretch;background:var(--rule);margin:0 var(--s2)}
+.tools .div{width:1px;align-self:stretch;background:var(--rule);margin:0 var(--s1)}
+.tools .push{margin-left:auto}
 
-.tally{display:flex;align-items:baseline;gap:var(--s3);padding:var(--s4) 0 var(--s3);flex-wrap:wrap}
+.tally{display:flex;align-items:center;gap:var(--s3);padding:var(--s4) var(--s1) var(--s2);flex-wrap:wrap}
 .tally p{font-size:var(--t-small);color:var(--ink-2)}
-.tally b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.tally button{border:0;background:transparent;color:var(--accent);font-size:var(--t-meta);cursor:pointer;padding:2px 0}
-.tally button:hover{text-decoration:underline}
+.tally b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.tally button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--accent);font-size:var(--t-meta);cursor:pointer;padding:4px 8px;border-radius:var(--r1)}
+.tally button:hover{background:var(--wash-soft)}
 
-.group-head{display:flex;align-items:baseline;gap:var(--s2);margin:var(--s5) 0 var(--s2)}
-.group-head h2{font-size:var(--t-small);font-weight:600;color:var(--ink);font-family:var(--mono)}
-.group-head span{font-size:var(--t-meta);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.group-head{display:flex;align-items:center;gap:var(--s2);margin:var(--s5) 0 var(--s3);padding:0 var(--s1)}
+.group-head .ico{color:var(--ink-3)}
+.group-head h2{font-size:var(--t-small);font-weight:650;color:var(--ink);font-family:var(--mono)}
+.group-head.by-tag h2{font-family:var(--sans)}
+.group-head span{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;background:var(--sunken);border:1px solid var(--rule)}
 
-/* A list, not a grid of cards. Rows share one set of hairline rules, so
-   the eye can run down titles and compare lengths and dates — which is
-   what a reader does in a library. Sixty equally sized bordered boxes
-   makes every document look equally relevant, which is the one thing a
-   library must not do. */
-.docs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.docs > li{border-bottom:1px solid var(--rule-soft)}
-.docs > li:last-child{border-bottom:1px solid var(--rule)}
-.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s5);padding:var(--s4) var(--s3);text-decoration:none;color:inherit;align-items:start}
-.doc:hover{background:var(--hover);text-decoration:none}
-.doc .title{font-size:var(--t-lede);font-weight:600;color:var(--ink);line-height:1.3}
+/* Each document is a card you can decide from: title, summary, where it
+   lives, what it is about, how long it is and when it last changed. */
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.docs a.doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s2) var(--s4);padding:var(--s4) var(--s5) var(--s4) var(--s4);text-decoration:none;color:inherit;align-items:start;border-radius:var(--r3)}
+.doc:hover{text-decoration:none}
+.doc .tile{margin-top:2px}
+.doc .title{font-size:var(--t-lede);font-weight:650;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
 .doc:hover .title{color:var(--accent)}
-.doc .sum{font-size:var(--t-small);color:var(--ink-2);margin-top:4px;max-width:78ch;line-height:1.55}
-.doc .foot{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center;margin-top:var(--s2)}
-.doc .pathname{font-family:var(--mono);font-size:var(--t-meta);color:var(--ink-3);overflow-wrap:anywhere}
-.doc .side{text-align:right;font-size:var(--t-meta);color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.6}
-.tag{font-size:var(--t-meta);color:var(--ink-3);border:1px solid var(--rule);border-radius:var(--r1);padding:1px 7px;white-space:nowrap}
+.doc .sum{font-size:var(--t-small);color:var(--ink-2);margin-top:6px;max-width:80ch;line-height:1.6}
+.doc .foot{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin-top:var(--s3)}
+.doc .pathname{font-family:var(--mono);font-size:12px;color:var(--ink-3);overflow-wrap:anywhere;margin-right:var(--s1)}
+.doc .side{text-align:right;font-size:var(--t-meta);color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.5;display:grid;gap:6px;justify-items:end}
+.doc .side span{display:inline-flex;align-items:center;gap:5px}
+.doc .go{color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
+.doc:hover .go{color:var(--accent)}
+.tag{font-size:12px;color:var(--ink-2);border:1px solid var(--rule);background:var(--sunken);border-radius:999px;padding:2px 9px;white-space:nowrap}
 
-/* Compact density: for the reader who knows the library and wants the
-   whole of it on one screen. */
-.docs.compact .doc{grid-template-columns:minmax(0,1fr) auto;padding:7px var(--s3);gap:var(--s4);align-items:baseline}
-.docs.compact .title{font-size:var(--t-body)}
+/* Compact density: the whole library on one screen. */
+.docs.compact{gap:0;border:1px solid var(--rule);border-radius:var(--r3);background:var(--panel);overflow:hidden}
+.docs.compact > li + li{border-top:1px solid var(--rule-soft)}
+.docs.compact a.doc{grid-template-columns:minmax(0,1fr) auto;padding:10px var(--s4);gap:var(--s4);align-items:center;border:0;border-radius:0;box-shadow:none;background:transparent}
+.docs.compact .doc:hover{background:var(--hover)}
+.docs.compact .tile,.docs.compact .go{display:none}
+.docs.compact .title{font-size:var(--t-body);font-weight:600}
 .docs.compact .sum,.docs.compact .foot,.docs.compact .hits{display:none}
-.docs.compact .pathname{display:inline}
+.docs.compact .side{display:block}
+.docs.compact .side span + span{margin-left:var(--s3)}
 
-/* Where a query matched inside the document. The reader gets the section,
-   not the top of the file. */
-.hits{margin:var(--s2) 0 0;padding:0 0 0 var(--s3);list-style:none;border-left:1px solid var(--rule)}
-.hits li{margin-top:3px}
-.hits a{font-size:var(--t-meta);color:var(--ink-2)}
-.hits a:hover{color:var(--accent)}
-mark{background:var(--wash);color:var(--ink);border-radius:2px;padding:0 1px}
+.hits{margin:var(--s3) 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.hits li{font-size:var(--t-meta);color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.hits .ico{color:var(--accent-dim)}
+mark{background:rgba(127,163,216,.28);color:var(--ink);border-radius:3px;padding:0 2px}
 
-.empty{padding:var(--s7) 0;text-align:center}
+.empty{padding:var(--s7) var(--s5);text-align:center;margin-top:var(--s3)}
+.empty .tile{margin:0 auto var(--s3)}
 .empty p{font-size:var(--t-small);color:var(--ink-2);max-width:46ch;margin:var(--s2) auto var(--s4)}
 
 @media(max-width:900px){
-  .lib{grid-template-columns:minmax(0,1fr);gap:var(--s4);padding-top:var(--s5)}
-  .rail{position:static;max-height:none;border:1px solid var(--rule);border-radius:var(--r3);padding:var(--s3)}
-  .rail-fold summary{cursor:pointer;font-size:var(--t-small);color:var(--ink-2);padding:var(--s2)}
-  .doc{grid-template-columns:minmax(0,1fr)}
-  .doc .side{text-align:left}
+  .lib-hero{padding:var(--s6) 0 var(--s4)}
+  .lib{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-top:var(--s3)}
+  .rail{position:static;max-height:none}
+  .docs a.doc{grid-template-columns:minmax(0,1fr)}
+  .doc .tile,.doc .go{display:none}
+  .doc .side{text-align:left;justify-items:start;display:flex;gap:var(--s3)}
+  .tools .push{margin-left:0}
 }
 `;
 
@@ -372,9 +383,18 @@ export default function Docs() {
   const reset = () => set({ q: '', tags: [], folder: '' });
   const toggleTag = (tag) => set({ tags: state.tags.includes(tag) ? state.tags.filter((t) => t !== tag) : [...state.tags, tag] });
 
+  /* An icon per document, from its first tag, so a reader scanning the
+     list can tell a method from a reference before reading a title. */
+  const TAG_ICON = {
+    'start-here': 'compass', guide: 'book', methodology: 'sigma', math: 'sigma', data: 'database',
+    engineering: 'layers', research: 'search', reference: 'file', 'worked-example': 'activity',
+  };
+  const iconFor = (doc) => TAG_ICON[(doc.tags || [])[0]] || 'file';
+
   const Row = ({ doc }) => (
     <li>
-      <a className="doc" href={pageFor(doc.path)}>
+      <a className="doc card card-link" href={pageFor(doc.path)}>
+        <span className="tile tile-sm"><Icon name={iconFor(doc)} size={16} /></span>
         <div>
           <span className="title">{highlight(doc.title.replace(/^SSCIM\s*[—-]\s*/, ''), words)}</span>
           {doc.summary && <p className="sum">{highlight(doc.summary, words)}</p>}
@@ -382,7 +402,8 @@ export default function Docs() {
             <ul className="hits">
               {doc.hits.map((h) => (
                 <li key={h}>
-                  <span>↳ {highlight(h, words)}</span>
+                  <Icon name="chevronRight" size={13} />
+                  <span>{highlight(h, words)}</span>
                 </li>
               ))}
             </ul>
@@ -393,8 +414,9 @@ export default function Docs() {
           </div>
         </div>
         <div className="side">
-          {doc.readingMinutes ? <>{doc.readingMinutes} min read<br /></> : null}
-          {doc.modified || ''}
+          {doc.readingMinutes ? <span><Icon name="clock" size={13} />{doc.readingMinutes} min read</span> : null}
+          {doc.modified ? <span><Icon name="calendar" size={13} />{doc.modified}</span> : null}
+          <Icon name="arrowRight" size={16} className="go" />
         </div>
       </a>
     </li>
@@ -403,42 +425,57 @@ export default function Docs() {
   return <>
     <style>{STYLE}</style>
 
-    <header className="site-head">
-      <div className="shell bar">
-        <a className="brand" href="index.html" aria-label="SSCIM home"><img src="sscim-logo.png" alt="SSCIM" /></a>
-        {/* A crumb trail, not a shouted section label. It says where you
-            are and lets you leave; "DOCUMENTATION LIBRARY" in 10.5px caps
-            did neither. */}
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <a href="index.html">SSCIM</a>
-          <span className="sep" aria-hidden="true">/</span>
-          <span className="here" aria-current="page">Documentation</span>
-        </nav>
-        <nav className="site-nav" aria-label="Site">
-          <a href="intro.html">Guide</a>
-          <a href="updates.html">Updates</a>
-          <ThemeToggle />
-          <a className="btn btn-primary btn-sm" href="sscim-app.html">Open dashboard</a>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader current="docs" theme cta="Open dashboard" />
 
-    <main className="shell">
-      <div style={{ paddingTop: 'var(--s6)' }}>
-        <h1 className="display">Documentation</h1>
-        <p className="lede measure" style={{ marginTop: 'var(--s3)' }}>
+    <div className="lib-hero glow-bg grid-bg">
+      <div className="shell">
+        <span className="eyebrow"><Icon name="book" size={15} />Library · {library.length} documents</span>
+        <h1>Documentation</h1>
+        <p className="lede">
           Every Markdown document in the project, published as its own page with equations
           rendered. Search matches titles, paths, tags and the documents’ own section headings.
         </p>
-        <p className="note measure" style={{ marginTop: 'var(--s4)' }}>
-          SSCIM separates evidence, declared assumptions and computed outputs. Consult a
-          document’s scope and limitations before relying on a result.
+
+        <div className="search-wrap">
+          <span className="glyph" aria-hidden="true"><Icon name="search" size={20} /></span>
+          <input
+            ref={searchRef}
+            className="field"
+            type="search"
+            value={state.q}
+            onChange={(e) => set({ q: e.target.value })}
+            placeholder="Search titles, paths and section headings…"
+            aria-label="Search the documentation library"
+          />
+          {state.q
+            ? <button type="button" className="clearq" aria-label="Clear the search" onClick={() => set({ q: '' })}><Icon name="x" size={16} /></button>
+            : <span className="keys" aria-hidden="true"><span className="kbd">/</span><span className="kbd">Ctrl K</span></span>}
+        </div>
+
+        {/* The topics as one row of toggles under the search, so the shape of
+            the library is visible before a reader scrolls. */}
+        <div className="topics" role="group" aria-label="Quick topics">
+          {tags.map((tag) => (
+            <button key={tag} type="button" className="chip" aria-pressed={state.tags.includes(tag)} onClick={() => toggleTag(tag)}>
+              {labelFor(tag)} <span className="n">{tagCounts.get(tag)}</span>
+            </button>
+          ))}
+        </div>
+
+        <p className="callout lede-note">
+          <Icon name="info" size={18} />
+          <span>
+            SSCIM separates evidence, declared assumptions and computed outputs. Consult a
+            document’s scope and limitations before relying on a result.
+          </span>
         </p>
       </div>
+    </div>
 
+    <main className="shell">
       <div className="lib">
-        <aside className="rail" aria-label="Browse by folder and tag">
-          <h2 id="rail-folders">Folders</h2>
+        <aside className="rail card" aria-label="Browse by folder and tag">
+          <h2 id="rail-folders"><Icon name="folder" size={14} />Folders</h2>
           <div role="group" aria-labelledby="rail-folders">
             <button type="button" aria-pressed={!state.folder} onClick={() => set({ folder: '' })}>
               <span>All folders</span><span className="n">{library.length}</span>
@@ -446,12 +483,12 @@ export default function Docs() {
             {folders.map(([dir, n]) => (
               <button key={dir} type="button" aria-pressed={state.folder === dir}
                 onClick={() => set({ folder: state.folder === dir ? '' : dir })}>
-                <span>{dir}</span><span className="n">{n}</span>
+                <span className="folder">{dir}</span><span className="n">{n}</span>
               </button>
             ))}
           </div>
 
-          <h2 id="rail-tags">Topics</h2>
+          <h2 id="rail-tags"><Icon name="tag" size={14} />Topics</h2>
           <div role="group" aria-labelledby="rail-tags">
             {tags.map((tag) => (
               <button key={tag} type="button" aria-pressed={state.tags.includes(tag)} onClick={() => toggleTag(tag)}>
@@ -463,22 +500,6 @@ export default function Docs() {
 
         <div>
           <div className="tools">
-            <div className="search-wrap">
-              <span className="glyph" aria-hidden="true">⌕</span>
-              <input
-                ref={searchRef}
-                className="field"
-                type="search"
-                value={state.q}
-                onChange={(e) => set({ q: e.target.value })}
-                placeholder="Search titles, paths and section headings…"
-                aria-label="Search the documentation library"
-              />
-              {state.q
-                ? <button type="button" className="clearq" aria-label="Clear the search" onClick={() => set({ q: '' })}>×</button>
-                : <kbd aria-hidden="true">/</kbd>}
-            </div>
-
             <div className="opt">
               <label htmlFor="sort-by">Sort</label>
               <select id="sort-by" value={state.sort} onChange={(e) => set({ sort: e.target.value })}>
@@ -491,29 +512,28 @@ export default function Docs() {
                 <option value="tag">By topic</option>
                 <option value="none">Flat list</option>
               </select>
-
-              <span className="div" aria-hidden="true" />
-
-              {/* The union/intersection choice the old page made silently
-                  on the reader's behalf. */}
-              <span className="seg" role="radiogroup" aria-label="How selected topics combine">
-                {[['any', 'Any topic'], ['all', 'All topics']].map(([v, l]) => (
-                  <button key={v} type="button" role="radio" aria-checked={state.match === v}
-                    disabled={state.tags.length < 2}
-                    title={state.tags.length < 2 ? 'Select two or more topics' : undefined}
-                    onClick={() => set({ match: v })}>{l}</button>
-                ))}
-              </span>
-
-              <span className="div" aria-hidden="true" />
-
-              <span className="seg" role="radiogroup" aria-label="Row density">
-                {[['full', 'Detailed'], ['compact', 'Compact']].map(([v, l]) => (
-                  <button key={v} type="button" role="radio" aria-checked={state.density === v}
-                    onClick={() => set({ density: v })}>{l}</button>
-                ))}
-              </span>
             </div>
+
+            <span className="div" aria-hidden="true" />
+
+            {/* The union/intersection choice the old page made silently
+                on the reader's behalf. */}
+            <span className="seg" role="radiogroup" aria-label="How selected topics combine">
+              {[['any', 'Any topic'], ['all', 'All topics']].map(([v, l]) => (
+                <button key={v} type="button" role="radio" aria-checked={state.match === v}
+                  disabled={state.tags.length < 2}
+                  title={state.tags.length < 2 ? 'Select two or more topics' : undefined}
+                  onClick={() => set({ match: v })}>{l}</button>
+              ))}
+            </span>
+
+            <span className="seg push" role="radiogroup" aria-label="Row density">
+              {[['full', 'Detailed', 'list'], ['compact', 'Compact', 'menu']].map(([v, l, ic]) => (
+                <button key={v} type="button" role="radio" aria-checked={state.density === v}
+                  onClick={() => set({ density: v })}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name={ic} size={14} />{l}</button>
+              ))}
+            </span>
           </div>
 
           <div className="tally">
@@ -523,11 +543,12 @@ export default function Docs() {
               {state.tags.length ? <> tagged {state.tags.map(labelFor).join(state.match === 'all' ? ' and ' : ' or ')}</> : null}
               {state.q ? <> matching “{state.q}”</> : null}
             </p>
-            {narrowed && <button type="button" onClick={reset}>Clear filters</button>}
+            {narrowed && <button type="button" onClick={reset}><Icon name="x" size={13} />Clear filters</button>}
           </div>
 
           {rows.length === 0 ? (
-            <div className="empty">
+            <div className="empty card">
+              <span className="tile"><Icon name="search" size={20} /></span>
               <h2 className="h3">Nothing matches that</h2>
               <p>
                 No document matches this combination. Widening the topics or clearing the
@@ -538,7 +559,8 @@ export default function Docs() {
           ) : groups ? (
             groups.map(([key, list]) => (
               <section key={key} aria-labelledby={`g-${slug(key)}`}>
-                <div className="group-head">
+                <div className={`group-head${state.group === 'tag' ? ' by-tag' : ''}`}>
+                  <Icon name={state.group === 'tag' ? 'tag' : 'folder'} size={15} />
                   <h2 id={`g-${slug(key)}`}>{state.group === 'tag' ? labelFor(key) : key}</h2>
                   <span>{list.length}</span>
                 </div>

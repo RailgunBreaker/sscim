@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Icon from '../ui/Icon.jsx';
 
 /* ====================================================================
    ThemeToggle — dark field or paper, remembered.
@@ -24,7 +25,7 @@ const read = () => {
   try { return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
 };
 
-export default function ThemeToggle({ className = 'btn btn-quiet btn-sm' }) {
+export default function ThemeToggle({ className = 'btn btn-quiet btn-sm btn-icon' }) {
   const [theme, setTheme] = useState(read);
 
   useEffect(() => {
@@ -44,7 +45,9 @@ export default function ThemeToggle({ className = 'btn btn-quiet btn-sm' }) {
       title={`Switch to ${next === 'light' ? 'paper' : 'dark'} reading theme`}
       onClick={() => setTheme(next)}
     >
-      <span aria-hidden="true">{theme === 'light' ? '◐' : '◑'}</span>
+      {/* The glyph shows where pressing goes: a sun to reach paper, a moon
+          to return to dark. */}
+      <Icon name={theme === 'light' ? 'moon' : 'sun'} size={17} />
       <span className="sr">{theme === 'light' ? 'Paper theme is on' : 'Dark theme is on'}</span>
     </button>
   );

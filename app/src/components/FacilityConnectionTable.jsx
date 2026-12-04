@@ -118,7 +118,7 @@ export default function FacilityConnectionTable({
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginBottom: 7 }}>
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
           placeholder="Search these connections…" aria-label="Search this facility's connections"
-          style={{ flex: '1 1 160px', minWidth: 120, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 4, color: C.text, fontFamily: 'inherit', fontSize: 12, padding: '5px 8px' }} />
+          style={{ flex: '1 1 160px', minWidth: 120, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 6, color: C.text, fontFamily: 'inherit', fontSize: 12, padding: '5px 8px' }} />
         <div role="group" aria-label="Filter by direction" style={{ display: 'flex', gap: 4 }}>
           {[['all', 'Both'], ['upstream', 'Inbound'], ['downstream', 'Outbound']].map(([k, label]) => (
             <button key={k} type="button" onClick={() => setDir(k)} aria-pressed={dir === k}
@@ -156,7 +156,7 @@ export default function FacilityConnectionTable({
             <li key={r.key}>
               <div style={{
                 border: `1px solid ${isSel ? C.copper : C.line}`, background: isSel ? '#21262B' : C.panel,
-                borderRadius: 4, padding: '5px 8px', display: 'flex', alignItems: 'flex-start', gap: 7, flexWrap: 'wrap',
+                borderRadius: 6, padding: '5px 8px', display: 'flex', alignItems: 'flex-start', gap: 7, flexWrap: 'wrap',
               }}>
                 <span aria-hidden style={{ fontSize: 12, marginTop: 1 }}>{flagEmoji(r.other.country)}</span>
                 <button type="button" onClick={() => onFocus?.(r.otherId)}
@@ -219,6 +219,6 @@ export default function FacilityConnectionTable({
 }
 
 const chipStyle = {
-  fontSize: 12, padding: '2px 7px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer',
+  fontSize: 12, padding: '2px 7px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer',
   background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, minHeight: 0,
 };

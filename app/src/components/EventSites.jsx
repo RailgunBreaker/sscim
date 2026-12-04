@@ -47,7 +47,7 @@ export default function EventSites({ event, setSel }) {
           const relevant = (f.stages || []).filter((sid) => stageIds.has(sid));
           const share = relevant.reduce((max, sid) => Math.max(max, FACILITY_LAYER.shareOfStage(f, sid)), 0);
           return (
-            <div key={f.id} style={{ border: `1px solid ${C.line}`, borderRadius: 4, padding: '4px 8px', background: C.panel }}>
+            <div key={f.id} style={{ border: `1px solid ${C.line}`, borderRadius: 6, padding: '4px 8px', background: C.panel }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span aria-hidden style={{ fontSize: 12 }}>{flagEmoji(f.country)}</span>
                 <span style={{ flex: 1, fontSize: 12, color: C.text, lineHeight: 1.35 }}>{f.name}</span>

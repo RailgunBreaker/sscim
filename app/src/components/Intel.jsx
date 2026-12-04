@@ -12,6 +12,8 @@ import Quote from './Quote.jsx';
 import Watchlist from './Watchlist.jsx';
 import FacilityExplorer from './FacilityExplorer.jsx';
 import EventFeed from './EventFeed.jsx';
+import Icon from '../ui/Icon.jsx';
+import { Disclosure } from '../ui/primitives.jsx';
 
 /* ====================================================================
    Intel — Layer 3, the intelligence panel.
@@ -60,6 +62,8 @@ import EventFeed from './EventFeed.jsx';
    languages keep working, while English now renders a sentence-case label
    without a decorative glyph in front of it. A star and a pair of arrows
    were doing no work that the word beside them was not already doing. */
+const TAB_ICON = { watch: 'star', explore: 'compass', events: 'activity', history: 'clock', companies: 'building', movers: 'trend', capital: 'pie' };
+
 const TABS = [
   ['watch', 'Watchlist', '★ WATCH'],
   ['explore', 'Explore', '⇄ EXPLORE'],
@@ -77,7 +81,7 @@ const tabLabel = (english, key) => {
   return translated === key ? english : translated;
 };
 
-export default function Intel({ sel, setSel, model, scenario, onResetScenario, onPlayScenario, scenarioActive, horizontal, feedTab, setFeedTab, baseGraph }) {
+export default function Intel({ sel, setSel, model, scenario, onResetScenario, onPlayScenario, scenarioActive, horizontal, feedTab, setFeedTab, baseGraph, mode }) {
   const { data, engine } = useVault();
   const { EVENTS, COMPANY_BY_ID, COUNTRY_NAMES, SUPPLIERS, CUSTOMERS, QUOTES } = data;
   const { STAGE_BY_ID, CAP_RANK, MOVERS7D, COMPANY_CRITICALITY, COMPANY_RANK } = engine;
@@ -95,6 +99,155 @@ export default function Intel({ sel, setSel, model, scenario, onResetScenario, o
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(TABS.length - 1);
   };
+
+  /* ---- the desktop frame: the lists alone, filling the view ----
+
+     The selection has a column of its own there (the details panel), so
+     this renders only the tab bar and the list, and the list fills the
+     height that is left and scrolls inside itself. The wide list also
+     gets proper tables for the three rankings, which were stacks of cards
+     sized for a 360px column. */
+  if (mode === 'sections') {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', flex: '1 1 auto', minHeight: 0, minWidth: 0 }}>
+        <div role="tablist" aria-label="Intelligence panel sections" onKeyDown={onTabKeyDown}
+          style={{
+            display: 'flex', gap: 4, padding: '0 12px', borderBottom: `1px solid ${C.line}`, flexShrink: 0,
+            overflowX: 'auto', scrollbarWidth: 'thin', background: C.panel2,
+          }}>
+          {TABS.map(([k, english, key]) => {
+            const on = feedTab === k;
+            return (
+              <button key={k} id={tabId(k)} role="tab" type="button"
+                aria-selected={on} aria-controls={panelId(k)}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setFeedTab(k)} className="ui-button"
+                style={{
+                  flex: '0 0 auto', display: 'inline-flex', alignItems: 'center', gap: 7,
+                  padding: '0 12px', minHeight: 46, background: 'transparent', border: 'none',
+                  borderBottom: on ? `2px solid ${C.copper}` : '2px solid transparent', marginBottom: -1,
+                  color: on ? C.text : C.dim, fontSize: 13, fontWeight: on ? 600 : 500,
+                  cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap', borderRadius: 0,
+                }}>
+                <Icon name={TAB_ICON[k]} size={15} style={{ color: on ? C.copper : C.faint }} />
+                {tabLabel(english, key)}
+                {k === 'events' && (
+                  <span className="mono" style={{ fontSize: 12, padding: '0 7px', borderRadius: 999, background: on ? 'rgba(127,163,216,.16)' : 'rgba(255,255,255,.06)', color: on ? C.copper : C.faint }}>
+                    {EVENTS.length}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div role="tabpanel" id={panelId(feedTab)} aria-labelledby={tabId(feedTab)} tabIndex={0}
+          style={{
+            flex: '1 1 auto', minHeight: 0, overflowY: 'auto', padding: '14px 16px 20px',
+            /* position: relative keeps anything absolutely positioned in a
+               row (a screen-reader-only label) inside this scroller, rather
+               than measured against the page, where it would make the
+               frame itself scroll. */
+            position: 'relative',
+            containerType: 'inline-size', containerName: 'feed',
+          }}>
+          {feedTab === 'watch' && <Watchlist model={model} setSel={setSel} />}
+          {feedTab === 'explore' && <FacilityExplorer setSel={setSel} model={model} />}
+          {feedTab === 'events' && <EventFeed sel={sel} setSel={setSel} engine={engine} events={EVENTS} />}
+          {feedTab === 'history' && <DecadeHistory onSelectEvent={(id) => setSel({ type: 'event', id })} />}
+
+          {feedTab === 'companies' && (
+            <>
+              <Disclosure summary="How companies are ranked" style={{ marginBottom: 10 }}>
+                Ranked by systemic criticality (0–10): the modeled chain effect if that company&apos;s production were fully disrupted — see a company&apos;s own detail view for its separate vulnerability/contribution numbers (§9 in ⓘ Methodology).
+              </Disclosure>
+              <table className="dtable">
+                <thead><tr><th className="num" style={{ width: 40 }}>#</th><th>Company</th><th>Headquarters</th><th>Share price</th><th style={{ width: '28%' }}>Systemic criticality</th></tr></thead>
+                <tbody>
+                  {COMPANY_RANK.slice(0, 18).map((co, i) => {
+                    const active = sel.type === 'company' && sel.id === co.id;
+                    const criticality = COMPANY_CRITICALITY[co.id].value;
+                    const pick = () => setSel({ type: 'company', id: co.id });
+                    return (
+                      <tr key={co.id} role="button" tabIndex={0} aria-current={active ? 'true' : undefined}
+                        onClick={pick} onKeyDown={onEnterSpace(pick)}
+                        title={introForCompany(co, { STAGE_BY_ID, COUNTRY_NAMES, CUSTOMERS, SUPPLIERS })}>
+                        <td className="num muted mono">{i + 1}</td>
+                        <td><span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600 }}><Logo cid={co.id} />{co.name}</span></td>
+                        <td className="muted">HQ: {COUNTRY_NAMES[co.country]}</td>
+                        <td><Quote quote={(QUOTES || {})[co.id]} compact /></td>
+                        <td>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}
+                            title="Systemic criticality: modeled chain effect if this company's production were fully disrupted. Scale 0–10.">
+                            <span className="bar" style={{ flex: 1 }}><span style={{ width: `${Math.min(100, criticality * 10)}%`, background: riskColor(criticality) }} /></span>
+                            <span className="mono" style={{ fontWeight: 600, color: riskColor(criticality), minWidth: 56, textAlign: 'right' }}>{criticality.toFixed(2)} / 10</span>
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </>
+          )}
+
+          {feedTab === 'movers' && (
+            <>
+              <Disclosure summary="What the score and the change mean" style={{ marginBottom: 10 }}>
+                Score = each stage&apos;s baseline operational-impact display index (0–10, 5 = neutral), recomputed 7 days ago via engine replay. Δ = today&apos;s score minus that — never the active scenario, which never touches this baseline history.
+              </Disclosure>
+              <table className="dtable">
+                <thead><tr><th>Stage</th><th className="num">Score now</th><th className="num">Change, 7 days</th></tr></thead>
+                <tbody>
+                  {MOVERS7D.slice(0, 12).map((m) => {
+                    const st = STAGE_BY_ID[m.id];
+                    const up = m.d >= 0;
+                    const flat = Math.abs(m.d) < 0.03;
+                    const pick = () => setSel({ type: 'stage', id: m.id });
+                    return (
+                      <tr key={m.id} role="button" tabIndex={0} onClick={pick} onKeyDown={onEnterSpace(pick)} title={STAGE_INTRO[m.id]}
+                        aria-current={sel.type === 'stage' && sel.id === m.id ? 'true' : undefined}>
+                        <td style={{ fontWeight: 600 }}>{st.name}</td>
+                        <td className="num mono muted" title="Baseline operational-impact display index right now: 0–10, 5=neutral, above 5=net adverse, below 5=net mitigating.">{m.now.toFixed(1)} / 10</td>
+                        <td className="num mono" style={{ fontWeight: 600, color: flat ? C.faint : up ? C.red : C.green }}
+                          title="Change vs. the same baseline score 7 days ago (engine replay, not a live time series).">
+                          {flat ? '—' : `${up ? '▲' : '▼'} ${Math.abs(m.d).toFixed(2)}`}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </>
+          )}
+
+          {feedTab === 'capital' && (
+            <>
+              <Disclosure summary="What capital power measures" style={{ marginBottom: 10 }}>
+                CAPITAL POWER = Σ ownership% × company systemic criticality (§10 in ⓘ Methodology). <b>Not</b> a 0–10 score — it&apos;s an unbounded ranking number, useful only to compare owners against each other. <span style={{ color: C.amber }}>Amber = state-linked capital.</span> Data from public filings.
+              </Disclosure>
+              <table className="dtable">
+                <thead><tr><th className="num" style={{ width: 40 }}>#</th><th>Owner</th><th>Largest holdings</th><th className="num">Capital power</th></tr></thead>
+                <tbody>
+                  {CAP_RANK.slice(0, 14).map((r, i) => (
+                    <tr key={r.o}>
+                      <td className="num muted mono">{i + 1}</td>
+                      <td style={{ fontWeight: 600, color: r.gov ? C.amber : C.text }}>{r.o}{r.gov && <span className="sr"> (state-linked)</span>}</td>
+                      <td className="muted" style={{ fontSize: 12 }}>{r.holdings.slice(0, 4).map(([cid, sh]) => `${COMPANY_BY_ID[cid].name} ${(sh * 100).toFixed(1)}%`).join(' · ')}</td>
+                      <td className="num mono" style={{ fontWeight: 600, color: C.copper }}
+                        title="Capital Power = Σ (ownership share × that company's systemic criticality, 0–10). Unbounded — compares owners relative to each other, not a 0–10 score.">
+                        {r.power.toFixed(2)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={{
@@ -165,7 +318,7 @@ export default function Intel({ sel, setSel, model, scenario, onResetScenario, o
                 CAPITAL POWER = Σ ownership% × company systemic criticality (§10 in ⓘ Methodology). <b>Not</b> a 0–10 score — it&apos;s an unbounded ranking number, useful only to compare owners against each other. <span style={{ color: C.amber }}>Amber = state-linked capital.</span> Data from public filings.
               </div>
               {CAP_RANK.slice(0, 14).map((r, i) => (
-                <div key={r.o} style={{ border: `1px solid ${C.line}`, background: C.panel, borderRadius: 6, padding: '7px 10px', marginBottom: 6 }}>
+                <div key={r.o} style={{ border: `1px solid ${C.line}`, background: C.panel, borderRadius: 8, padding: '7px 10px', marginBottom: 6 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span className="mono" style={{ fontSize: 12, color: C.faint, width: 20 }}>#{i + 1}</span>
                     <span style={{ fontSize: 12.5, fontWeight: 600, flex: 1, color: r.gov ? C.amber : C.text }}>{r.o}</span>
@@ -194,7 +347,7 @@ export default function Intel({ sel, setSel, model, scenario, onResetScenario, o
                   <div key={m.id} className="evcard" onClick={() => setSel({ type: 'stage', id: m.id })}
                     role="button" tabIndex={0} onKeyDown={onEnterSpace(() => setSel({ type: 'stage', id: m.id }))}
                     title={STAGE_INTRO[m.id]}
-                    style={{ border: `1px solid ${C.line}`, background: C.panel, borderRadius: 6, padding: '7px 10px', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    style={{ border: `1px solid ${C.line}`, background: C.panel, borderRadius: 8, padding: '7px 10px', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ fontSize: 12.5, fontWeight: 600, flex: 1 }}>{st.name}</span>
                     <span className="mono" style={{ fontSize: 12, color: C.dim }} title="Baseline operational-impact display index right now: 0–10, 5=neutral, above 5=net adverse, below 5=net mitigating.">{m.now.toFixed(1)} / 10</span>
                     <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: Math.abs(m.d) < 0.03 ? C.faint : up ? C.red : C.green, width: 52, textAlign: 'right' }}
@@ -219,7 +372,7 @@ export default function Intel({ sel, setSel, model, scenario, onResetScenario, o
                   <div key={co.id} className="evcard" onClick={() => setSel({ type: 'company', id: co.id })}
                     role="button" tabIndex={0} onKeyDown={onEnterSpace(() => setSel({ type: 'company', id: co.id }))}
                     title={introForCompany(co, { STAGE_BY_ID, COUNTRY_NAMES, CUSTOMERS, SUPPLIERS })}
-                    style={{ border: `1px solid ${active ? C.copper : C.line}`, background: active ? '#21262B' : C.panel, borderRadius: 6, padding: '7px 10px', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    style={{ border: `1px solid ${active ? C.copper : C.line}`, background: active ? '#21262B' : C.panel, borderRadius: 8, padding: '7px 10px', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span className="mono" style={{ fontSize: 12, color: C.faint, width: 20 }}>#{i + 1}</span>
                     <Logo cid={co.id} />
                     <span style={{ fontSize: 12.5, fontWeight: 600, flex: 1 }}>{co.name}</span>

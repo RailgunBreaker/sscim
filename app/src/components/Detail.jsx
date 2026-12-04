@@ -18,16 +18,32 @@ import FacilityDetail from './FacilityDetail.jsx';
 import TrackButton from './TrackButton.jsx';
 import CompanyProfile from './CompanyProfile.jsx';
 
+/* Section labels in the details panel: one quiet style, so a long profile
+   can be scanned by its headings. */
+export const SectionLabel = ({ children, style }) => (
+  <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', color: C.faint, margin: '18px 0 8px', ...style }}>{children}</div>
+);
+const tint = (hex, a) => {
+  const n = parseInt(String(hex).replace('#', ''), 16);
+  return Number.isFinite(n) ? `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})` : 'transparent';
+};
+const Fact = ({ k, children }) => (
+  <>
+    <dt style={{ fontSize: 12, color: C.faint, whiteSpace: 'nowrap' }}>{k}</dt>
+    <dd style={{ margin: 0, fontSize: 13, color: C.text, minWidth: 0, overflowWrap: 'anywhere' }}>{children}</dd>
+  </>
+);
+
 const Field = ({ k, v, copper }) => (
-  <div style={{ marginBottom: 6 }}>
-    <span className="mono" style={{ fontSize: 12, color: copper ? C.copper : C.dim }}>{k}</span>
-    <div style={{ fontSize: 12.5, lineHeight: 1.5, color: copper ? C.copper : C.text }}>{v}</div>
+  <div style={{ marginBottom: 10 }}>
+    <span style={{ fontSize: 12, color: copper ? C.copper : C.faint }}>{k}</span>
+    <div style={{ fontSize: 13, lineHeight: 1.55, color: copper ? C.copper : C.text, marginTop: 2 }}>{v}</div>
   </div>
 );
 const MetricTag = ({ kind }) => {
   const label = kind === 'structural' ? 'Structural' : kind === 'scenario' ? 'SCENARIO Δ' : 'Operational';
   const color = kind === 'structural' ? C.dim : kind === 'scenario' ? C.copper : C.amber;
-  return <span className="mono" style={{ fontSize: 12, color, border: `1px solid ${color}`, borderRadius: 3, padding: "0 4px", marginLeft: 5 }}>{label}</span>;
+  return <span className="mono" style={{ fontSize: 12, color, border: `1px solid ${color}`, borderRadius: 5, padding: "0 4px", marginLeft: 5 }}>{label}</span>;
 };
 
 export default function Detail({ sel, setSel, model, scenario, onResetScenario, onPlayScenario, scenarioActive, baseGraph }) {
@@ -62,26 +78,48 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
     const ownIndex = toDisplayIndex(operationalIndex(field));
     return (
       <div>
-        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
-          <span className="mono" style={{ fontSize: 12, color: TYPE_COLORS[e.type] || C.copper, border: `1px solid ${TYPE_COLORS[e.type] || C.copper}`, borderRadius: 3, padding: "2px 7px" }}>{e.type}</span>
-          <span className="mono" style={{ fontSize: 12, color: confColor(e.conf) }}>evidence: {e.conf} <span style={{ color: C.faint }}>(metadata, not an impact multiplier)</span></span>
+        {/* Header: what kind of event, when, and how well evidenced. */}
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 600, color: TYPE_COLORS[e.type] || C.copper, background: tint(TYPE_COLORS[e.type] || C.copper, 0.12), borderRadius: 999, padding: "3px 10px" }}>
+            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 2, background: TYPE_COLORS[e.type] || C.copper }} />
+            {e.type}
+          </span>
+          <span className="mono" style={{ fontSize: 12, color: C.dim }}>{e.date}</span>
+          <span className="mono" style={{ fontSize: 12, color: confColor(e.conf), marginLeft: 'auto' }} title="Evidence quality is metadata about the source, not an impact multiplier">
+            evidence: {e.conf}
+          </span>
         </div>
-        <h3 style={{ margin: "6px 0", fontSize: 15, lineHeight: 1.35 }}>{e.title}</h3>
-        <p style={{ margin: "0 0 8px", fontSize: 12.5, color: C.dim, lineHeight: 1.5 }}>{e.summary}</p>
+        <h3 style={{ margin: "10px 0 8px", fontSize: 18, lineHeight: 1.3, fontWeight: 650, letterSpacing: '-.01em' }}>{e.title}</h3>
+        <p style={{ margin: "0 0 12px", fontSize: 13.5, color: C.dim, lineHeight: 1.6 }}>{e.summary}</p>
         {!assumption.operational && (
-          <div className="mono" style={{ fontSize: 12, color: C.amber, background: "#2B2318", border: `1px solid ${C.copperDim}`, borderRadius: 5, padding: "6px 9px", marginBottom: 6, lineHeight: 1.5 }}>
-            Excluded from the operational impact score — {assumption.reason}
+          <div style={{ display: 'flex', gap: 10, fontSize: 13, color: C.amber, background: "rgba(223,168,61,.07)", border: "1px solid rgba(223,168,61,.35)", borderRadius: 10, padding: "10px 12px", marginBottom: 12, lineHeight: 1.55 }}>
+            <span aria-hidden="true" style={{ flexShrink: 0, fontWeight: 700 }}>!</span>
+            <span>Excluded from the operational impact score — {assumption.reason}</span>
           </div>
         )}
-        {e.detail && (<><div className="mono" style={{ fontSize: 12, color: C.dim, margin: "6px 0 3px" }}>Background</div>
-        <p style={{ margin: "0 0 8px", fontSize: 12, color: C.dim, lineHeight: 1.55 }}>{e.detail}</p></>)}
-        {e.source && <div className="mono" style={{ fontSize: 12, color: C.faint, marginBottom: 6 }}>SOURCE · {e.source}</div>}
-        {e.timeline && (<><div className="mono" style={{ fontSize: 12, color: C.dim, margin: "6px 0 3px" }}>Timeline</div>
-        {e.timeline.map(([d, txt]) => (
-          <div key={d + txt} className="mono" style={{ fontSize: 12, color: C.dim, marginBottom: 2 }}>
-            <span style={{ color: C.copper, display: "inline-block", width: 58 }}>{d}</span>{txt}
-          </div>
-        ))}</>)}
+
+        {/* The facts a reader checks first, in one place. */}
+        <dl style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: '6px 16px', margin: '0 0 4px', padding: '12px 14px', background: C.panel, border: `1px solid ${C.line}`, borderRadius: 10 }}>
+          <Fact k="Date">{e.date}{e.daysAgo != null ? <span style={{ color: C.faint }}>{` · ${e.daysAgo === 0 ? 'today' : `${e.daysAgo} day${e.daysAgo === 1 ? '' : 's'} ago`}`}</span> : null}</Fact>
+          <Fact k="Severity">{e.sev}/10</Fact>
+          <Fact k="Scoring">{assumption.operational ? <span style={{ color: C.copper }}>Scored · own-field index {ownIndex.toFixed(2)}</span> : <span style={{ color: C.faint }}>Shown, not scored</span>}</Fact>
+          {e.source && <Fact k="Source">{/^https?:\/\//.test(e.source.split(' ')[0])
+            ? <><a href={e.source.split(' ')[0]} target="_blank" rel="noreferrer" style={{ color: C.copper }}>{(() => { try { return new URL(e.source.split(' ')[0]).hostname.replace(/^www\./, ''); } catch { return 'source'; } })()} ↗</a><span style={{ color: C.faint }}>{e.source.slice(e.source.split(' ')[0].length)}</span></>
+            : e.source}</Fact>}
+        </dl>
+
+        {e.detail && (<><SectionLabel>Background</SectionLabel>
+        <p style={{ margin: 0, fontSize: 13, color: C.dim, lineHeight: 1.65 }}>{e.detail}</p></>)}
+        {e.timeline?.length > 0 && (<><SectionLabel>Timeline</SectionLabel>
+        <ol style={{ listStyle: 'none', margin: 0, padding: 0, borderLeft: `2px solid ${C.line}` }}>
+          {e.timeline.map(([d, txt]) => (
+            <li key={d + txt} style={{ position: 'relative', padding: '0 0 8px 14px', fontSize: 13, color: C.dim, lineHeight: 1.5 }}>
+              <span aria-hidden="true" style={{ position: 'absolute', left: -5, top: 6, width: 8, height: 8, borderRadius: '50%', background: C.copper }} />
+              <span className="mono" style={{ color: C.copper, marginRight: 8 }}>{d}</span>{txt}
+            </li>
+          ))}
+        </ol></>)}
+        <SectionLabel>Modeled impact</SectionLabel>
         {/* WHAT THIS USED TO SAY, AND WHY IT WAS WRONG.
 
               ENGINE - s_0 = clamp(sev/10,0,1) x 2^(-age/12) = <value>
@@ -103,13 +141,13 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
             Below: the profile that actually ran, and the two factors that
             actually produced the magnitude. Formula-level detail is one
             click away rather than inlined. */}
-        <div style={{ fontSize: 13, color: C.text, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 5, padding: "8px 11px", margin: "10px 0 4px", lineHeight: 1.7 }}>
+        <div style={{ fontSize: 13, color: C.text, background: C.panel, border: `1px solid ${C.line}`, borderRadius: 10, padding: "12px 14px", margin: "0 0 4px", lineHeight: 1.7 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
             <span style={{ color: C.faint }}>Own-field index</span>
             <b className="mono" style={{ fontSize: 17, color: C.copper }}>{ownIndex.toFixed(2)}</b>
             <MetricTag kind="operational" />
             <span style={{ color: C.faint }}>
-              severity {e.sev}/10, {e.daysAgo === 0 ? 'today' : `${e.daysAgo} days ago`}
+              severity {e.sev}/10, {e.daysAgo === 0 ? 'today' : `${e.daysAgo} day${e.daysAgo === 1 ? '' : 's'} ago`}
             </span>
           </div>
           <div style={{ fontSize: 13, color: C.dim, marginTop: 4 }}>
@@ -141,11 +179,11 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
           </Disclosure>
         </div>
         {(() => { const topCo = COMPANIES.map((c) => ({ c, contribution: companyContribution(c, field) })).sort((a, b) => b.contribution - a.contribution).slice(0, 6);
-          return (<><div className="mono" style={{ fontSize: 12, color: C.dim, margin: "8px 0 4px" }}>Top modeled contribution — companies (share-weighted)</div>
+          return (<><SectionLabel>Top modeled contribution — companies (share-weighted)</SectionLabel>
           {topCo.map(({ c, contribution }) => (
-            <div key={c.id} role="button" tabIndex={0} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3, cursor: "pointer" }} onClick={() => setSel({ type: "company", id: c.id })} onKeyDown={onEnterSpace(() => setSel({ type: "company", id: c.id }))}>
+            <div key={c.id} role="button" tabIndex={0} className="row-interactive" style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 2, cursor: "pointer", padding: '4px 6px', borderRadius: 6 }} onClick={() => setSel({ type: "company", id: c.id })} onKeyDown={onEnterSpace(() => setSel({ type: "company", id: c.id }))}>
               <span className="mono" style={{ fontSize: 12, color: C.text, width: 150, flexShrink: 0, display: "flex", alignItems: "center", gap: 4 }}><Logo cid={c.id} size={13} />{c.name}</span>
-              <div style={{ flex: 1, height: 5, background: C.panel, borderRadius: 3, overflow: "hidden" }}>
+              <div style={{ flex: 1, height: 5, background: C.panel, borderRadius: 5, overflow: "hidden" }}>
                 <div style={{ width: `${Math.min(100, contribution * 100)}%`, height: "100%", background: riskColor(contribution * 10), opacity: 0.75 }} />
               </div>
               <span className="mono" style={{ fontSize: 12, width: 34, textAlign: "right", color: C.dim }}>{contribution.toFixed(3)}</span>
@@ -153,12 +191,14 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
           ))}</>); })()}
         <SpreadTree sourceStages={e.stages} field={field} setSel={setSel} />
         <EventSites event={e} setSel={setSel} />
-        <div style={{ marginTop: 10 }}>
+        <SectionLabel>Assessment</SectionLabel>
+        <div>
           <Field k="First-order" v={e.first} />
           <Field k="Second-order" v={e.second} />
           <Field k="What to watch next" v={e.watch} copper />
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 8 }}>
+        <SectionLabel>Affects</SectionLabel>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {e.stages.map((id) => <Chip key={id} label={STAGE_BY_ID[id]?.name} onClick={() => setSel({ type: "stage", id })} />)}
           {e.countries.map((id) => <Chip key={id} label={COUNTRY_NAMES[id]} onClick={() => setSel({ type: "country", id })} outline />)}
         </div>
@@ -245,7 +285,7 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
       <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
         <h3 style={{ margin: 0, fontSize: 16 }}>{name}</h3>
         <span className="mono" style={{ fontSize: 16, fontWeight: 600, color: riskColor(structural) }}>{structural?.toFixed(2)}</span>
-        <span className="mono" style={{ fontSize: 12, color: riskColor(structural), border: `1px solid ${riskColor(structural)}`, borderRadius: 3, padding: "1px 6px" }}>{riskLabel(structural)}<MetricTag kind="structural" /></span>
+        <span className="mono" style={{ fontSize: 12, color: riskColor(structural), border: `1px solid ${riskColor(structural)}`, borderRadius: 5, padding: "1px 6px" }}>{riskLabel(structural)}<MetricTag kind="structural" /></span>
         {isStage && <TrackButton type="stage" id={sel.id} />}
         {scenarioActive && Math.abs(delta) > 0.01 && (
           <span className="mono" style={{ fontSize: 12, color: delta >= 0 ? C.red : C.green }}>{delta >= 0 ? "▲" : "▼"} operational Δ {delta >= 0 ? "+" : ""}{delta.toFixed(3)}<MetricTag kind="scenario" /></span>
@@ -319,7 +359,7 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
             <span className="mono" style={{ fontSize: 12, color: C.dim, width: 200, flexShrink: 0 }}>
               {label} <span style={{ color: analyst ? C.amber : C.copper, fontSize: 12 }}>[{analyst ? "ANALYST" : "GRAPH/DATA"}]</span> <span style={{ color: C.faint }}>×{STRUCTURAL_WEIGHTS[k].toFixed(2)}</span>
             </span>
-            <div style={{ flex: 1, height: 6, background: C.panel, borderRadius: 3, overflow: "hidden" }}>
+            <div style={{ flex: 1, height: 6, background: C.panel, borderRadius: 5, overflow: "hidden" }}>
               <div style={{ width: `${val * 10}%`, height: "100%", background: riskColor(val), opacity: 0.7 }} />
             </div>
             <span className="mono" style={{ fontSize: 12, width: 30, textAlign: "right", color: C.dim }}>{val.toFixed(1)}</span>
