@@ -8,6 +8,7 @@ import {
   EMPTY_EVENT_FILTERS, eventFiltersActive, filterEvents, sortEventsChronologically,
 } from '../engine/eventSelection.js';
 import IndexHistory from './IndexHistory.jsx';
+import { Disclosure } from '../ui/primitives.jsx';
 
 /* ====================================================================
    EventFeed — the Events tab of the intelligence panel.
@@ -65,7 +66,7 @@ export default function EventFeed({ sel, setSel, engine, events }) {
       <div style={{ display: 'grid', gap: 6, margin: '10px 0 8px' }}>
         <input type="search" value={filters.query} onChange={(e) => patch({ query: e.target.value })}
           placeholder="Search events — title, summary, stage, country…" aria-label="Search events"
-          style={{ width: '100%', background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 4, color: C.text, fontFamily: 'inherit', fontSize: 12, padding: '6px 9px' }} />
+          style={{ width: '100%', background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 6, color: C.text, fontFamily: 'inherit', fontSize: 12, padding: '6px 9px' }} />
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
           <label style={selWrap}>
@@ -117,12 +118,14 @@ export default function EventFeed({ sel, setSel, engine, events }) {
         <span style={{ color: C.faint, fontWeight: 400 }}> · newest first</span>
       </div>
 
-      <div className="mono" style={{ fontSize: 12, color: C.faint, marginBottom: 8, lineHeight: 1.5 }}>
+      {/* Read once, then out of the way: a reader scanning the feed does not
+          need the definition above every list. */}
+      <Disclosure summary="What “index” and “excluded from score” mean" style={{ marginBottom: 10 }}>
         &quot;index&quot; = this event&apos;s own operational-impact display index (0–10, 5 = neutral, &gt;5 net adverse,
         &lt;5 net mitigating) — propagated through the graph alone, not combined with other events.{' '}
-        <span style={{ color: C.faint }}>&quot;excluded from score&quot; = a hazard-signal/mixed/strategic event, shown
-        but not scored — see its card for why.</span>
-      </div>
+        &quot;excluded from score&quot; = a hazard-signal/mixed/strategic event, shown
+        but not scored — see its card for why.
+      </Disclosure>
 
       {matches.length === 0 && (
         <div className="mono" style={{ fontSize: 12, color: C.faint, lineHeight: 1.7, padding: '10px 0' }}>
@@ -135,25 +138,32 @@ export default function EventFeed({ sel, setSel, engine, events }) {
         const assumption = getEventAssumption(e.id);
         const ownIndex = toDisplayIndex(operationalIndex(eventField(e).field));
         return (
-          <div key={e.id} className="evcard" onClick={() => setSel({ type: 'event', id: e.id })}
+          /* One row per event. In a narrow column it is a two-line card; in a
+             wide list (the desktop frame) the container query in shellCss
+             lays it out as a table row: type, date, title, score. */
+          <div key={e.id} className="ev-row" onClick={() => setSel({ type: 'event', id: e.id })}
             role="button" tabIndex={0} onKeyDown={onEnterSpace(() => setSel({ type: 'event', id: e.id }))}
             aria-label={`${e.type} event, ${e.date}: ${e.title}`}
-            style={{ border: `1px solid ${isActive ? C.copper : C.line}`, background: isActive ? '#21262B' : C.panel, borderRadius: 6, padding: '8px 10px', marginBottom: 8 }}>
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-              <span className="mono" style={{ fontSize: 12, color: TYPE_COLORS[e.type] || C.copper, border: `1px solid ${TYPE_COLORS[e.type] || C.copper}`, borderRadius: 3, padding: '1px 6px' }}>
-                {e.type}
-              </span>
-              <span className="mono" style={{ fontSize: 12, color: C.faint }}>{e.date}</span>
-              {/* The tooltip is publicClassificationNote(), never assumption.reason:
-                  the raw field can hold internal review-workflow text. */}
-              <span className="mono" style={{ fontSize: 12, color: assumption.operational ? C.copper : C.faint, marginLeft: 'auto' }}
-                title={assumption.operational
-                  ? 'Operational-impact display index for this event alone: 0–10, 5=neutral, above 5=net adverse, below 5=net mitigating.'
-                  : publicClassificationNote(e.id)}>
-                {assumption.operational ? `index ${ownIndex.toFixed(2)} / 10` : 'excluded from score'}
-              </span>
-            </div>
-            <div style={{ fontSize: 13, fontWeight: 600, marginTop: 5, lineHeight: 1.35 }}>{e.title}</div>
+            aria-current={isActive ? 'true' : undefined}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: TYPE_COLORS[e.type] || C.copper, minWidth: 0, whiteSpace: 'nowrap' }}>
+              <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 2, background: TYPE_COLORS[e.type] || C.copper, flexShrink: 0 }} />
+              {e.type}
+            </span>
+            <span className="mono" style={{ fontSize: 12, color: C.faint, whiteSpace: 'nowrap' }}>{e.date}</span>
+            <span className="ev-title">{e.title}</span>
+            {/* The tooltip is publicClassificationNote(), never assumption.reason:
+                the raw field can hold internal review-workflow text. */}
+            <span className="mono ev-score" style={{
+              fontSize: 12, whiteSpace: 'nowrap', padding: '1px 8px', borderRadius: 999,
+              color: assumption.operational ? C.copper : C.faint,
+              background: assumption.operational ? 'rgba(127,163,216,.12)' : 'transparent',
+              border: assumption.operational ? '1px solid transparent' : `1px dashed ${C.line}`,
+            }}
+              title={assumption.operational
+                ? 'Operational-impact display index for this event alone: 0–10, 5=neutral, above 5=net adverse, below 5=net mitigating.'
+                : publicClassificationNote(e.id)}>
+              {assumption.operational ? `index ${ownIndex.toFixed(2)} / 10` : 'excluded from score'}
+            </span>
           </div>
         );
       })}
@@ -181,11 +191,11 @@ export default function EventFeed({ sel, setSel, engine, events }) {
 }
 
 const chipStyle = {
-  fontSize: 12, padding: '3px 9px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer',
+  fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer',
   background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, minHeight: 0,
 };
 const selectStyle = {
-  background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 4, color: C.text,
+  background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 6, color: C.text,
   fontFamily: 'inherit', fontSize: 12, padding: '4px 6px', maxWidth: '100%',
 };
 const selWrap = { display: 'grid', gap: 2, minWidth: 0 };

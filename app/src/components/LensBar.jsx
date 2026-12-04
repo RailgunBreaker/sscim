@@ -3,6 +3,7 @@ import { SegmentedControl, Button, StatusBadge } from '../ui/primitives.jsx';
 import { useVault } from '../data/VaultContext.jsx';
 import { useInteraction } from '../interaction/InteractionContext.jsx';
 import { LENSES, LENS_LABELS } from '../interaction/reducer.js';
+import Icon from '../ui/Icon.jsx';
 
 /* WHAT THIS BAR USED TO BE. One row holding two radiogroups of identical
    appearance — VIEW (Geographic / Topology / Split / ⇄ Facility Playground)
@@ -27,11 +28,11 @@ import { LENSES, LENS_LABELS } from '../interaction/reducer.js';
    shows a reader a network for a company they did not pick. */
 
 const WORKSPACES = [
-  { value: 'geographic', label: 'Map', title: 'World map of facilities and country exposure' },
-  { value: 'playground', label: 'Facilities', title: 'Trace the modeled network around one plant, at full width. Modeled relationships, not shipments.' },
+  { value: 'geographic', label: 'Map', icon: 'map', title: 'World map of facilities and country exposure' },
+  { value: 'playground', label: 'Facilities', icon: 'network', title: 'Trace the modeled network around one plant, at full width. Modeled relationships, not shipments.' },
 ];
 
-function entityLabel(sel, { COUNTRY_NAMES, STAGE_BY_ID, COMPANY_BY_ID, EVENTS }, scenarioName) {
+export function entityLabel(sel, { COUNTRY_NAMES, STAGE_BY_ID, COMPANY_BY_ID, EVENTS }, scenarioName) {
   if (!sel) return null;
   if (sel.type === 'scenario') return { kind: 'Scenario', name: scenarioName || 'Active scenario' };
   if (sel.type === 'centre') {
@@ -43,6 +44,31 @@ function entityLabel(sel, { COUNTRY_NAMES, STAGE_BY_ID, COMPANY_BY_ID, EVENTS },
   if (sel.type === 'company') return { kind: 'Company', name: COMPANY_BY_ID[sel.id]?.name || sel.id };
   if (sel.type === 'event') return { kind: 'Event', name: EVENTS.find((e) => e.id === sel.id)?.title || sel.id };
   return { kind: sel.type, name: sel.id };
+}
+
+/* The shading control on its own, for the desktop frame, where it sits in
+   the header of the view it shades rather than in a bar of its own. */
+export function LensControl() {
+  const { state, setLens, lensAvailable } = useInteraction();
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: space.sm, minWidth: 0 }}>
+      <span id="lens-label" style={{ ...typeStyle.meta, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name="layers" size={14} />Shading</span>
+      <SegmentedControl
+        size="sm"
+        label="Metric shown on the graph"
+        options={LENSES.map((l) => ({
+          value: l,
+          label: LENS_LABELS[l],
+          disabled: !lensAvailable(l),
+          title: !lensAvailable(l)
+            ? 'Available only while a hazard is placed on the map'
+            : `Shade by ${LENS_LABELS[l]}`,
+        }))}
+        value={state.lens}
+        onChange={setLens}
+      />
+    </div>
+  );
 }
 
 export default function LensBar({ scenarioName }) {
@@ -67,20 +93,18 @@ export default function LensBar({ scenarioName }) {
       aria-label="Workspace"
       style={{
         display: 'flex', alignItems: 'center', gap: space.md, flexWrap: 'wrap',
-        padding: `${space.sm}px ${space.lg}px`,
-        background: color.surface.sunken,
-        borderBottom: `1px solid ${color.border.default}`,
+        padding: `0 ${space.lg}px ${space.md}px`,
       }}
     >
       <SegmentedControl
         label="Workspace"
-        options={WORKSPACES.map((w) => ({ value: w.value, label: w.label, title: w.title }))}
+        options={WORKSPACES.map((w) => ({ value: w.value, label: w.label, icon: w.icon, title: w.title }))}
         value={workspace}
         onChange={(v) => setViewMode(v)}
       />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: space.sm, minWidth: 0 }}>
-        <span id="lens-label" style={{ ...typeStyle.meta, whiteSpace: 'nowrap' }}>Shading</span>
+        <span id="lens-label" style={{ ...typeStyle.meta, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name="layers" size={14} />Shading</span>
         <SegmentedControl
           size="sm"
           label="Metric shown on the graph"
@@ -113,22 +137,31 @@ export default function LensBar({ scenarioName }) {
           aria-live="polite"
           style={{
             ...typeStyle.meta,
-            flex: '1 1 auto', minWidth: 0, maxWidth: 380,
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            flex: '1 1 auto', minWidth: 0, maxWidth: 440,
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            padding: '4px 6px 4px 4px', borderRadius: radius.pill,
+            border: `1px solid ${label ? 'rgba(127,163,216,.3)' : color.border.default}`,
+            background: label ? color.surface.selected : 'transparent',
+            overflow: 'hidden', whiteSpace: 'nowrap',
           }}
         >
           {label ? (
             <>
-              Selected: <span style={{ color: color.text.accent }}>{label.kind}</span>{' '}
-              <span style={{ color: color.text.secondary }}>{label.name}</span>
+              <span style={{ flexShrink: 0, padding: '1px 8px', borderRadius: radius.pill, background: color.state.accent, color: color.text.onAccent, fontWeight: 650, fontSize: 12 }}>
+                {label.kind}
+              </span>
+              <span className="sr">Selected: </span>
+              <span style={{ color: color.text.primary, overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{label.name}</span>
             </>
-          ) : 'Nothing selected'}
+          ) : <span style={{ padding: '0 6px' }}>Nothing selected</span>}
         </span>
 
         <Button variant="quiet" size="sm" onClick={back} disabled={!history.length} aria-label="Back to previous selection">
+          <Icon name="arrowLeft" size={14} />
           Back
         </Button>
         <Button variant="quiet" size="sm" onClick={clear} disabled={!selected} aria-label="Clear selection">
+          <Icon name="x" size={14} />
           Clear
         </Button>
       </div>

@@ -240,14 +240,14 @@ export default function CompanyProfile({
       {ctl ? (
         <div style={{
           border: `1px solid ${ctl.type === 'widely_held' ? C.line : C.accent}`,
-          borderRadius: 6, background: C.panel, padding: '10px 12px',
+          borderRadius: 8, background: C.panel, padding: '10px 12px',
         }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
             <span style={{ fontSize: 13, fontWeight: 600, color: controlTone }}>
               {ctl.type === 'widely_held' ? 'No controller' : ctl.controller}
             </span>
             <span className="mono" style={{
-              fontSize: 12, color: C.faint, border: `1px solid ${C.line}`, borderRadius: 3, padding: '0 6px',
+              fontSize: 12, color: C.faint, border: `1px solid ${C.line}`, borderRadius: 5, padding: '0 6px',
             }}>{typeInfo.label}</span>
             {ctl.stake != null && (
               <span className="mono" style={{ fontSize: 12, color: C.dim }}>{`${Math.round(ctl.stake * 100)}%`}</span>
@@ -280,7 +280,7 @@ export default function CompanyProfile({
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel?.({ type: 'stage', id: s.stageId }); } }}
               style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, cursor: setSel ? 'pointer' : 'default' }}>
               <span className="mono" style={{ fontSize: 12, color: C.dim, width: 170, flexShrink: 0 }}>{s.stageName}</span>
-              <div style={{ flex: 1, height: 6, background: C.panel, borderRadius: 3, overflow: 'hidden' }}>
+              <div style={{ flex: 1, height: 6, background: C.panel, borderRadius: 5, overflow: 'hidden' }}>
                 <div style={{ width: `${s.share * 100}%`, height: '100%', background: C.accent, opacity: 0.8 }} />
               </div>
               <span className="mono" style={{ fontSize: 12, width: 36, textAlign: 'right', color: C.accent }}>
@@ -395,7 +395,7 @@ export default function CompanyProfile({
           {docRows.length > shown.length && (
             <button type="button" onClick={() => setShowAllDoc(true)}
               style={{
-                marginTop: 8, background: 'transparent', border: `1px solid ${C.line}`, borderRadius: 4,
+                marginTop: 8, background: 'transparent', border: `1px solid ${C.line}`, borderRadius: 6,
                 color: C.dim, fontSize: 12, padding: '4px 9px', cursor: 'pointer',
               }}>
               {`Show all ${docRows.length} documented relationships`}
@@ -447,7 +447,7 @@ export default function CompanyProfile({
                 network to draw. An absence of disclosure, not of trade.
               </p>}
           {contextFirm && (
-            <div style={{ marginTop: 14, border: `1px solid ${C.line}`, borderRadius: 6, background: C.panel2, padding: 16 }}>
+            <div style={{ marginTop: 14, border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel2, padding: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                 <h4 style={{ margin: 0, fontSize: 14 }}>Chain context firm</h4>
                 <Button variant="quiet" size="sm" onClick={() => setContextFirm(null)}>Close</Button>
@@ -475,7 +475,7 @@ export default function CompanyProfile({
         {profile.caveats.map((c, i) => <li key={i} style={{ marginBottom: 5 }}>{c}</li>)}
       </ul>
 
-      <div style={{ marginTop: 10, padding: '7px 10px', background: accentWash(0.05), borderRadius: 4 }}>
+      <div style={{ marginTop: 10, padding: '7px 10px', background: accentWash(0.05), borderRadius: 6 }}>
         <span className="mono" style={{ fontSize: 12, color: C.faint, lineHeight: 1.55 }}>
           Profiles use the same fields throughout the chain. Only the 109 system companies belong to the
           tracked model; other firms provide chain context. Unknown fields remain explicit.

@@ -47,7 +47,7 @@ export default function CountryList({ model }) {
               onKeyDown={onEnterSpace(() => setSel({ type: 'country', id }))}
               aria-label={`${name}: ${e?.aria || ''}`}
               style={{
-                display: 'flex', alignItems: 'center', gap: 8, borderRadius: 4,
+                display: 'flex', alignItems: 'center', gap: 8, borderRadius: 6,
                 padding: '6px 8px', fontSize: 13,
                 /* Depth by background, structure by a hairline, border only
                    for selection. */

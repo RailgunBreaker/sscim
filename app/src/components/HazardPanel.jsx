@@ -69,7 +69,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
 
   const stageRow = (s, material) => (
     <li key={s.stageId} style={{
-      display: 'flex', alignItems: 'center', gap: 8, padding: '3px 7px', borderRadius: 4,
+      display: 'flex', alignItems: 'center', gap: 8, padding: '3px 7px', borderRadius: 6,
       border: `1px solid ${material ? C.line : 'transparent'}`,
       background: material ? C.panel : 'transparent', opacity: material ? 1 : 0.55,
     }}>
@@ -87,7 +87,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
   const minor = footprint?.minorStages || [];
 
   return (
-    <div style={{ marginTop: 10, border: `1px solid ${C.line}`, borderRadius: 6, background: C.panel2, padding: '9px 11px' }}>
+    <div style={{ marginTop: 10, border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel2, padding: '9px 11px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <span className="mono" style={{ fontSize: 12, color: C.amber }}>⌖ HAZARD FOOTPRINT</span>
         <span className="mono" style={{ fontSize: 12, color: C.dim }}>
@@ -101,7 +101,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
           <b style={{ color: C.amber }}>{radiusKm} km</b>
         </label>
         <button type="button" onClick={onClear}
-          style={{ marginLeft: 'auto', fontSize: 12, padding: '3px 9px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.dim, border: `1px solid ${C.line}` }}>
+          style={{ marginLeft: 'auto', fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.dim, border: `1px solid ${C.line}` }}>
           Clear
         </button>
       </div>
@@ -122,7 +122,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
           {/* --- the plants themselves --- */}
           <ul style={{ listStyle: 'none', margin: '7px 0 0', padding: 0, maxHeight: 150, overflowY: 'auto', display: 'grid', gap: 3 }}>
             {hits.map(({ facility, distanceKm }) => (
-              <li key={facility.id} style={{ border: `1px solid ${C.line}`, borderRadius: 4, padding: '4px 8px', background: C.panel }}>
+              <li key={facility.id} style={{ border: `1px solid ${C.line}`, borderRadius: 6, padding: '4px 8px', background: C.panel }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
                   <span style={{ flex: 1, fontSize: 12, color: C.text }}>{facility.name}</span>
                   <span className="mono" style={{ fontSize: 12, color: C.faint }}>{Math.round(distanceKm)} km</span>
@@ -160,7 +160,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
               </div>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 2, maxHeight: 108, overflowY: 'auto' }}>
                 {severedPartners.slice(0, 10).map(({ facility, weight }) => (
-                  <li key={facility.id} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '2px 7px', border: `1px solid ${C.line}`, borderRadius: 4 }}>
+                  <li key={facility.id} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '2px 7px', border: `1px solid ${C.line}`, borderRadius: 6 }}>
                     <span aria-hidden style={{ fontSize: 12 }}>{flagEmoji(facility.country)}</span>
                     <button type="button" onClick={() => setSel({ type: 'facility', id: facility.id })}
                       style={{ flex: 1, textAlign: 'left', background: 'transparent', border: 'none', padding: 0, font: 'inherit', fontSize: 12, color: C.text, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -186,7 +186,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
             </label>
             <button type="button" onClick={applyHazard} disabled={!sources.length || !onApplyHazard}
               title={sources.length ? 'Run this hazard through the propagation engine and show its Δ on the index' : 'No stage is exposed enough to shock'}
-              style={{ fontSize: 12, padding: '5px 12px', borderRadius: 4, fontFamily: 'inherit',
+              style={{ fontSize: 12, padding: '5px 12px', borderRadius: 6, fontFamily: 'inherit',
                 cursor: sources.length ? 'pointer' : 'not-allowed', fontWeight: 700,
                 background: sources.length ? C.amber : 'transparent', color: sources.length ? '#101214' : C.faint,
                 border: `1px solid ${sources.length ? C.amber : C.line}`, opacity: sources.length ? 1 : 0.5 }}>

@@ -23,8 +23,8 @@
    1000px of 15px sans-serif is about 120 characters a line, roughly twice
    what the eye tracks from one line to the next.
 
-   Now: the file tree on the left, the prose in the middle at a 68-character
-   measure in a text face, and the document's own headings on the right where
+   Now: the file tree on the left, the prose in the middle at a 72-character
+   measure, and the document's own headings on the right where
    they stay visible and track the reading position. Everything below exists
    to serve that: heading anchors, a copy button on every code block, a
    previous/next pager in reading order, and what the document costs to read
@@ -38,6 +38,8 @@ import { extractMath, restoreMath } from '../src/docs/docMath.js';
 import { labelFor } from '../src/docs/docTags.js';
 import { SITE_SECTIONS, SITE_MAP_FOOTNOTE } from '../src/components/siteMapLinks.js';
 import { BASE_CSS, FOOT_CSS, THEME_BOOTSTRAP } from '../src/ui/css.js';
+import { iconSvg } from '../src/ui/icons.js';
+import { NAV } from '../src/components/siteNav.js';
 
 const outDir = path.join(repoDir, 'dist-app');
 
@@ -65,110 +67,124 @@ const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
    document page and the library cannot disagree about what a heading
    looks like. */
 const READER_CSS = `
+/* The reader is wider than the site shell, so its header widens with it
+   and the brand lines up with the file tree. */
+.site-head .shell{max-width:1400px}
 .reader{
   display:grid;
-  grid-template-columns:260px minmax(0,1fr) 220px;
+  grid-template-columns:264px minmax(0,1fr) 232px;
   gap:var(--s7);
-  max-width:1380px;margin:0 auto;padding:var(--s5) var(--s5) var(--s8);
+  max-width:1400px;margin:0 auto;padding:var(--s6) var(--s5) var(--s8);
   align-items:start;
 }
 
 /* --- left: the library tree, expanded to the document you are in ------ */
 
-.tree{position:sticky;top:76px;max-height:calc(100vh - 104px);overflow:auto;min-width:0}
-.tree-label{font-size:var(--t-meta);font-weight:600;color:var(--ink-3);margin:0 0 var(--s2);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:0 var(--s2)}
+.tree{position:sticky;top:calc(var(--head-h) + 20px);max-height:calc(100vh - var(--head-h) - 40px);overflow:auto;min-width:0;padding:var(--s3);border:1px solid var(--rule);border-radius:var(--r4);background:var(--panel);box-shadow:var(--shadow-sm),var(--highlight)}
+.tree-label{font-size:var(--t-meta);font-weight:650;color:var(--ink);margin:0 0 var(--s2);display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s1) var(--s2) var(--s2);border-bottom:1px solid var(--rule-soft)}
+.tree-label span{display:inline-flex;align-items:center;gap:6px}
+.tree-label a{font-weight:500;display:inline-flex;align-items:center;gap:4px}
 .tree ul{list-style:none;margin:0;padding:0}
 .tree details{margin:0}
 .tree details > ul{margin-left:var(--s3);padding-left:var(--s2);border-left:1px solid var(--rule)}
 .tree summary{
   display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
-  padding:5px var(--s2);border-radius:var(--r1);
+  padding:6px var(--s2);border-radius:var(--r2);
   font-size:var(--t-meta);font-weight:600;color:var(--ink-2);font-family:var(--mono);
+  transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
 }
 .tree summary::-webkit-details-marker{display:none}
 .tree summary:hover{background:var(--hover);color:var(--ink)}
-/* A triangle drawn with borders rather than typed as a character. The
-   previous marker was U+25B8/U+25BE set in the monospace family the
-   folder names use, which does not carry either glyph — so every open
-   folder rendered as a hyphen. A border triangle depends on no font. */
+/* A chevron drawn with borders, so it depends on no font. */
 .tree summary::before{
-  content:"";width:0;height:0;flex-shrink:0;
-  border-left:5px solid var(--ink-3);border-top:4px solid transparent;border-bottom:4px solid transparent;
+  content:"";width:6px;height:6px;flex-shrink:0;margin:0 3px 0 1px;
+  border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);
+  transform:rotate(-45deg);transition:transform var(--t-fast) var(--ease);
 }
-.tree details[open] > summary::before{
-  border-left:4px solid transparent;border-right:4px solid transparent;
-  border-top:5px solid var(--ink-3);border-bottom:0;
-}
+.tree details[open] > summary::before{transform:rotate(45deg)}
 .tree a{
-  display:block;padding:5px var(--s2);border-radius:var(--r1);
+  display:block;padding:6px var(--s2);border-radius:var(--r2);
   color:var(--ink-2);font-size:var(--t-small);line-height:1.4;overflow-wrap:anywhere;
+  transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
 }
 .tree a:hover{background:var(--hover);color:var(--ink);text-decoration:none}
-.tree a[aria-current="page"]{background:var(--wash);color:var(--ink);font-weight:600;box-shadow:inset 2px 0 var(--accent)}
+.tree a[aria-current="page"]{background:var(--wash);color:var(--accent);font-weight:600}
 
 /* --- centre: the document -------------------------------------------- */
 
-.doc-main{min-width:0}
-.doc-head{padding-bottom:var(--s5);margin-bottom:var(--s5);border-bottom:1px solid var(--rule)}
-.doc-head h1{font-size:var(--t-display);line-height:1.12;letter-spacing:-.02em;margin:var(--s2) 0 var(--s3);max-width:34ch}
-.doc-facts{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center;font-size:var(--t-meta);color:var(--ink-3)}
-.doc-facts .dot{opacity:.45}
+.doc-main{min-width:0;max-width:820px}
+.doc-head{padding-bottom:var(--s5);margin-bottom:var(--s6);border-bottom:1px solid var(--rule)}
+.doc-head .crumbs{margin-bottom:var(--s4)}
+.doc-head .crumbs .sep{display:inline-flex}
+.doc-head h1{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.028em;margin:0 0 var(--s4);max-width:30ch;font-weight:700}
+.doc-facts{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.doc-facts .fact{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border:1px solid var(--rule);border-radius:999px;background:var(--sunken);font-size:var(--t-meta);color:var(--ink-2)}
+.doc-facts .fact .ico{color:var(--ink-3)}
+.doc-facts .code{font-family:var(--mono);font-size:12px}
 .doc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s3)}
+.doc-tags .tag{display:inline-flex;align-items:center;gap:5px;font-size:var(--t-meta);color:var(--accent);border:1px solid rgba(127,163,216,.3);background:var(--wash-soft);border-radius:999px;padding:2px 10px}
+.doc-tags .tag:hover{text-decoration:none;background:var(--wash)}
+.doc-head .callout{margin-top:var(--s5);max-width:72ch}
 
-/* A code block you can take with you. The button is inside the block and
-   appears on hover or focus, so it never competes with the code. */
+/* A code block you can take with you. */
 .codeblock{position:relative}
 .codeblock > .copy{
-  position:absolute;top:8px;right:8px;opacity:0;
-  min-height:28px;padding:0 9px;font-size:var(--t-meta);
-  border:1px solid var(--control);border-radius:var(--r1);
+  position:absolute;top:10px;right:10px;opacity:0;
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:28px;padding:0 10px;font-size:var(--t-meta);
+  border:1px solid var(--control);border-radius:var(--r2);
   background:var(--panel);color:var(--ink-2);cursor:pointer;
+  transition:opacity var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
 }
 .codeblock:hover > .copy,.codeblock > .copy:focus-visible{opacity:1}
 .codeblock > .copy:hover{color:var(--ink);background:var(--raised)}
 
-/* Previous and next in reading order, so the library can be read through
-   rather than only searched. */
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s7)}
+/* Previous and next in reading order. */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s8)}
 .pager a{
-  display:block;padding:var(--s3) var(--s4);border:1px solid var(--rule);border-radius:var(--r3);
-  text-decoration:none;color:inherit;min-width:0;
+  display:flex;flex-direction:column;gap:4px;padding:var(--s4) var(--s5);border:1px solid var(--rule);border-radius:var(--r3);
+  background:var(--panel);box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;min-width:0;
+  transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease);
 }
-.pager a:hover{border-color:var(--accent);text-decoration:none}
-.pager .dir{display:block;font-size:var(--t-meta);color:var(--ink-3)}
-.pager .what{display:block;font-size:var(--t-small);font-weight:600;color:var(--ink);margin-top:3px}
-.pager .next{text-align:right}
+.pager a:hover{border-color:var(--accent-dim);box-shadow:var(--shadow-md);text-decoration:none}
+.pager .dir{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-meta);color:var(--ink-3)}
+.pager .what{display:block;font-size:var(--t-body);font-weight:650;color:var(--ink)}
+.pager a:hover .what{color:var(--accent)}
+.pager .next{text-align:right;align-items:flex-end}
 .pager .spacer{border:0}
 
-.doc-foot{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--rule);font-size:var(--t-meta);color:var(--ink-3);line-height:1.8}
-.doc-foot a{color:var(--accent)}
+.doc-foot{margin-top:var(--s6);padding:var(--s4) var(--s5);border:1px solid var(--rule);border-radius:var(--r3);background:var(--sunken);font-size:var(--t-meta);color:var(--ink-3);line-height:1.8;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center}
+.doc-foot a{color:var(--accent);display:inline-flex;align-items:center;gap:5px}
+.doc-foot code{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 
 /* --- right: this page's own headings, tracking the reading position --- */
 
-.onpage{position:sticky;top:76px;max-height:calc(100vh - 104px);overflow:auto;min-width:0}
-.onpage p{font-size:var(--t-meta);font-weight:600;color:var(--ink-3);margin:0 0 var(--s2);padding-left:var(--s3)}
+.onpage{position:sticky;top:calc(var(--head-h) + 24px);max-height:calc(100vh - var(--head-h) - 48px);overflow:auto;min-width:0}
+.onpage p{font-size:var(--t-meta);font-weight:650;color:var(--ink);margin:0 0 var(--s3);padding-left:var(--s3);display:flex;align-items:center;gap:6px}
+.onpage p .ico{color:var(--ink-3)}
 .onpage ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
 .onpage a{
-  display:block;padding:4px var(--s3);margin-left:-1px;
+  display:block;padding:5px var(--s3);margin-left:-1px;
   border-left:2px solid transparent;
-  color:var(--ink-3);font-size:var(--t-meta);line-height:1.4;overflow-wrap:anywhere;
+  color:var(--ink-3);font-size:var(--t-small);line-height:1.4;overflow-wrap:anywhere;
+  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
 }
 .onpage a:hover{color:var(--ink);text-decoration:none}
-.onpage a.here{color:var(--ink);border-left-color:var(--accent);font-weight:600}
-.onpage .lv3{padding-left:var(--s5)}
-.onpage .lv4{padding-left:var(--s6)}
+.onpage a.here{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.onpage .lv3{padding-left:var(--s5);font-size:var(--t-meta)}
+.onpage .lv4{padding-left:var(--s6);font-size:var(--t-meta)}
 
 /* --- responsive -------------------------------------------------------
 
-   These two are hidden by default and revealed by the queries below, so
-   the default MUST be declared first: when it sat after them it had the
-   same specificity and simply won, and neither the mobile file tree nor
-   the collapsed table of contents ever appeared at any width. */
+   Hidden by default and revealed by the queries below, so the default MUST
+   be declared first: when it sat after them it had the same specificity
+   and simply won, and neither the mobile file tree nor the collapsed table
+   of contents ever appeared at any width. */
 
 .inline-toc,.mobile-nav{display:none}
 
-@media(max-width:1240px){
-  .reader{grid-template-columns:240px minmax(0,1fr);gap:var(--s6)}
+@media(max-width:1280px){
+  .reader{grid-template-columns:248px minmax(0,1fr);gap:var(--s6)}
   .onpage{display:none}
   /* With no right column, the headings go back inline above the prose —
      collapsed, so they cost nothing to a reader who does not want them. */
@@ -177,29 +193,60 @@ const READER_CSS = `
 @media(max-width:900px){
   .reader{display:block;padding:var(--s4) var(--s4) var(--s7)}
   .tree{display:none}
-  .mobile-nav{display:block;margin-bottom:var(--s5)}
-  .doc-head h1{font-size:var(--t-h1)}
+  .mobile-nav{display:block;margin-bottom:var(--s4)}
+  .mobile-nav .tree{display:block;position:static;max-height:none;margin-top:var(--s3)}
   .pager{grid-template-columns:1fr}
-  .pager .next{text-align:left}
+  .pager .next{text-align:left;align-items:flex-start}
 }
 .inline-toc summary,.mobile-nav summary{
-  cursor:pointer;list-style:none;padding:var(--s2) var(--s3);
-  border:1px solid var(--rule);border-radius:var(--r2);background:var(--sunken);
-  font-size:var(--t-small);color:var(--ink-2);display:inline-flex;gap:var(--s2);align-items:center;
+  cursor:pointer;list-style:none;padding:var(--s2) var(--s4);
+  border:1px solid var(--rule);border-radius:var(--r3);background:var(--panel);
+  font-size:var(--t-small);font-weight:550;color:var(--ink-2);display:inline-flex;gap:var(--s2);align-items:center;
 }
 .inline-toc summary::-webkit-details-marker,.mobile-nav summary::-webkit-details-marker{display:none}
-.inline-toc summary::before,.mobile-nav summary::before{content:"▸";font-size:9px}
-.inline-toc[open] summary::before,.mobile-nav[open] summary::before{content:"▾"}
-.inline-toc > div,.mobile-nav > div{margin-top:var(--s3)}
+.inline-toc summary .ico,.mobile-nav summary .ico{transition:transform var(--t-fast) var(--ease)}
+.inline-toc[open] summary .ico{transform:rotate(90deg)}
+.inline-toc > div{margin-top:var(--s3);padding:var(--s3) var(--s4);border:1px solid var(--rule);border-radius:var(--r3);background:var(--panel)}
+.inline-toc ul{list-style:none;margin:0;padding:0}
+.inline-toc a{display:block;padding:4px 0;font-size:var(--t-small);color:var(--ink-2)}
+.inline-toc a.lv3{padding-left:var(--s4)}
+.inline-toc a.lv4{padding-left:var(--s5)}
 `;
 
 /* Progressive, and small enough to inline: the table of contents follows
    the reading position, code blocks gain a copy button, and the theme
    toggle remembers itself. Every one of these degrades to nothing without
    JavaScript — the document is already complete HTML. */
+const ICON_SUN = iconSvg('sun', 17);
+const ICON_MOON = iconSvg('moon', 17);
+const ICON_MENU = iconSvg('menu', 18);
+const ICON_X = iconSvg('x', 18);
+const ICON_COPY = iconSvg('copy', 13);
+const ICON_CHECK = iconSvg('check', 13);
+
+/* Progressive, and small enough to inline: the phone menu, the theme
+   toggle, the copy buttons, the scroll-spy, the reading-progress line and
+   back-to-top. Every one of these degrades to nothing without JavaScript —
+   the document is already complete HTML. */
 const READER_JS = `
 (function(){
   var root = document.documentElement;
+  var ICONS = ${JSON.stringify({ sun: ICON_SUN, moon: ICON_MOON, menu: ICON_MENU, x: ICON_X, copy: ICON_COPY, check: ICON_CHECK })};
+
+  /* The phone menu. */
+  var head = document.querySelector('.site-head');
+  var menu = document.getElementById('menu-btn');
+  if (head && menu) {
+    var setOpen = function (open) {
+      head.setAttribute('data-open', String(open));
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.innerHTML = open ? ICONS.x : ICONS.menu;
+    };
+    menu.addEventListener('click', function () { setOpen(head.getAttribute('data-open') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('mousedown', function (e) { if (!head.contains(e.target)) setOpen(false); });
+  }
 
   /* Theme. The same key and the same default (dark) as the React pages. */
   var btn = document.getElementById('theme-toggle');
@@ -210,7 +257,7 @@ const READER_JS = `
       var to = t === 'light' ? 'dark' : 'paper';
       btn.setAttribute('aria-label', 'Switch to ' + to + ' reading theme');
       btn.setAttribute('title', 'Switch to ' + to + ' reading theme');
-      btn.firstChild.nodeValue = t === 'light' ? '\\u25D0' : '\\u25D1';
+      btn.innerHTML = t === 'light' ? ICONS.moon : ICONS.sun;
     };
     apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     btn.addEventListener('click', function () {
@@ -220,40 +267,52 @@ const READER_JS = `
     });
   }
 
-  /* Copy a code block. The confirmation is in the button itself, because a
-     toast in the corner is one more thing to notice. */
+  /* Copy a code block. The confirmation is in the button itself. */
   Array.prototype.forEach.call(document.querySelectorAll('.codeblock'), function (block) {
     var code = block.querySelector('code');
     if (!code || !navigator.clipboard) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'copy';
-    b.textContent = 'Copy';
+    b.innerHTML = ICONS.copy + 'Copy';
     b.setAttribute('aria-label', 'Copy this code block');
     b.addEventListener('click', function () {
       navigator.clipboard.writeText(code.innerText).then(function () {
-        b.textContent = 'Copied';
-        setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+        b.innerHTML = ICONS.check + 'Copied';
+        setTimeout(function () { b.innerHTML = ICONS.copy + 'Copy'; }, 1400);
       }, function () { b.textContent = 'Press Ctrl+C'; });
     });
     block.appendChild(b);
   });
 
+  /* Reading progress and back-to-top. */
+  var bar = document.querySelector('.progress');
+  var top = document.querySelector('.to-top');
+  if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  var frame = function () {
+    var max = Math.max(1, root.scrollHeight - root.clientHeight);
+    if (bar) bar.style.width = (Math.min(1, window.scrollY / max) * 100).toFixed(2) + '%';
+    if (top) {
+      var show = window.scrollY > 900;
+      top.classList.toggle('show', show);
+      top.tabIndex = show ? 0 : -1;
+    }
+  };
+
   /* Scroll-spy. The heading nearest the top of the viewport is the one the
-     reader is in; IntersectionObserver reports crossings, and the choice is
-     recomputed from scratch each time so it cannot drift. */
+     reader is in; recomputed from scratch each time so it cannot drift. */
   var links = Array.prototype.slice.call(document.querySelectorAll('.onpage a[data-id]'));
-  if (!links.length || !('IntersectionObserver' in window)) return;
   var byId = {};
   links.forEach(function (a) { byId[a.getAttribute('data-id')] = a; });
   var heads = links
     .map(function (a) { return document.getElementById(a.getAttribute('data-id')); })
     .filter(Boolean);
   var mark = function () {
+    if (!heads.length) return;
     var best = null;
     for (var i = 0; i < heads.length; i++) {
-      var top = heads[i].getBoundingClientRect().top;
-      if (top - 90 <= 0) best = heads[i];
+      var y = heads[i].getBoundingClientRect().top;
+      if (y - 110 <= 0) best = heads[i];
     }
     if (!best) best = heads[0];
     links.forEach(function (a) { a.classList.remove('here'); a.removeAttribute('aria-current'); });
@@ -264,11 +323,11 @@ const READER_JS = `
   var onScroll = function () {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; mark(); });
+    requestAnimationFrame(function () { queued = false; mark(); frame(); });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  mark();
+  mark(); frame();
 })();
 `;
 
@@ -285,19 +344,21 @@ const shell = ({ title, description, path: docPath, body, root }) => `<!doctype 
 <style>${BASE_CSS}${FOOT_CSS}${READER_CSS}</style>
 </head>
 <body>
-<header class="site-head"><div class="shell bar">
+<div class="progress" aria-hidden="true"></div>
+<header class="site-head" data-open="false"><div class="shell bar">
   <a class="brand" href="${root}index.html" aria-label="SSCIM home"><img src="${root}sscim-logo.png" alt="SSCIM" /></a>
-  ${crumbs(docPath, title, root)}
-  <nav class="site-nav" aria-label="Site">
-    <a href="${root}docs.html">All documents</a>
-    <a href="${root}intro.html">Guide</a>
-    <a href="${root}updates.html">Updates</a>
-    <button type="button" id="theme-toggle" class="btn btn-quiet btn-sm" aria-pressed="false"
-      aria-label="Switch to paper reading theme" title="Switch to paper reading theme">&#9681;</button>
-    <a class="btn btn-primary btn-sm" href="${root}sscim-app.html">Dashboard</a>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    ${NAV.map((item) => `<a class="nav-link" href="${root}${item.href}"${item.id === 'docs' ? ' aria-current="page"' : ''}>${iconSvg(item.icon, 16)}${escape(item.label)}</a>`).join('\n    ')}
   </nav>
+  <div class="head-tools">
+    <button type="button" id="theme-toggle" class="btn btn-quiet btn-sm btn-icon" aria-pressed="false"
+      aria-label="Switch to paper reading theme" title="Switch to paper reading theme">${ICON_SUN}</button>
+    <a class="btn btn-primary btn-sm" href="${root}sscim-app.html" aria-label="Open dashboard"><span class="label-long">Open dashboard</span>${iconSvg('arrowRight', 15)}</a>
+    <button type="button" id="menu-btn" class="btn btn-quiet btn-sm btn-icon menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">${ICON_MENU}</button>
+  </div>
 </div></header>
 ${body}
+<button type="button" class="btn btn-icon to-top" aria-label="Back to top" title="Back to top" tabindex="-1">${iconSvg('arrowUp', 17)}</button>
 ${siteMap(root)}
 <script>${READER_JS}</script>
 </body>
@@ -320,7 +381,7 @@ function crumbs(pagePath, title, root) {
     const dir = parts.slice(0, i + 1).join('/');
     trail.push(`<a href="${root}docs.html#folder=${encodeURIComponent(dir)}">${escape(parts[i])}</a>`);
   }
-  const sep = '<span class="sep" aria-hidden="true">/</span>';
+  const sep = `<span class="sep" aria-hidden="true">${iconSvg('chevronRight', 12)}</span>`;
   return `<nav class="crumbs" aria-label="Breadcrumb">${trail.join(sep)}${sep}<span class="here" aria-current="page">${escape(leaf || title)}</span></nav>`;
 }
 
@@ -339,7 +400,14 @@ function siteMap(root) {
     }).join('')}</ul>
   </div>`).join('');
   return `<footer class="site-foot"><div class="shell">
-  <div class="cols">${cols}</div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="${root}sscim-logo.png" alt="SSCIM" width="84" />
+      <p>Trace how a disruption moves through the semiconductor supply chain — with the arithmetic shown.</p>
+      <span class="badge"><span class="dot" aria-hidden="true"></span>Research prototype · not investment advice</span>
+    </div>
+    <div class="cols">${cols}</div>
+  </div>
   <p class="fine">${escape(SITE_MAP_FOOTNOTE)}</p>
 </div></footer>`;
 }
@@ -431,14 +499,14 @@ function wrapCode(html) {
   return html.replace(/<pre>/g, '<div class="codeblock"><pre>').replace(/<\/pre>/g, '</pre></div>');
 }
 
-function readerLayout({ head, content, toc, tree, pager, foot }) {
-  const treeBlock = `<p class="tree-label">Library <a href="docs.html">index</a></p>${tree}`;
-  const tocBlock = toc ? `<nav class="onpage" aria-label="On this page"><p>On this page</p>${toc.spy}</nav>` : '<div></div>';
-  const inlineToc = toc ? `<details class="inline-toc"><summary>On this page</summary><div>${toc.plain}</div></details>` : '';
+function readerLayout({ head, content, toc, tree, pager, foot, root = '' }) {
+  const treeBlock = `<p class="tree-label"><span>${iconSvg('folder', 14)}Library</span><a href="${root}docs.html">${iconSvg('search', 13)}Search</a></p>${tree}`;
+  const tocBlock = toc ? `<nav class="onpage" aria-label="On this page"><p>${iconSvg('list', 14)}On this page</p>${toc.spy}</nav>` : '<div></div>';
+  const inlineToc = toc ? `<details class="inline-toc"><summary>${iconSvg('chevronRight', 14)}On this page</summary><div>${toc.plain}</div></details>` : '';
   return `<div class="reader">
   <nav class="tree" aria-label="Documentation files">${treeBlock}</nav>
   <main class="doc-main">
-    <details class="mobile-nav"><summary>Browse all documents</summary><div class="tree">${treeBlock}</div></details>
+    <details class="mobile-nav"><summary>${iconSvg('folder', 15)}Browse all documents</summary><div class="tree">${treeBlock}</div></details>
     ${head}
     ${inlineToc}
     <article class="prose">${content}</article>
@@ -465,18 +533,16 @@ for (const [i, doc] of docs.entries()) {
   const body = wrapCode(addAnchors(dropLeadingTitle(html, doc.title)));
 
   const head = `<header class="doc-head">
-  <div class="doc-facts">
-    <span class="code">${escape(doc.path)}</span>
-    <span class="dot" aria-hidden="true">·</span>
-    <span>${doc.readingMinutes} min read</span>
-    <span class="dot" aria-hidden="true">·</span>
-    <span class="tnum">${doc.words.toLocaleString('en-US')} words</span>
-    <span class="dot" aria-hidden="true">·</span>
-    <span>updated <time datetime="${escape(doc.modified)}">${escape(doc.modified)}</time></span>
-  </div>
+  ${crumbs(pageFor(doc.path), doc.title, root)}
   <h1>${escape(doc.title)}</h1>
-  <div class="doc-tags">${doc.tags.map((t) => `<a class="tag" href="${root}docs.html#tags=${encodeURIComponent(t)}">${escape(labelFor(t))}</a>`).join('')}</div>
-  <p class="note" style="margin-top:var(--s4);max-width:72ch">SSCIM separates evidence, declared assumptions and computed outputs. Consult this document&rsquo;s scope and limitations before relying on a result.</p>
+  <div class="doc-facts">
+    <span class="fact">${iconSvg('clock', 13)}${doc.readingMinutes} min read</span>
+    <span class="fact tnum">${iconSvg('file', 13)}${doc.words.toLocaleString('en-US')} words</span>
+    <span class="fact">${iconSvg('calendar', 13)}updated <time datetime="${escape(doc.modified)}">${escape(doc.modified)}</time></span>
+    <span class="fact code">${escape(doc.path)}</span>
+  </div>
+  <div class="doc-tags">${doc.tags.map((t) => `<a class="tag" href="${root}docs.html#tags=${encodeURIComponent(t)}">${iconSvg('tag', 12)}${escape(labelFor(t))}</a>`).join('')}</div>
+  <p class="callout">${iconSvg('info', 18)}<span>SSCIM separates evidence, declared assumptions and computed outputs. Consult this document&rsquo;s scope and limitations before relying on a result.</span></p>
 </header>`;
 
   /* Reading order, which is the order findMarkdownDocs publishes: the
@@ -486,7 +552,7 @@ for (const [i, doc] of docs.entries()) {
   const next = docs[i + 1];
   const card = (d, dir, cls) => (d
     ? `<a class="${cls}" href="${escape(relativePage(doc.path, d.path))}" rel="${cls === 'next' ? 'next' : 'prev'}">
-    <span class="dir">${dir}</span><span class="what">${escape(d.title.replace(/^SSCIM\s*[—-]\s*/, ''))}</span>
+    <span class="dir">${cls === 'prev' ? iconSvg('arrowLeft', 13) : ''}${dir}${cls === 'next' ? iconSvg('arrowRight', 13) : ''}</span><span class="what">${escape(d.title.replace(/^SSCIM\s*[—-]\s*/, ''))}</span>
   </a>`
     : '<span class="spacer"></span>');
   const pager = `<nav class="pager" aria-label="Previous and next document">
@@ -494,9 +560,9 @@ for (const [i, doc] of docs.entries()) {
   ${card(next, 'Next', 'next')}
 </nav>`;
 
-  const foot = `<p class="doc-foot">Rendered from <code>${escape(doc.path)}</code>.
-<a href="https://github.com/RailgunBreaker/sscim/blob/main/${doc.path}">View the source on GitHub</a> ·
-<a href="${root}docs.html">Back to the library</a></p>`;
+  const foot = `<p class="doc-foot"><span>Rendered from <code>${escape(doc.path)}</code>.</span>
+<a href="https://github.com/RailgunBreaker/sscim/blob/main/${doc.path}">${iconSvg('external', 13)}View the source on GitHub</a>
+<a href="${root}docs.html">${iconSvg('book', 13)}Back to the library</a></p>`;
 
   const page = readerLayout({
     head,
@@ -505,6 +571,7 @@ for (const [i, doc] of docs.entries()) {
     tree: makeTree(docs, doc.path, doc.path),
     pager,
     foot,
+    root,
   });
 
   const target = path.join(outDir, pageFor(doc.path));
@@ -551,7 +618,8 @@ await writeFile(path.join(outDir, 'docs', 'index.html'), shell({
     toc: null,
     tree: makeTree(docs, '', 'docs/INDEX.md'),
     pager: '',
-    foot: `<p class="doc-foot"><a href="../docs.html">Search and filter the library</a></p>`,
+    foot: `<p class="doc-foot"><a href="../docs.html">${iconSvg('search', 13)}Search and filter the library</a></p>`,
+    root: '../',
   }),
   root: '../',
 }), 'utf8');

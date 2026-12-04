@@ -173,7 +173,7 @@ export default function FacilityPlayground({ model, compact = false }) {
       </div>
 
       {showAllWarned && fac.hops !== Infinity && (
-        <div role="alert" className="mono" style={{ fontSize: 12, color: C.amber, border: `1px solid ${C.amber}`, borderRadius: 6, padding: '8px 11px', lineHeight: 1.6 }}>
+        <div role="alert" className="mono" style={{ fontSize: 12, color: C.amber, border: `1px solid ${C.amber}`, borderRadius: 8, padding: '8px 11px', lineHeight: 1.6 }}>
           <b>{reachable} facilities</b> are reachable from {focus.name} in the {fac.direction === 'both' ? 'combined' : fac.direction} direction.
           That is more than this graph can lay out legibly — the connection table below stays complete and searchable at any
           depth, and is the better tool for a network this size.
@@ -193,7 +193,7 @@ export default function FacilityPlayground({ model, compact = false }) {
         {/* ---- left: the graph ---- */}
         <div style={{ minWidth: 0 }}>
           {conn.degree === 0 ? (
-            <div className="mono" style={{ fontSize: 12, color: C.faint, lineHeight: 1.7, border: `1px solid ${C.line}`, borderRadius: 6, padding: 14 }}>
+            <div className="mono" style={{ fontSize: 12, color: C.faint, lineHeight: 1.7, border: `1px solid ${C.line}`, borderRadius: 8, padding: 14 }}>
               No modeled link touches {focus.name}. That happens when its operator has no customer edge in the sample, or
               when no stage it feeds reaches a customer&apos;s stage — not that the site is unconnected in reality.
             </div>
@@ -266,7 +266,7 @@ export default function FacilityPlayground({ model, compact = false }) {
 
         {/* ---- right: the focused plant, filters, connections ---- */}
         <div style={{ display: 'grid', gap: 10, minWidth: 0 }}>
-          <section aria-label="Focused facility" style={{ border: `1px solid ${C.copperDim}`, borderRadius: 6, padding: '10px 12px', background: C.panel }}>
+          <section aria-label="Focused facility" style={{ border: `1px solid ${C.copperDim}`, borderRadius: 8, padding: '10px 12px', background: C.panel }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, flexWrap: 'wrap' }}>
               <span aria-hidden style={{ fontSize: 14 }}>{flagEmoji(focus.country)}</span>
               <h3 style={{ flex: 1, fontSize: 14, color: C.text, fontWeight: 700, margin: 0, lineHeight: 1.3 }}>{focus.name}</h3>
@@ -345,7 +345,7 @@ export default function FacilityPlayground({ model, compact = false }) {
             />
           )}
 
-          <section aria-label="Complete connection table" style={{ border: `1px solid ${C.line}`, borderRadius: 6, padding: '10px 12px', background: C.panel2 }}>
+          <section aria-label="Complete connection table" style={{ border: `1px solid ${C.line}`, borderRadius: 8, padding: '10px 12px', background: C.panel2 }}>
             <FacilityConnectionTable
               facilityId={focus.id}
               onFocus={(id) => facFocus(id)}
@@ -357,7 +357,7 @@ export default function FacilityPlayground({ model, compact = false }) {
             />
           </section>
 
-          <div style={{ border: `1px solid ${C.line}`, borderRadius: 6, padding: '10px 12px', background: C.panel }}>
+          <div style={{ border: `1px solid ${C.line}`, borderRadius: 8, padding: '10px 12px', background: C.panel }}>
             <div className="mono" style={{ fontSize: 12, color: C.faint, marginBottom: 5 }}>Change plant</div>
             <FacilitySearch onPick={(id) => facFocus(id, { asRoot: true })} suggestionCount={0} label="Search another facility" />
           </div>
@@ -415,7 +415,7 @@ function PlaygroundFilters({ filters, setFilters, active }) {
   );
 
   return (
-    <section aria-label="Network filters" style={{ border: `1px solid ${active ? C.copperDim : C.line}`, borderRadius: 6, padding: '9px 11px', background: C.panel }}>
+    <section aria-label="Network filters" style={{ border: `1px solid ${active ? C.copperDim : C.line}`, borderRadius: 8, padding: '9px 11px', background: C.panel }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
           style={{ ...chipStyle, borderColor: active ? C.copper : C.line, color: active ? C.copper : C.dim }}>
@@ -450,11 +450,11 @@ function PlaygroundFilters({ filters, setFilters, active }) {
 }
 
 const chipStyle = {
-  fontSize: 12, padding: '3px 9px', borderRadius: 4, fontFamily: 'inherit', cursor: 'pointer',
+  fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer',
   background: 'transparent', color: C.dim, border: `1px solid ${C.line}`, minHeight: 0,
 };
 const selectStyle = {
-  background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 4, color: C.text,
+  background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 6, color: C.text,
   fontFamily: 'inherit', fontSize: 12, padding: '4px 6px', minWidth: 0, maxWidth: '100%',
 };
 function btn(enabled) {

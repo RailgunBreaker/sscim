@@ -26,7 +26,7 @@ export default function TrackButton({ type, id, size = 'sm' }) {
         ? `Watchlist is full (${MAX_WATCHED}) — remove something first`
         : on ? `Stop tracking this ${label}` : `Track this ${label} on your watchlist`}
       style={{
-        fontSize: big ? 11 : 10, padding: big ? '4px 10px' : '2px 8px', borderRadius: 4,
+        fontSize: big ? 11 : 10, padding: big ? '4px 10px' : '2px 8px', borderRadius: 6,
         fontFamily: 'inherit', cursor: blocked ? 'not-allowed' : 'pointer', minHeight: 0,
         background: on ? 'rgba(223,168,61,.16)' : 'transparent',
         color: on ? C.amber : blocked ? C.faint : C.dim,

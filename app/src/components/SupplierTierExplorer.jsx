@@ -31,7 +31,7 @@ import CompanyProfile from './CompanyProfile.jsx';
 const BIG_NETWORK = 60;
 
 const chip = {
-  background: 'transparent', border: `1px solid ${C.line}`, borderRadius: 4,
+  background: 'transparent', border: `1px solid ${C.line}`, borderRadius: 6,
   color: C.dim, fontSize: 12, padding: '4px 9px', cursor: 'pointer',
 };
 
@@ -229,7 +229,7 @@ export default function SupplierTierExplorer({ compact = false, onSelectVaultCom
           className="field"
           style={{
             width: '100%', maxWidth: 620, background: C.panel2, color: C.text,
-            border: `1px solid ${C.line}`, borderRadius: 4, padding: '9px 11px', fontSize: 14,
+            border: `1px solid ${C.line}`, borderRadius: 6, padding: '9px 11px', fontSize: 14,
           }}
         />
         {query && (
@@ -291,7 +291,7 @@ export default function SupplierTierExplorer({ compact = false, onSelectVaultCom
         <label style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, color: C.dim }}>
           Centre company
           <select aria-label="Centre company" value={rootId} onChange={e => focus(e.target.value)}
-            style={{ maxWidth: '100%', padding: 9, background: C.panel, color: C.text, border: `1px solid ${C.line}`, borderRadius: 4 }}>
+            style={{ maxWidth: '100%', padding: 9, background: C.panel, color: C.text, border: `1px solid ${C.line}`, borderRadius: 6 }}>
             <optgroup label="Companies tracked in the system">
               {coverage.map(c => <option key={c.id} value={c.id}>{c.name}{c.documented ? '' : ' — evidence gap'}</option>)}
             </optgroup>
@@ -362,7 +362,7 @@ export default function SupplierTierExplorer({ compact = false, onSelectVaultCom
       </div>
 
       {bigWarned && hops !== Infinity && (
-        <div role="alert" className="mono" style={{ fontSize: 12, color: C.amber, border: `1px solid ${C.amber}`, borderRadius: 6, padding: '8px 11px', lineHeight: 1.6 }}>
+        <div role="alert" className="mono" style={{ fontSize: 12, color: C.amber, border: `1px solid ${C.amber}`, borderRadius: 8, padding: '8px 11px', lineHeight: 1.6 }}>
           <b>{reach} firms</b> are reachable from {root.name} through named relationships in the{' '}
           {direction === 'both' ? 'combined' : direction} direction. That is more than this graph can lay out legibly
           &mdash; the table below stays complete at any depth.
@@ -394,7 +394,7 @@ export default function SupplierTierExplorer({ compact = false, onSelectVaultCom
 
       {/* Keep the legend visible and reserve room beside the network. */}
       {traversal && traversal.nodes.length === 1 ? (
-        <div className="mono" style={{ fontSize: 12, color: C.faint, lineHeight: 1.7, border: `1px solid ${C.line}`, borderRadius: 6, padding: 14 }}>
+        <div className="mono" style={{ fontSize: 12, color: C.faint, lineHeight: 1.7, border: `1px solid ${C.line}`, borderRadius: 8, padding: 14 }}>
           No public document in this set names a{' '}
           {direction === 'downstream' ? 'customer of' : direction === 'both' ? 'counterparty of' : 'supplier to'}{' '}
           {root.name}. That is a statement about what has been published, not about whether the relationships exist.
@@ -450,7 +450,7 @@ export default function SupplierTierExplorer({ compact = false, onSelectVaultCom
         </Disclosure>;
       })}
       {selectedPath && selectedPath.links.length > 0 && (
-        <section aria-label="Documented path" style={{ border: `1px solid ${C.line}`, borderRadius: 6, padding: 14 }}>
+        <section aria-label="Documented path" style={{ border: `1px solid ${C.line}`, borderRadius: 8, padding: 14 }}>
           <h3 style={{ margin: '0 0 8px', fontSize: 14 }}>Documented path · {selectedPath.links.length} steps</h3>
           <p style={{ fontSize: 12, color: C.dim }}>One shortest path. Each arrow below points from supplier to customer.</p>
           {selectedPath.links.map(link => <div key={link.key} style={{ padding: '6px 0', fontSize: 13 }}>
@@ -492,7 +492,7 @@ export default function SupplierTierExplorer({ compact = false, onSelectVaultCom
 
 function ChainCompanyProfile({ id, onOpen, onClose }) {
   return <section id="chain-company-profile" aria-label="Company profile" style={{
-    padding: 20, border: `1px solid ${C.line}`, borderRadius: 6, background: C.panel2, minWidth: 0,
+    padding: 20, border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel2, minWidth: 0,
   }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
       <h2 style={{ margin: 0, fontSize: 16 }}>Company profile</h2>
@@ -513,7 +513,7 @@ function CompanyDirectory({ index, coverage, onFocus, onProfile }) {
     && (!missingLevel || !levelsOf(c)[Number(missingLevel) - 1])
     && [c.name, index.companies[c.id].name].join(' ').toLowerCase().includes(query.toLowerCase()));
   const documented = coverage.filter(c => c.documented).length;
-  return <section aria-label="System company coverage" style={{ margin: '16px 0 24px', border: `1px solid ${C.line}`, borderRadius: 6, padding: 14 }}>
+  return <section aria-label="System company coverage" style={{ margin: '16px 0 24px', border: `1px solid ${C.line}`, borderRadius: 8, padding: 14 }}>
     <h3 style={{ margin: '0 0 8px', fontSize: 15 }}>Track every system company</h3>
     <p style={{ fontSize: 12, color: C.dim, lineHeight: 1.6 }}>
       {coverage.length} companies available · {documented} with documented connections · {coverage.length - documented} evidence gaps.
@@ -675,7 +675,7 @@ function RelRow({ index, link, otherId, onFocus, onSelectLink }) {
         <div style={{ fontSize: 12, color: C.faint, marginTop: 3, lineHeight: 1.55 }}>{link.details.join(' ')}</div>
       )}
       <div style={{ fontSize: 12, color: C.faint, marginTop: 4, lineHeight: 1.55 }}>
-        <span style={{ border: `1px solid ${C.line}`, borderRadius: 3, padding: '0 5px', marginRight: 5 }}>{ev.short}</span>
+        <span style={{ border: `1px solid ${C.line}`, borderRadius: 5, padding: '0 5px', marginRight: 5 }}>{ev.short}</span>
         named {link.years.join(', ')} &mdash; <Cite index={index} sourceIds={link.sources} />
         {onSelectLink && (
           <> &middot; <button type="button" onClick={() => onSelectLink(link.key)}
@@ -725,7 +725,7 @@ function FirmDetail({ index, id, isRoot = true, onRecentre, onFocus, onSelectLin
   const head = { fontSize: 12, letterSpacing: '.07em', textTransform: 'uppercase', color: C.faint, margin: '16px 0 0', fontWeight: 600 };
 
   return (
-    <div style={{ border: `1px solid ${isRoot ? C.line : C.accent}`, borderRadius: 6, background: C.panel, padding: 13 }}>
+    <div style={{ border: `1px solid ${isRoot ? C.line : C.accent}`, borderRadius: 8, background: C.panel, padding: 13 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'start' }}>
         <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: C.text }}>{c.name}</h3>
         {!isRoot && c.vaultId && (
@@ -755,7 +755,7 @@ function FirmDetail({ index, id, isRoot = true, onRecentre, onFocus, onSelectLin
         <span style={{
           border: `1px solid ${c.listing === 'legal-form-private' ? C.amber : C.line}`,
           color: c.listing === 'legal-form-private' ? C.amber : C.dim,
-          borderRadius: 3, padding: '0 6px', marginRight: 7,
+          borderRadius: 5, padding: '0 6px', marginRight: 7,
         }}>
           {c.listing === 'ticker-printed' ? 'Listed'
             : c.listing === 'legal-form-private' ? 'Unlisted'
@@ -786,7 +786,7 @@ function FirmDetail({ index, id, isRoot = true, onRecentre, onFocus, onSelectLin
 function LinkDetail({ index, link, onClose, onFocus }) {
   const ev = EVIDENCE_CLASSES[link.evidence];
   return (
-    <div style={{ border: `1px solid ${C.accent}`, borderRadius: 6, background: C.panel, padding: 13 }}>
+    <div style={{ border: `1px solid ${C.accent}`, borderRadius: 8, background: C.panel, padding: 13 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'start' }}>
         <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600, color: C.text, lineHeight: 1.4 }}>
           <button type="button" onClick={() => onFocus(link.supplier)} style={{ background: 'none', border: 0, padding: 0, color: C.text, font: 'inherit', cursor: 'pointer' }}>
@@ -876,7 +876,7 @@ function RelationshipTable({ index, traversal, onSelectLink, selectedKey, onOpen
       <input
         type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }}
         placeholder="Filter by firm or product&hellip;" aria-label="Filter the relationship table"
-        style={{ width: '100%', maxWidth: 420, background: C.panel2, color: C.text, border: `1px solid ${C.line}`, borderRadius: 4, padding: '7px 10px', fontSize: 13, margin: '2px 0 10px' }}
+        style={{ width: '100%', maxWidth: 420, background: C.panel2, color: C.text, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 10px', fontSize: 13, margin: '2px 0 10px' }}
       />
       <div style={{ overflowX: 'auto' }}>
         <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 12.5 }}>
@@ -913,7 +913,7 @@ function RelationshipTable({ index, traversal, onSelectLink, selectedKey, onOpen
                 </td>
                 <td style={{ ...td, color: C.dim, whiteSpace: 'nowrap' }} className="mono">{l.years.join(', ')}</td>
                 <td style={{ ...td, color: C.dim, minWidth: 220 }}>
-                  <span style={{ border: `1px solid ${C.line}`, borderRadius: 3, padding: '0 5px', fontSize: 12, color: C.faint, marginRight: 5 }}>
+                  <span style={{ border: `1px solid ${C.line}`, borderRadius: 5, padding: '0 5px', fontSize: 12, color: C.faint, marginRight: 5 }}>
                     {EVIDENCE_CLASSES[l.evidence].short}
                   </span>
                   <Cite index={index} sourceIds={l.sources} />

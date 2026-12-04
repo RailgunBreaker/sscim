@@ -269,24 +269,51 @@ export function createLayout(nodeIds, links, { tierX = null, ...opts } = {}) {
    cheap and stable; a measured box would depend on the font actually
    loaded and would change the picture between machines.
    ==================================================================== */
-export function placeLabels(order, positions, { radiusOf, labelOf, charWidth = 6.1, lineHeight = 15, pad = 2 } = {}) {
+export function placeLabels(order, positions, {
+  radiusOf, labelOf, charWidth = 6.1, lineHeight = 15, pad = 2, gap = 6,
+  /* Where a label may go, in order of preference. The default is the one
+     place the component always drew it — above the dot — so a caller that
+     asks for nothing more gets exactly the old rule. Offering 'below',
+     'right' and 'left' lets a crowded name move instead of vanishing; a
+     moved label must also keep off every other dot. */
+  sides = ['above'],
+  /* The visible area, in the same coordinates, if the caller knows it: a
+     label that would run off the edge of the drawing is not placed there. */
+  bounds = null,
+} = {}) {
   const placed = [];
   const keep = new Set();
+  const where = new Map();
+  const dots = sides.length > 1
+    ? Object.entries(positions).map(([id, p]) => {
+      const r = radiusOf ? radiusOf(id) : 6;
+      return { id, x0: p.x - r, x1: p.x + r, y0: p.y - r, y1: p.y + r };
+    })
+    : [];
+  const hits = (box, list) => list.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
+  const inside = (box) => !bounds || (box.x0 >= bounds.x0 && box.x1 <= bounds.x1 && box.y0 >= bounds.y0 && box.y1 <= bounds.y1);
   for (const id of order) {
     const p = positions[id];
     if (!p) continue;
     const text = labelOf ? labelOf(id) : id;
     const w = text.length * charWidth + pad * 2;
     const r = radiusOf ? radiusOf(id) : 6;
-    /* The label sits above the dot, centred, which is where the
-       component draws it; the box has to match or the test is of a
-       different picture than the one on screen. */
-    const box = { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y - r - 6 - lineHeight, y1: p.y - r - 4 };
-    const clash = placed.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
-    if (clash) continue;
-    placed.push(box);
+    /* Each box matches where the component draws the label for that
+       side; the test has to be of the picture on screen. */
+    const boxes = {
+      above: { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y - r - gap - lineHeight, y1: p.y - r - gap + 2 },
+      below: { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y + r + gap - 2, y1: p.y + r + gap + lineHeight },
+      right: { x0: p.x + r + gap - 2, x1: p.x + r + gap - 2 + w, y0: p.y - lineHeight / 2, y1: p.y + lineHeight / 2 },
+      left: { x0: p.x - r - gap + 2 - w, x1: p.x - r - gap + 2, y0: p.y - lineHeight / 2, y1: p.y + lineHeight / 2 },
+    };
+    const others = dots.length ? dots.filter((d) => d.id !== id) : dots;
+    const side = sides.find((s, i) => boxes[s] && inside(boxes[s]) && !hits(boxes[s], placed) && (i === 0 || !hits(boxes[s], others)));
+    if (!side) continue;
+    placed.push(boxes[side]);
     keep.add(id);
+    where.set(id, side);
   }
+  keep.where = where;
   return keep;
 }
 

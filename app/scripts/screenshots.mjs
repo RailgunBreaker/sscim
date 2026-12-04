@@ -158,6 +158,15 @@ async function capture(browser, vp, scene) {
     await page.waitForTimeout(500);
   }
   if (scene.tab) {
+    /* On a desktop width the feed is a view of its own, opened from the
+       navigation rail; on a phone it is the Intel pane tab. */
+    const rail = page.locator('nav[aria-label="Dashboard views"] button', { hasText: /^Intelligence$/ }).first();
+    if (await rail.count()) {
+      await rail.click({ timeout: 5000 }).catch(() => {});
+    } else {
+      await page.locator('[role="tablist"][aria-label="Panel"] [role="tab"]', { hasText: /^Intel$/ }).first().click({ timeout: 5000 }).catch(() => {});
+    }
+    await page.waitForTimeout(400);
     await page.getByRole('tab', { name: new RegExp(scene.tab, 'i') }).first().click({ timeout: 5000 }).catch(() => {});
   }
 

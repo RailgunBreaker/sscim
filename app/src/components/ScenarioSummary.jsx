@@ -56,9 +56,9 @@ export default function ScenarioSummary({ model, scenario, setSel, onReset, onPl
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-        <span className="mono" style={{ fontSize: 12, color: '#101214', background: C.copper, borderRadius: 3, padding: '2px 7px', fontWeight: 700 }}>Scenario</span>
+        <span className="mono" style={{ fontSize: 12, color: '#101214', background: C.copper, borderRadius: 5, padding: '2px 7px', fontWeight: 700 }}>Scenario</span>
         <h3 style={{ margin: 0, fontSize: 15 }}>{scenario.name}</h3>
-        <span className="mono" style={{ fontSize: 12, color: dirColor, border: `1px solid ${dirColor}`, borderRadius: 3, padding: '1px 6px', textTransform: 'uppercase' }}>{direction}</span>
+        <span className="mono" style={{ fontSize: 12, color: dirColor, border: `1px solid ${dirColor}`, borderRadius: 5, padding: '1px 6px', textTransform: 'uppercase' }}>{direction}</span>
       </div>
       <p style={{ margin: '6px 0 8px', fontSize: 12.5, color: C.dim, lineHeight: 1.5 }}>{scenario.desc}</p>
 
@@ -67,7 +67,7 @@ export default function ScenarioSummary({ model, scenario, setSel, onReset, onPl
         {(ev.stages || []).map((sid) => <Chip key={'s' + sid} onClick={() => setSel({ type: 'stage', id: sid })}>{STAGE_BY_ID[sid]?.name || sid} ×src</Chip>)}
       </div>
 
-      <div style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 6, padding: '8px 10px', marginBottom: 8 }}>
+      <div style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 8, padding: '8px 10px', marginBottom: 8 }}>
         <Row label="SEVERITY" value={`${ev.sev ?? '—'} / 10`} />
         <Row label="BASELINE CHAIN INDEX" value={model.baselineChainIndex.toFixed(2)} />
         <Row label="SCENARIO CHAIN INDEX" value={model.activeChainIndex.toFixed(2)} color={model.chainIndexDelta >= 0 ? C.red : C.green} />
@@ -112,16 +112,16 @@ export default function ScenarioSummary({ model, scenario, setSel, onReset, onPl
         </>
       )}
 
-      <div className="mono" style={{ fontSize: 12, color: C.amber, background: '#2B2318', border: `1px solid ${C.copperDim}`, borderRadius: 5, padding: '6px 9px', margin: '10px 0 8px', lineHeight: 1.6 }}>
+      <div className="mono" style={{ fontSize: 12, color: C.amber, background: '#2B2318', border: `1px solid ${C.copperDim}`, borderRadius: 8, padding: '6px 9px', margin: '10px 0 8px', lineHeight: 1.6 }}>
         MODEL LIMITATIONS — hypothetical scenario over a static curated snapshot with unvalidated propagation priors. Signed differences are modeled sensitivities, not predicted real-world outcomes. History is never rewritten by a scenario.
       </div>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         {onPlay && (
-          <button type="button" onClick={onPlay} style={{ background: C.copper, color: '#101214', border: 'none', borderRadius: 4, padding: '6px 14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 12 }}>▶ Play propagation</button>
+          <button type="button" onClick={onPlay} style={{ background: C.copper, color: '#101214', border: 'none', borderRadius: 6, padding: '6px 14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 12 }}>▶ Play propagation</button>
         )}
         {onReset && (
-          <button type="button" onClick={onReset} style={{ background: 'transparent', border: `1px solid ${C.line}`, color: C.dim, borderRadius: 4, padding: '6px 14px', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12 }}>Reset to baseline</button>
+          <button type="button" onClick={onReset} style={{ background: 'transparent', border: `1px solid ${C.line}`, color: C.dim, borderRadius: 6, padding: '6px 14px', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12 }}>Reset to baseline</button>
         )}
       </div>
     </div>

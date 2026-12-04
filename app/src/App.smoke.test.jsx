@@ -165,6 +165,16 @@ describe('App smoke (static snapshot, Leaflet mocked)', () => {
     // Switch the Layer-3 feed to the HISTORY tab. It replays a decade of the
     // index and attributes every event, so a mount-time crash or a divide-by-
     // zero in the analysis would only ever show up here.
+    //
+    // On a desktop width the feed is a view of its own, opened from the
+    // navigation rail, so the reader's first step is the rail.
+    const intelView = [...container.querySelectorAll('nav[aria-label="Dashboard views"] button')]
+      .find((b) => (b.textContent || '').trim() === 'Intelligence');
+    expect(intelView).toBeTruthy();
+    await act(async () => { intelView.click(); });
+    await flush(0);
+    expect(intelView.getAttribute('aria-current')).toBe('page');
+
     const historyTab = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').trim() === 'History');
     expect(historyTab).toBeTruthy();
     /* A tab is a tab, not a styled div: the roving-tabindex contract has to

@@ -14,9 +14,10 @@ import { facilityConnectivity } from '../engine/facilityNetwork.js';
 import { facilityIconHtml, clusterIconHtml, facilityLegendItems, IDLE_COLOR, FACILITY_KIND_LABEL as KIND_LABEL } from '../utils/facilityIcon.js';
  import { clusterFacilities, clusterLabel, clusterRadiusKm } from '../engine/facilityCluster.js';
 import { useWatchlist } from '../interaction/WatchlistContext.jsx';
-import Legend from './Legend.jsx';
 import CountryList from './CountryList.jsx';
 import HazardPanel, { facilityImpactLine } from './HazardPanel.jsx';
+import Icon from '../ui/Icon.jsx';
+import { textWidth } from '../ui/useElementWidth.js';
 
 /* Sites are drawn at EVERY zoom. They used to be hidden below zoom 4, on the
    theory that a few hundred plant markers at world zoom would be a smear —
@@ -31,6 +32,45 @@ import HazardPanel, { facilityImpactLine } from './HazardPanel.jsx';
    view reads as individual plants. The SITES toggle turns the layer off for
    anyone who wants the country markers alone. */
 const siteZoomScale = (zoom) => Math.max(0.45, Math.min(1, (Number(zoom ?? 2) - 1) / 4));
+
+/* The opening view is FITTED to where the industry is, not a fixed centre
+   and zoom. The old view (32°N 70°E, zoom 2) was chosen on a wide screen
+   and cut the Americas off at the left edge of anything narrower — which
+   hid the US plants, a third of the register, from the first view. These
+   bounds hold every modeled plant from the US west coast to Japan. */
+const WORLD_BOUNDS = [[-14, -126], [58, 148]];
+function fitWorld(map, animate = false) {
+  if (!map) return;
+  if (typeof map.fitBounds === 'function') map.fitBounds(WORLD_BOUNDS, { padding: [10, 10], animate });
+  else if (typeof map.setView === 'function') map.setView([28, 12], 2);
+}
+
+/* A country-to-country link drawn as a gentle arc rather than a straight
+   dashed rule: thirty straight lines between a handful of hubs stack into
+   one bright bar across the Atlantic, while arcs bowing away from each
+   other stay separable. Quadratic Bézier in lat/lng, bowed poleward. */
+function arcPoints(a, b, steps = 28) {
+  const [la1, ln1] = a, [la2, ln2] = b;
+  const dx = ln2 - ln1, dy = la2 - la1;
+  const dist = Math.hypot(dx, dy) || 1;
+  let nx = -dy / dist, ny = dx / dist;
+  if (ny < 0) { nx = -nx; ny = -ny; }
+  const k = Math.min(18, dist * 0.16);
+  const cx = (ln1 + ln2) / 2 + nx * k;
+  const cy = Math.min(78, (la1 + la2) / 2 + ny * k);
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, u = 1 - t;
+    pts.push([u * u * la1 + 2 * u * t * cy + t * t * la2, u * u * ln1 + 2 * u * t * cx + t * t * ln2]);
+  }
+  return pts;
+}
+
+/* Country markers: the outer halo's size is the lens's participation
+   factor; the dot inside is the colour, ringed in the page colour so it
+   separates from links and from neighbouring halos. */
+const countryRadius = (e) => 6 + 14 * (e.sizeFactor ?? 0.3);
+const coreRadius = (r) => Math.max(4, r * 0.42);
 
 /* ================= OpenStreetMap layer =================
    Country markers are encoded by the ACTIVE LENS (structural / operational
@@ -67,7 +107,7 @@ function legendFor(lens, legend) {
    in a URL so that it is findable, and overridable via VITE_CARTO_KEY. */
 export const CARTO_BASEMAP_KEY = 'cb1_2vhf_1_f6c57da41931c07c5a4f8628';
 
-export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
+export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countries = true, shell = false }) {
   const { data, engine } = useVault();
   const { COUNTRY_NAMES, COUNTRY_POS, COMPANIES, COMPANY_BY_ID, FACILITY_LAYER, FACILITY_NETWORK } = data;
   const { COUNTRY_LINKS, STAGE_BY_ID } = engine;
@@ -81,11 +121,66 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
   const divRef = useRef(null), mapRef = useRef(null), layerRef = useRef(null);
   const siteLayerRef = useRef(null), siteNetLayerRef = useRef(null), hazardLayerRef = useRef(null);
   const coreByCountry = useRef({});
+  const labelLayerRef = useRef(null);
+  /* True while the view is still the fitted world view. A drag, a zoom or
+     a fly-to by anyone but the fit itself hands the view to the reader. */
+  const autoViewRef = useRef(true);
+  const fittingRef = useRef(false);
+  const refitWorld = (animate = false) => {
+    const map = mapRef.current;
+    fittingRef.current = true;
+    autoViewRef.current = true;
+    if (animate && map && typeof map.once === 'function') {
+      // An animated fit starts its zoom a frame later; hold the flag until
+      // it has finished, so the fit is not mistaken for the reader's move.
+      let done = false;
+      const release = () => { if (!done) { done = true; fittingRef.current = false; } };
+      map.once('moveend', release);
+      setTimeout(release, 1500);
+      fitWorld(map, true);
+      return;
+    }
+    try { fitWorld(map, false); } finally { fittingRef.current = false; }
+  };
   const [tileStatus, setTileStatus] = useState('loading');
-  const [mapHeight, setMapHeight] = useState(350);
+  /* In the desktop frame the map is the centre of the view, so its sizes
+     run larger; the reader still chooses. */
+  const HEIGHTS = shell ? [['S', 340, 'Compact'], ['M', 440, 'Standard'], ['L', 620, 'Tall']] : [['S', 300, 'Compact'], ['M', 420, 'Standard'], ['L', 580, 'Tall']];
+  const [mapHeight, setMapHeight] = useState(shell ? 440 : 420);
+  /* The map's box changes width whenever the details panel opens, closes
+     or is dragged; Leaflet has to be told, or it draws tiles for the old
+     size and leaves a grey strip. */
+  useEffect(() => {
+    const el = divRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const m = mapRef.current;
+        if (m && typeof m.invalidateSize === 'function') m.invalidateSize();
+        // Until the reader has moved the map, the world view follows the
+        // box: opening or closing the details panel refits it.
+        if (m && autoViewRef.current) refitWorld();
+      });
+    });
+    ro.observe(el);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, []);
+  /* Full screen: the map lifts out of the page into a fixed overlay, for
+     reading a dense region without the panels around it. Escape returns. */
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => { const m = mapRef.current; if (m && typeof m.invalidateSize === 'function') m.invalidateSize(); }, 60);
+    if (!full) return () => clearTimeout(id);
+    const onKey = (e) => { if (e.key === 'Escape') setFull(false); };
+    document.addEventListener('keydown', onKey);
+    return () => { clearTimeout(id); document.removeEventListener('keydown', onKey); };
+  }, [full]);
 
   /* ---- site layer + hazard tool (§ facility scale) ---------------------- */
   const [zoom, setZoom] = useState(2);
+  const [viewTick, setViewTick] = useState(0);
   const [sitesOn, setSitesOn] = useState(true);
   const [linksOn, setLinksOn] = useState(false);
   const [hazardMode, setHazardMode] = useState(false);
@@ -132,7 +227,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
        and no amount of panning separates them. Both basemaps serve tiles to
        z18+, so the ceiling was ours, not theirs. */
     const map = L.map(divRef.current, {
-      center: [32, 70], zoom: 2, minZoom: 1, maxZoom: 18,
+      center: [28, 12], zoom: 2, minZoom: 1, maxZoom: 18, zoomSnap: 0.5,
       worldCopyJump: true, zoomControl: false, attributionControl: true,
     });
     let fellBack = false, loaded = false;
@@ -174,10 +269,16 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
     siteNetLayerRef.current = L.layerGroup().addTo(map);
     siteLayerRef.current = L.layerGroup().addTo(map);
     hazardLayerRef.current = L.layerGroup().addTo(map);
+    labelLayerRef.current = L.layerGroup().addTo(map);
 
+    mapRef.current = map;
+    refitWorld();
+    map.on('zoomstart dragstart', () => { if (!fittingRef.current) autoViewRef.current = false; });
     // Zoom drives how large the plant markers are drawn (siteZoomScale).
     setZoom(map.getZoom());
     map.on('zoomend', () => setZoom(map.getZoom()));
+    // Labels are placed in screen space, so they are re-placed after a pan.
+    map.on('moveend resize', () => setViewTick((t) => t + 1));
 
     // In hazard mode a click on the basemap places the epicentre. Read the
     // mode from a ref so this handler is bound once and never restaged.
@@ -226,18 +327,18 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
     COUNTRY_LINKS.slice(0, 30).forEach((l) => {
       const involved = hl.c.has(l.a) || hl.c.has(l.b);
       const lit = (hl.c.has(l.a) && hl.c.has(l.b)) || (sel.type === 'country' && (sel.id === l.a || sel.id === l.b));
-      const line = L.polyline([COUNTRY_POS[l.a], COUNTRY_POS[l.b]], {
+      const line = L.polyline(arcPoints(COUNTRY_POS[l.a], COUNTRY_POS[l.b]), {
         color: lit ? C.copper : C.copperDim,
-        weight: 0.6 + 2.4 * Math.min(1, l.w / 1.2),
-        opacity: lit ? 0.95 : dimAll ? (involved ? 0.5 : 0.08) : 0.3,
-        dashArray: '4 7',
+        weight: 1 + 2 * Math.min(1, l.w / 1.2),
+        opacity: lit ? 0.95 : dimAll ? (involved ? 0.55 : 0.07) : 0.38,
+        lineCap: 'round', smoothFactor: 1.5,
       });
       line.bindTooltip(
         () => buildTooltipEl([
           { text: `${COUNTRY_NAMES[l.a]} (HQ) → ${COUNTRY_NAMES[l.b]} (HQ)`, bold: true },
-          { text: l.top.join(' · '), size: '10px' },
-          { text: l.ex.join(' · '), color: C.faint, size: '9px' },
-          { text: 'modeled supplier-revenue relationship weight — sample coverage only, not measured bilateral trade', color: C.faint, size: '8.5px' },
+          { text: l.top.join(' · '), size: '12px' },
+          { text: l.ex.join(' · '), color: C.faint, size: '11.5px' },
+          { text: 'modeled supplier-revenue relationship weight — sample coverage only, not measured bilateral trade', color: C.faint, size: '11px' },
         ]),
         { className: 'sscim-tip', sticky: true }
       );
@@ -249,51 +350,41 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
       const col = e.color || C.faint;
       const active = hl.c.has(id);
       const isSel = sel.type === 'country' && sel.id === id;
-      const r = 6 + 14 * (e.sizeFactor ?? 0.3);
+      const r = countryRadius(e);
+      const rc = coreRadius(r);
       const opDelta = c.operational - (countriesBase[id]?.operational ?? c.operational);
 
       const halo = L.circleMarker(COUNTRY_POS[id], {
-        radius: r, color: col, weight: active ? 1.5 : 0, fillColor: col,
-        fillOpacity: dimAll && !active ? 0.06 : 0.16, opacity: 0.8,
+        radius: r, color: col, weight: active ? 1.5 : 1, fillColor: col,
+        fillOpacity: dimAll && !active ? 0.05 : 0.14, opacity: active ? 0.9 : dimAll ? 0.12 : 0.35,
       }).addTo(g);
       const core = L.circleMarker(COUNTRY_POS[id], {
-        radius: r * 0.5, color: col, weight: 1, fillColor: col,
-        fillOpacity: dimAll && !active ? 0.3 : 0.9,
+        radius: rc, color: '#101214', weight: 2, fillColor: col,
+        fillOpacity: dimAll && !active ? 0.35 : 1, opacity: dimAll && !active ? 0.5 : 1,
       }).addTo(g);
       coreByCountry.current[id] = core;
 
       // Selected-country outline — independent of the marker color (§5).
       if (isSel) {
         L.circleMarker(COUNTRY_POS[id], {
-          radius: r + 4, color: C.text, weight: 2, fill: false, dashArray: '3 4', opacity: 0.95,
+          radius: r + 4, color: C.text, weight: 2, fill: false, opacity: 0.95,
         }).addTo(g);
       }
 
       // Rich hover tooltip (kept on the core layer).
       const tipLines = [
         { text: COUNTRY_NAMES[id], bold: true },
-        { text: `structural vulnerability ${c.structural.toFixed(1)} ${riskLabel(c.structural)}`, color: C.dim, size: '10px' },
-        { text: `operational impact ${fmtSigned(c.operational)}`, color: C.faint, size: '10px' },
+        { text: `structural vulnerability ${c.structural.toFixed(1)} ${riskLabel(c.structural)}`, color: C.dim, size: '12px' },
+        { text: `operational impact ${fmtSigned(c.operational)}`, color: C.faint, size: '12px' },
       ];
       if (lens === 'share' && sel.type === 'stage') {
         const share = STAGE_BY_ID[sel.id]?.shares?.[id] ?? 0;
-        tipLines.push({ text: `share of ${STAGE_BY_ID[sel.id]?.name}: ${pct(share)}`, color: C.copper, size: '10px' });
+        tipLines.push({ text: `share of ${STAGE_BY_ID[sel.id]?.name}: ${pct(share)}`, color: C.dim, size: '12px' });
       }
       if (scenarioActive && Math.abs(opDelta) > 0.02) {
-        tipLines.push({ text: `scenario Δ ${fmtSigned(opDelta)} vs baseline`, color: C.copper, size: '10px' });
+        tipLines.push({ text: `scenario Δ ${fmtSigned(opDelta)} vs baseline`, color: C.dim, size: '12px' });
       }
-      core.bindTooltip(() => buildTooltipEl(tipLines), { className: 'sscim-tip', direction: 'top', offset: [0, -r * 0.5 - 2] });
-
-      // Permanent label for high-participation / high-value countries — on a
-      // SEPARATE standalone tooltip layer, so it never displaces the rich
-      // hover tooltip above (the previous bug).
-      if ((e.sizeFactor ?? 0) > 0.35 || (e.badge && lens === 'share' && e.value > 0.25)) {
-        const label = L.tooltip({
-          permanent: true, direction: 'bottom', className: 'sscim-label',
-          offset: [0, r * 0.5 + 2], interactive: false,
-        }).setLatLng(COUNTRY_POS[id]).setContent(`${COUNTRY_NAMES[id]}${e.badge ? ' ' + e.badge : ''}`);
-        g.addLayer(label);
-      }
+      core.bindTooltip(() => buildTooltipEl(tipLines), { className: 'sscim-tip', direction: 'top', offset: [0, -rc - 4] });
 
       const hqCompanies = COMPANIES.filter((co) => co.country === id);
       core.bindPopup(() => buildCountryPopupEl({
@@ -318,6 +409,100 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
       halo.on('mouseout', onOut); core.on('mouseout', onOut);
     });
   }, [model, lens, sel.type, sel.id, hl, scenarioActive]);
+
+  /* ---- country labels ---------------------------------------------------
+     Labels are placed, not stamped. Every label used to hang below its dot,
+     so the four countries that matter most to this industry — China, South
+     Korea, Japan and Taiwan, all within a few hundred pixels — printed on
+     top of each other at world zoom. Now each label tries below, right,
+     left and above its dot, in order of importance, and takes the first
+     place that does not cover another label, another country's dot or a
+     group marker; a label with nowhere to go is left off, and the country
+     is still named in its hover tooltip and in the list under the map.
+
+     Its own layer and its own effect, keyed on zoom: placement is a
+     screen-space question, and the country markers should not be torn
+     down (closing an open popup) every time the reader zooms. */
+  useEffect(() => {
+    const g = labelLayerRef.current;
+    const map = mapRef.current;
+    if (!g || !map) return;
+    g.clearLayers();
+    const { enc } = mapEncoding({ lens, model, engine, data, selected: sel });
+    const ids = Object.keys(model.countriesActive).filter((id) => COUNTRY_POS[id]);
+    // Container pixels, so a label can also be kept inside the map's edges.
+    const project = typeof map.latLngToContainerPoint === 'function' ? (ll) => map.latLngToContainerPoint(ll) : null;
+    const size = project && typeof map.getSize === 'function' ? map.getSize() : null;
+    const outside = (b) => Boolean(size) && (b.x0 < 4 || b.y0 < 4 || b.x1 > size.x - 4 || b.y1 > size.y - 4);
+    /* Two kinds of obstacle. HARD: another label, or a group marker's
+       count — covering either loses information. SOFT: a country's dot,
+       which a label may sit over when there is nowhere better, because
+       the dot is still named in its tooltip and in the list. */
+    const hard = [], soft = [];
+    const hits = (list, b) => list.reduce((n, p) => n + (b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0 ? 1 : 0), 0);
+    if (project) {
+      ids.forEach((id) => {
+        const p = project(COUNTRY_POS[id]);
+        const rc = coreRadius(countryRadius(enc[id] || {})) + 1;
+        soft.push({ x0: p.x - rc, x1: p.x + rc, y0: p.y - rc, y1: p.y + rc });
+      });
+      clusters.filter((c) => c.kind === 'cluster').forEach((c) => {
+        const p = project([c.lat, c.lng]);
+        const h = Math.round(19 + Math.min(9, Math.log2(c.count) * 3)) / 2;
+        hard.push({ x0: p.x - h, x1: p.x + h, y0: p.y - h, y1: p.y + h });
+      });
+    }
+    const isSelCountry = (id) => sel.type === 'country' && sel.id === id;
+    ids
+      .map((id) => ({ id, e: enc[id] || {} }))
+      .filter(({ id, e }) => isSelCountry(id) || (e.sizeFactor ?? 0) > 0.35 || (e.badge && lens === 'share' && e.value > 0.25))
+      .sort((a, b) => Number(isSelCountry(b.id)) - Number(isSelCountry(a.id)) || (b.e.sizeFactor ?? 0) - (a.e.sizeFactor ?? 0))
+      .forEach(({ id, e }) => {
+        const name = COUNTRY_NAMES[id];
+        const h = 22;
+        const gap = coreRadius(countryRadius(e)) + 5;
+        const d = gap * 0.75;
+        /* Two versions of the label — with its value, then the name alone
+           (the value is in the tooltip) — each tried at eight places:
+           below, right, left, above, then the diagonals. The first version
+           that has a place wins. */
+        const variants = e.badge ? [e.badge, ''] : [''];
+        let at = null, value = variants[0];
+        for (const v of variants) {
+          const w = Math.ceil(textWidth(name, 12, 600) + (v ? textWidth(v, 12) * 1.15 + 6 : 0) + 14);
+          const spots = [
+            [0, gap + h / 2], [gap + w / 2, 0], [-(gap + w / 2), 0], [0, -(gap + h / 2)],
+            [d + w / 2, d + h / 2], [d + w / 2, -(d + h / 2)], [-(d + w / 2), d + h / 2], [-(d + w / 2), -(d + h / 2)],
+          ];
+          if (!project) { at = spots[0]; value = v; break; }
+          const p = project(COUNTRY_POS[id]);
+          const boxOf = ([ox, oy]) => ({ x0: p.x + ox - w / 2, x1: p.x + ox + w / 2, y0: p.y + oy - h / 2, y1: p.y + oy + h / 2 });
+          // Clear of every label, group marker and map edge, covering the
+          // fewest country dots; ties go to the earlier place.
+          const best = spots.map((o, i) => ({ o, i, h: hits(hard, boxOf(o)) + (outside(boxOf(o)) ? 1 : 0), s: hits(soft, boxOf(o)) }))
+            .filter((c) => c.h === 0)
+            .sort((x, y) => x.s - y.s || x.i - y.i)[0];
+          if (best) { at = best.o; value = v; hard.push(boxOf(at)); break; }
+          if (isSelCountry(id) && v === variants[variants.length - 1]) { at = spots[0]; value = v; hard.push(boxOf(at)); }
+        }
+        if (!at) return;
+        const el = document.createElement('span');
+        el.className = 'sscim-label-in';
+        const n = document.createElement('span');
+        n.textContent = name;
+        el.appendChild(n);
+        if (value) {
+          const v = document.createElement('span');
+          v.className = 'sscim-label-val';
+          v.textContent = value;
+          el.appendChild(v);
+        }
+        g.addLayer(L.tooltip({
+          permanent: true, direction: 'center', offset: at, interactive: false,
+          className: isSelCountry(id) ? 'sscim-label is-selected' : 'sscim-label',
+        }).setLatLng(COUNTRY_POS[id]).setContent(el));
+      });
+  }, [model, lens, sel.type, sel.id, zoom, viewTick, clusters, COUNTRY_POS, COUNTRY_NAMES]);
 
   /* ---- site layer -------------------------------------------------------
      One marker per modeled plant — or, where plants overlap at this zoom, one
@@ -362,9 +547,9 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
       marker.bindTooltip(
         () => buildTooltipEl([
           { text: clusterLabel(c, { COMPANY_BY_ID }), bold: true },
-          { text: Object.entries(byKind).map(([k, n]) => `${n} ${KIND_LABEL[k] || k}`).join(' · '), color: C.copper, size: '10px' },
-          { text: c.members.slice(0, 4).map((m) => m.name).join(' · ') + (c.count > 4 ? ` · +${c.count - 4} more` : ''), color: C.dim, size: '9.5px' },
-          { text: `grouped because they are within ${Math.round(clusterRadiusKm(c.lat, zoom))} km at this zoom — click to open`, color: C.faint, size: '8.5px' },
+          { text: Object.entries(byKind).map(([k, n]) => `${n} ${KIND_LABEL[k] || k}`).join(' · '), color: C.dim, size: '12px' },
+          { text: c.members.slice(0, 4).map((m) => m.name).join(' · ') + (c.count > 4 ? ` · +${c.count - 4} more` : ''), color: C.dim, size: '12px' },
+          { text: `grouped because they are within ${Math.round(clusterRadiusKm(c.lat, zoom))} km at this zoom — click to open`, color: C.faint, size: '11px' },
         ]),
         { className: 'sscim-tip', direction: 'top', offset: [0, -size / 2 - 2] },
       );
@@ -420,10 +605,10 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
       marker.bindTooltip(
         () => buildTooltipEl([
           { text: f.name, bold: true },
-          { text: `${KIND_LABEL[f.kind] || f.kind} · ${COMPANY_BY_ID[f.company]?.name || f.company}`, color: C.copper, size: '10px' },
-          { text: f.output || '', color: C.dim, size: '9.5px' },
-          { text: stageNames.join(' · '), color: C.faint, size: '9px' },
-          tracked ? { text: '★ on your watchlist', color: C.amber, size: '9px' } : null,
+          { text: `${KIND_LABEL[f.kind] || f.kind} · ${COMPANY_BY_ID[f.company]?.name || f.company}`, color: C.dim, size: '12px' },
+          { text: f.output || '', color: C.dim, size: '12px' },
+          { text: stageNames.join(' · '), color: C.faint, size: '11.5px' },
+          tracked ? { text: '★ on your watchlist', color: C.amber, size: '11.5px' } : null,
         ].filter(Boolean)),
         { className: 'sscim-tip', direction: 'top', offset: [0, -size / 2 - 2] },
       );
@@ -498,10 +683,10 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
           { text: `${a.name} → ${b.name}`, bold: true },
           { text: l.flow === 'service'
             ? `${STAGE_BY_ID[l.toStage]?.name || l.toStage} → ${STAGE_BY_ID[l.fromStage]?.name || l.fromStage} (service relationship: the die flows toward the supplier and back)`
-            : `${STAGE_BY_ID[l.fromStage]?.name || l.fromStage} → ${STAGE_BY_ID[l.toStage]?.name || l.toStage}`, color: C.copper, size: '10px' },
-          { text: `${COMPANY_BY_ID[l.fromCompany]?.name || l.fromCompany} → ${COMPANY_BY_ID[l.toCompany]?.name || l.toCompany} · supplier-revenue share ${Math.round(l.companyShare * 100)}%`, color: C.dim, size: '9.5px' },
-          { text: `modeled link weight ${l.weight.toFixed(4)}`, color: C.faint, size: '9px' },
-          { text: 'modeled site-to-site link — company revenue share × site shares × input-dependence prior. Not a shipment route.', color: C.faint, size: '8.5px' },
+            : `${STAGE_BY_ID[l.fromStage]?.name || l.fromStage} → ${STAGE_BY_ID[l.toStage]?.name || l.toStage}`, color: C.dim, size: '12px' },
+          { text: `${COMPANY_BY_ID[l.fromCompany]?.name || l.fromCompany} → ${COMPANY_BY_ID[l.toCompany]?.name || l.toCompany} · supplier-revenue share ${Math.round(l.companyShare * 100)}%`, color: C.dim, size: '12px' },
+          { text: `modeled link weight ${l.weight.toFixed(4)}`, color: C.faint, size: '11.5px' },
+          { text: 'modeled site-to-site link — company revenue share × site shares × input-dependence prior. Not a shipment route.', color: C.faint, size: '11px' },
         ]),
         { className: 'sscim-tip', sticky: true },
       );
@@ -531,60 +716,127 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
   const { legend } = mapEncoding({ lens, model, engine, data, selected: sel });
   const lg = legendFor(lens, legend);
 
+  /* One toggle style for the three layer controls: a pill with an icon and
+     a word, filled when on. Hazard keeps amber, because placing one is the
+     only hypothetical this map will state. */
+  const toggle = (on, tone = C.copper) => ({
+    display: 'inline-flex', alignItems: 'center', gap: 6,
+    fontSize: 13, padding: '0 12px', minHeight: 32, borderRadius: 8, fontFamily: 'inherit', cursor: 'pointer',
+    background: on ? tone : 'transparent', color: on ? '#101214' : C.dim,
+    border: 'none', fontWeight: on ? 650 : 500,
+    boxShadow: on ? '0 1px 2px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.2)' : 'none',
+  });
+  const resize = (h) => { setMapHeight(h); setTimeout(() => { const m = mapRef.current; if (m && typeof m.invalidateSize === 'function') m.invalidateSize(); }, 0); };
+  const status = hazardMode ? null
+    : sitesVisible ? `${FACILITY_LAYER.FACILITIES.length} plants${
+      groupedCount ? ` · ${groupedCount} group${groupedCount === 1 ? '' : 's'} within ~${Math.round(clusterRadiusKm(24, zoom))} km — click one to open it` : ''
+    }${linksOn
+      ? sel.type === 'facility'
+        ? ' · showing every link of the pinned plant'
+        : ` · drawing the strongest ${FACILITY_NETWORK?.stats.shown ?? 0} of ${FACILITY_NETWORK?.stats.built ?? 0} modeled links — pin a plant for all of its own`
+      : ''}` : '';
+
   return (
-    <div style={{ padding: 10 }}>
-      <h3 style={{ fontSize: 13, fontWeight: 600, color: C.text, margin: '0 0 8px' }}>
-        {legend.title}
-      </h3>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', margin: '-1px 0 6px' }}>
-        <button type="button" onClick={() => setSitesOn((v) => !v)} aria-pressed={sitesOn}
-          title={`Show the ${FACILITY_LAYER.FACILITIES.length} modeled plants. Drawn at every zoom; markers grow as you zoom in.`}
-          className="ui-button"
-          style={{ fontSize: 13, padding: '6px 12px', borderRadius: 5, fontFamily: 'inherit', cursor: 'pointer',
-            background: sitesOn ? C.copper : 'transparent', color: sitesOn ? '#101214' : C.dim,
-            border: `1px solid ${sitesOn ? C.copper : C.line}`, fontWeight: sitesOn ? 700 : 400 }}>
-          Sites
-        </button>
-        <button type="button" onClick={() => setLinksOn((v) => !v)} aria-pressed={linksOn}
-          title="Draw the modeled site-to-site links. Pin a plant to see only its own links."
-          className="ui-button"
-          style={{ fontSize: 13, padding: '6px 12px', borderRadius: 5, fontFamily: 'inherit', cursor: 'pointer',
-            background: linksOn ? C.copperDim : 'transparent', color: linksOn ? '#101214' : C.dim,
-            border: `1px solid ${linksOn ? C.copperDim : C.line}`, fontWeight: linksOn ? 700 : 400 }}>
-          Links
-        </button>
-        <button type="button" onClick={() => { setHazardMode((v) => !v); }} aria-pressed={hazardMode}
-          title="Click the map to place a hazard epicentre and see which plants fall inside the radius"
-          className="ui-button"
-          style={{ fontSize: 13, padding: '6px 12px', borderRadius: 5, fontFamily: 'inherit', cursor: 'pointer',
-            background: hazardMode ? C.amber : 'transparent', color: hazardMode ? '#101214' : C.dim,
-            border: `1px solid ${hazardMode ? C.amber : C.line}`, fontWeight: hazardMode ? 700 : 400 }}>
-          Hazard
-        </button>
-        <span style={{ fontSize: 12, color: C.faint }}>
-          {hazardMode ? 'Click the map to drop an epicentre'
-            : sitesVisible ? `${FACILITY_LAYER.FACILITIES.length} plants${
-              groupedCount ? ` · ${groupedCount} group${groupedCount === 1 ? '' : 's'} within ~${Math.round(clusterRadiusKm(24, zoom))} km — click one to open it` : ''
-            }${linksOn
-              ? sel.type === 'facility'
-                ? ' · showing every link of the pinned plant'
-                : ` · drawing the strongest ${FACILITY_NETWORK?.stats.shown ?? 0} of ${FACILITY_NETWORK?.stats.built ?? 0} modeled links — pin a plant for all of its own`
-              : ''}` : ''}
-        </span>
-        <label style={{ fontSize: 12, color: C.faint, display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>Map height
-          <input type="range" min="260" max="620" step="20" value={mapHeight} onChange={(e) => { setMapHeight(Number(e.target.value)); setTimeout(() => mapRef.current?.invalidateSize(), 0); }} aria-label="Map height" style={{ width: 84, accentColor: C.copper }} />
-          <span className="mono" style={{ color: C.dim }}>{mapHeight}px</span>
-        </label>
+    <div style={{ padding: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+        {/* In the desktop frame this row is the card's header: the map's
+            name, then what it is shaded by. */}
+        {shell ? (
+          <h2 style={{ fontSize: 14, fontWeight: 650, color: C.text, margin: 0, marginRight: 4, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 8, background: 'rgba(127,163,216,.14)', color: C.copper }}>
+              <Icon name="map" size={15} />
+            </span>
+            World map
+            <span style={{ fontSize: 12, fontWeight: 500, color: C.faint }}>· {legend.title}</span>
+          </h2>
+        ) : (
+          <h3 style={{ fontSize: 14, fontWeight: 650, color: C.text, margin: 0, marginRight: 4 }}>
+            {legend.title}
+          </h3>
+        )}
+        <div role="group" aria-label="Map layers" style={{ display: 'inline-flex', gap: 2, padding: 3, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 10 }}>
+          <button type="button" onClick={() => setSitesOn((v) => !v)} aria-pressed={sitesOn}
+            title={`Show the ${FACILITY_LAYER.FACILITIES.length} modeled plants. Drawn at every zoom; markers grow as you zoom in.`}
+            className="ui-button" style={toggle(sitesOn)}>
+            <Icon name="pin" size={14} />Sites
+          </button>
+          <button type="button" onClick={() => setLinksOn((v) => !v)} aria-pressed={linksOn}
+            title="Draw the modeled site-to-site links. Pin a plant to see only its own links."
+            className="ui-button" style={toggle(linksOn, C.copperDim)}>
+            <Icon name="link" size={14} />Links
+          </button>
+          <button type="button" onClick={() => { setHazardMode((v) => !v); }} aria-pressed={hazardMode}
+            title="Click the map to place a hazard epicentre and see which plants fall inside the radius"
+            className="ui-button" style={toggle(hazardMode, C.amber)}>
+            <Icon name="target" size={14} />Hazard
+          </button>
+        </div>
+
+        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ fontSize: 12, color: C.faint }}>Map height</span>
+          <div role="radiogroup" aria-label="Map height" style={{ display: 'inline-flex', gap: 2, padding: 3, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 10 }}>
+            {HEIGHTS.map(([k, h, name]) => (
+              <button key={k} type="button" role="radio" aria-checked={mapHeight === h} aria-label={`${name} map, ${h} pixels`} title={`${name} · ${h}px`}
+                onClick={() => resize(h)} className="ui-button"
+                style={{ ...toggle(mapHeight === h), padding: '0 10px', minHeight: 28 }}>{k}</button>
+            ))}
+          </div>
+          <button type="button" onClick={() => setFull((v) => !v)} aria-pressed={full} className="ui-button"
+            aria-label={full ? 'Exit full screen map' : 'Show the map full screen'} title={full ? 'Exit full screen (Esc)' : 'Full screen'}
+            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: 8, background: C.panel, border: `1px solid ${C.line}`, color: C.dim, cursor: 'pointer' }}>
+            <Icon name={full ? 'minimize' : 'maximize'} size={15} />
+          </button>
+        </div>
       </div>
-      <div style={{ position: 'relative' }}>
-        <div ref={divRef} className="sscim-map" style={{ height: mapHeight, borderRadius: 8, border: `1px solid ${C.line}`, transition: 'height .2s ease' }} />
+
+      <div className={`map-shell${full ? ' full' : ''}`} style={{ position: 'relative' }}>
+        <div ref={divRef} className="sscim-map" style={{ height: mapHeight, borderRadius: 12, border: `1px solid ${C.line}`, transition: 'height .2s ease' }} />
+
+        {/* What the map is showing, on the map, where the eye already is. */}
+        {status && (
+          <div className="map-float" style={{ top: 10, left: 10, maxWidth: 'calc(100% - 80px)', padding: '5px 10px', fontSize: 12, color: C.dim, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Icon name="info" size={13} />
+            <span>{status}</span>
+          </div>
+        )}
+        {hazardMode && (
+          <div className="map-float" role="status" style={{ top: 10, left: '50%', transform: 'translateX(-50%)', padding: '7px 12px', fontSize: 13, color: C.amber, borderColor: C.amber, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
+            <Icon name="target" size={15} />
+            Click the map to drop an epicentre
+            <button type="button" onClick={() => setHazardMode(false)} className="ui-button" aria-label="Cancel placing a hazard"
+              style={{ display: 'inline-flex', background: 'transparent', border: 'none', color: C.amber, cursor: 'pointer', padding: 2, borderRadius: 6 }}>
+              <Icon name="x" size={14} />
+            </button>
+          </div>
+        )}
+        {full && (
+          <button type="button" className="map-float ui-button" onClick={() => setFull(false)}
+            aria-label="Exit full screen map" title="Exit full screen (Esc)"
+            style={{ top: 10, right: 50, height: 32, display: 'flex', alignItems: 'center', gap: 6, color: C.text, cursor: 'pointer', padding: '0 10px', fontSize: 12, fontFamily: 'inherit' }}>
+            <Icon name="minimize" size={14} />Exit full screen
+          </button>
+        )}
+        <button type="button" className="map-float ui-button" onClick={() => refitWorld(true)}
+          aria-label="Reset the map to the world view" title="Reset view"
+          style={{ top: 10, right: 10, width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.text, cursor: 'pointer', padding: 0 }}>
+          <Icon name="globe" size={16} />
+        </button>
+        {/* The colour scale stays on the map, because it is needed to read
+            the map at all. */}
+        <div className="map-float" style={{ left: 10, bottom: 10, padding: '6px 10px', display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 12, color: C.dim, maxWidth: 'calc(100% - 200px)' }}>
+          {lg.items.map(([label, col]) => (
+            <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: col, display: 'inline-block' }} />{label}
+            </span>
+          ))}
+        </div>
         {tileStatus === 'failed' && (
-          <div className="mono" style={{ position: 'absolute', top: 8, left: 8, zIndex: 500, background: 'rgba(20,27,43,.92)', border: `1px solid ${C.amber}`, color: C.amber, borderRadius: 5, padding: '5px 9px', fontSize: 12, maxWidth: 260, lineHeight: 1.5 }}>
+          <div className="mono map-float" style={{ top: 48, left: 10, borderColor: C.amber, color: C.amber, padding: '6px 10px', fontSize: 12, maxWidth: 280, lineHeight: 1.5 }}>
             Map tiles blocked in this preview. Nodes & links remain interactive — deploy the HTML to any host to see the full basemap.
           </div>
         )}
       </div>
-      <Legend items={lg.items} note={lg.note} />
+      <p style={{ margin: '8px 2px 0', fontSize: 12, color: C.faint, lineHeight: 1.55 }}>{lg.note}</p>
 
       {/* THE WALL OF SMALL PRINT, NOW OPT-IN. Three lines of 8.5-9.5px text
           sat permanently under every map: a shouted shape-key heading, seven
@@ -626,7 +878,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard }) {
         <HazardPanel footprint={footprint} radiusKm={radiusKm} onApplyHazard={onApplyHazard}
           onRadiusChange={setRadiusKm} onClear={() => { setHazard(null); setHazardMode(false); onApplyHazard?.(null); }} />
       )}
-      <CountryList model={model} />
+      {countries && <CountryList model={model} />}
     </div>
   );
 }

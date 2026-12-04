@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { C } from './theme.js';
-import { BASE_CSS, FOOT_CSS, FONT_SANS } from './ui/css.js';
+import { BASE_CSS, FOOT_CSS, FONT_SANS, FONT_MONO } from './ui/css.js';
 import { t, setLangV } from './i18n/index.js';
 import { VaultProvider, useVault } from './data/VaultContext.jsx';
 import { WatchlistProvider } from './interaction/WatchlistContext.jsx';
@@ -25,6 +25,15 @@ import Guide from './components/Guide.jsx';
 import Briefing from './components/Briefing.jsx';
 import SiteMap from './components/SiteMap.jsx';
 import FacilityPlayground from './components/FacilityPlayground.jsx';
+import CountryList from './components/CountryList.jsx';
+import Detail from './components/Detail.jsx';
+import Icon from './ui/Icon.jsx';
+import NavRail from './components/shell/NavRail.jsx';
+import PageHeader from './components/shell/PageHeader.jsx';
+import StatusBar from './components/shell/StatusBar.jsx';
+import Inspector, { defaultInspectorWidth, clampInspector } from './components/shell/Inspector.jsx';
+import { LensControl } from './components/LensBar.jsx';
+import { SHELL_CSS } from './components/shell/shellCss.js';
 
 /* The dashboard loads the SAME stylesheet as every other page (palette,
    type scale, controls, focus ring, scrollbars, footer), and adds only
@@ -32,7 +41,7 @@ import FacilityPlayground from './components/FacilityPlayground.jsx';
    highlight. The reset, the focus definition and the tabular-figures
    class used to be declared here as well as on four other pages, in four
    slightly different versions. */
-const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + `
+const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + SHELL_CSS + `
   .node { cursor: pointer; transition: opacity .25s; }
   .evcard { cursor: pointer; transition: border-color .2s; }
   .evcard:hover { border-color: ${C.copper} !important; }
@@ -42,7 +51,10 @@ const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + `
   /* Interactive things respond to a pointer; non-interactive rows do not.
      Every row looking hoverable was a large part of why the dashboard read
      as a wall of buttons. */
-  .ui-button:hover:not(:disabled) { background: rgba(255,255,255,.06); }
+  /* Hover feedback that works whatever a control's inline background is:
+     a translucent inset wash, which an inline \`background\` cannot hide. */
+  .ui-button { transition: box-shadow .15s, filter .15s, background-color .15s, color .15s, border-color .15s; }
+  .ui-button:hover:not(:disabled) { box-shadow: inset 0 0 0 100px rgba(255,255,255,.055) !important; }
   .ui-button[aria-checked="true"]:hover, .ui-button[aria-selected="true"]:hover { filter: brightness(1.06); }
   .ui-button:disabled { cursor: not-allowed; opacity: .45; }
   .row-interactive { cursor: pointer; }
@@ -51,18 +63,58 @@ const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + `
   .pulse { animation: pulse 1.4s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none !important; } }
   @keyframes pulse { 0%,100% { opacity:.4 } 50% { opacity:1 } }
+  /* --- dashboard chrome (December 2026) -------------------------------- */
+  .dash-head { background: ${C.bg}; z-index: 1100; }
+  @media (min-width: 1080px) {
+    .dash-head { position: sticky; top: 0; background: rgba(16,18,20,.82); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+  }
+  .flow-rail { position: sticky; top: var(--dash-head-h, 61px); max-height: calc(100vh - var(--dash-head-h, 61px) - 16px); overflow-y: auto; overflow-x: hidden; border-radius: 14px; }
+  .dash-actions { flex-wrap: nowrap; }
+  @media (max-width: 1200px) { .dash-hide-sm { display: none; } }
+  .dash-break { display: none; }
+  @media (max-width: 1080px) { .dash-actions { flex-wrap: wrap; } }
+  @media (max-width: 640px) {
+    .dash-head { gap: 8px !important; padding: 10px 12px !important; }
+    .dash-logo { width: 64px !important; }
+    .dash-actions { flex-basis: 100%; margin-left: 0 !important; gap: 6px !important; }
+    .dash-search-wrap { flex: 1 1 140px !important; min-width: 0 !important; }
+    .dash-break { display: block; flex-basis: 100%; height: 0; }
+    .dash-hide-xs { display: none; }
+    .search-kbd { display: none !important; }
+  }
+  @media (max-width: 900px) { .kpi-strip { grid-template-columns: minmax(0, 1fr) !important; } }
+  .dash-search:focus { border-color: ${C.copper} !important; box-shadow: 0 0 0 4px rgba(127,163,216,.14); }
+  .dash-search::placeholder { color: ${C.faint}; }
+  .pane-card > div:first-child h2 { letter-spacing: -.01em; }
+
+  /* Map controls: glass, rounded, out of the data's way. */
   .sscim-map { background: ${C.panel2}; }
+  .sscim-map .leaflet-control-zoom { border: 1px solid ${C.line} !important; border-radius: 10px !important; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.35) !important; }
+  .sscim-map .leaflet-control-zoom a { background: rgba(26,30,34,.88) !important; color: ${C.text} !important; border-bottom: 1px solid ${C.line} !important; width: 32px !important; height: 32px !important; line-height: 30px !important; font-size: 17px !important; }
+  .sscim-map .leaflet-control-zoom a:last-child { border-bottom: 0 !important; }
+  .sscim-map .leaflet-control-zoom a:hover { background: ${C.panel} !important; color: ${C.copper} !important; }
+  .map-float { position: absolute; z-index: 500; background: rgba(21,24,27,.86); border: 1px solid ${C.line}; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .map-shell.full { position: fixed !important; inset: 12px; z-index: 1250; background: ${C.bg}; border-radius: 14px; padding: 10px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6); }
+  .map-shell.full .sscim-map { height: calc(100vh - 44px) !important; }
   .sscim-map .osm-soft { filter: brightness(.78) invert(1) contrast(1.06) hue-rotate(185deg) saturate(.22); }
   .sscim-map .leaflet-control-attribution { background: rgba(16,18,20,.82); color: ${C.faint}; font-size: 11px; }
   .sscim-map .leaflet-control-attribution a { color: ${C.copperDim}; }
-  .sscim-tip { background: ${C.panel} !important; color: ${C.text} !important; border: 1px solid ${C.line} !important; border-radius: 4px; font-family: ${FONT_SANS}; font-size: 11px; padding: 3px 7px; box-shadow: none !important; }
+  .sscim-tip { background: ${C.panel} !important; color: ${C.text} !important; border: 1px solid ${C.line} !important; border-radius: 10px; font-family: ${FONT_SANS}; font-size: 13px; line-height: 1.45; padding: 8px 11px; max-width: 320px; white-space: normal; box-shadow: 0 10px 28px rgba(0,0,0,.5) !important; }
   .sscim-tip::before { display: none; }
-  .sscim-tip.leaflet-popup .leaflet-popup-content-wrapper { background: ${C.panel}; color: ${C.text}; border: 1px solid ${C.copperDim}; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .sscim-tip.leaflet-popup .leaflet-popup-content-wrapper { background: ${C.panel}; color: ${C.text}; border: 1px solid ${C.line}; border-radius: 12px; box-shadow: 0 18px 48px rgba(0,0,0,.5); }
   .sscim-tip.leaflet-popup .leaflet-popup-content { margin: 10px 12px; font-family: ${FONT_SANS}; }
   .sscim-tip.leaflet-popup .leaflet-popup-tip { background: ${C.panel}; box-shadow: none; }
   .sscim-tip.leaflet-popup .leaflet-popup-close-button { color: ${C.faint} !important; }
   .sscim-tip.leaflet-popup .leaflet-popup-close-button:hover { color: ${C.copper} !important; }
-  .sscim-label { background: transparent !important; border: none !important; box-shadow: none !important; color: ${C.text}; font-family: ${FONT_SANS}; font-size: 11px; font-weight: 600; text-shadow: 0 0 4px #000; white-space: nowrap; }
+  /* Country labels are small glass pills placed clear of each other
+     (see the label layer in OsmMap.jsx), not white text with a black
+     halo hanging off every dot. */
+  .sscim-label { background: rgba(16,18,20,.82) !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 6px !important; box-shadow: 0 2px 8px rgba(0,0,0,.35) !important; color: ${C.text}; font-family: ${FONT_SANS}; font-size: 12px; font-weight: 600; line-height: 18px; padding: 1px 6px !important; white-space: nowrap; }
+  .sscim-label .sscim-label-in { display: inline-flex; gap: 6px; align-items: baseline; }
+  .sscim-label::before { display: none !important; }
+  .sscim-label.is-selected { border-color: ${C.text} !important; }
+  .sscim-label .sscim-label-val { font-family: ${FONT_MONO}; font-weight: 500; color: ${C.dim}; }
+  .sscim-map .leaflet-tooltip-pane .sscim-label { pointer-events: none; }
   /* Facility markers are divIcons carrying an SVG glyph (utils/facilityIcon.js).
      Leaflet's default .leaflet-div-icon paints a white box behind them, which
      would put a paper square under every one of the 244 plants. */
@@ -74,7 +126,7 @@ const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + `
      (zIndex 1200): a target and the card sitting at the same z-index
      tier was exactly what made the "Next" card disappear behind a
      highlighted pane whenever the two visually overlapped. */
-  .tour-target { position: relative; z-index: 2; scroll-margin: 90px; border-radius: 6px; outline: 3px solid ${C.copper}; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(127,163,216,.18), 0 0 28px rgba(127,163,216,.35); animation: tourPulse 1.7s ease-in-out infinite; }
+  .tour-target { position: relative; z-index: 2; scroll-margin: 90px; border-radius: 14px; outline: 3px solid ${C.copper}; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(127,163,216,.18), 0 0 28px rgba(127,163,216,.35); animation: tourPulse 1.7s ease-in-out infinite; }
   @keyframes tourPulse { 0%,100% { outline-color: ${C.copper}; } 50% { outline-color: ${C.amber}; } }
   @media (prefers-reduced-motion: reduce) { .tour-target { animation: none !important; } }
   /* --- Small-screen (≈375–560px) refinements (task §12 mobile) ---
@@ -202,6 +254,28 @@ function DashboardBody() {
   const [asOfDaysAgo, setAsOfDaysAgo] = useState(0);
   const [hazard, setHazard] = useState(null);
 
+  /* ---- the desktop frame's own state ----
+     Which list view is open beside the workspaces, and the details panel:
+     whether it is showing and how wide. The width is remembered between
+     visits; a null width means "the default for this screen". */
+  const [intelView, setIntelView] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [inspectorW, setInspectorWState] = useState(() => {
+    try {
+      const v = Number(window.localStorage.getItem('sscim-details-width'));
+      if (Number.isFinite(v) && v > 0) return clampInspector(v);
+    } catch { /* storage unavailable */ }
+    return defaultInspectorWidth();
+  });
+  const setInspectorW = (w) => {
+    const next = w == null ? defaultInspectorWidth() : clampInspector(w);
+    setInspectorWState(next);
+    try {
+      if (w == null) window.localStorage.removeItem('sscim-details-width');
+      else window.localStorage.setItem('sscim-details-width', String(next));
+    } catch { /* storage unavailable */ }
+  };
+
   /* The header's "? Guide" button must always land back on the full
      step list — including while the guide is already open in its small
      tour-card mode (showGuide never goes false in that case, so simply
@@ -221,7 +295,16 @@ function DashboardBody() {
      step is actually describing, not just an empty/unrelated view. */
   const handleHighlight = (target) => {
     if (!target) { setTourTarget(null); return; }
-    const { id, feedTab: ft, selectTopCompany } = typeof target === "string" ? { id: target } : target;
+    let { id, feedTab: ft, selectTopCompany } = typeof target === "string" ? { id: target } : target;
+    /* In the desktop frame the feed is a view of its own and the selection
+       has its own panel, so a step about the feed opens that view and
+       glows the list, and a step about a company opens the panel. */
+    if (wide) {
+      if (ft) setIntelView(true);
+      if (ft && !selectTopCompany) id = 'pane-feed';
+      if (id === 'pane-intel') setInspectorOpen(true);
+      if (id === 'pane-map' || id === 'pane-flow') { setIntelView(false); if (viewModeRef.current === 'playground') setViewMode('geographic'); }
+    }
     setTourTarget(id);
     if (ft) setFeedTab(ft);
     if (selectTopCompany && COMPANY_RANK[0]) setSel({ type: "company", id: COMPANY_RANK[0].id });
@@ -272,6 +355,18 @@ function DashboardBody() {
   // network-analysis tools derive from it without mutating it (§7).
   const baseGraph = useMemo(() => buildBaseGraph({ data, engine }), [data, engine]);
   const viewMode = state.viewMode;
+  const viewModeRef = useRef(viewMode);
+  viewModeRef.current = viewMode;
+
+  /* A new selection opens the details panel if the reader had closed it:
+     choosing something is asking to read it. The first render is not a
+     choice, so it does not count. */
+  const selKey = state.selected ? `${state.selected.type}:${state.selected.id}` : '';
+  const firstSelRef = useRef(true);
+  useEffect(() => {
+    if (firstSelRef.current) { firstSelRef.current = false; return; }
+    if (selKey) setInspectorOpen(true);
+  }, [selKey]);
 
   const displayModel = model;
 
@@ -449,7 +544,9 @@ function DashboardBody() {
      AND now in the Facilities section of every company profile; all three
      surfaces share this view's state, so a plant opened in one is the
      plant open in the others. */
-  const playgroundPane = <FacilityPlayground model={displayModel} />;
+  /* The map draws its own inset toolbar; the playground is prose and
+     lists, so it gets the card's padding here. */
+  const playgroundPane = <div style={{ padding: 16 }}><FacilityPlayground model={displayModel} /></div>;
   /* An old shared link can still carry `view=topology` or `view=split`.
      Both open the map: the honest fallback, because the network those
      links meant is a company's section now and the link does not name a
@@ -464,6 +561,124 @@ function DashboardBody() {
     ? 'Modeled plant-to-plant relationships, not confirmed shipments or contracts'
     : 'Facilities and country exposure';
 
+  /* The desktop frame's three views. Overview and Facilities are the two
+     workspaces (and keep their place in the URL as view=…); Intelligence
+     is the feed and rankings, opened beside them. */
+  const view = intelView ? 'intel' : (workspace === 'playground' ? 'facilities' : 'overview');
+  const setView = (v) => {
+    if (v === 'intel') { setIntelView(true); return; }
+    setIntelView(false);
+    setViewMode(v === 'facilities' ? 'playground' : 'geographic');
+  };
+  const reviewDate = model.reviewing ? reviewDateISO(engine, asOfDaysAgo) : null;
+
+  if (wide) {
+    return (
+      <div className="app-frame" style={{ color: C.text, fontFamily: FONT_SANS, '--insp-w': `${inspectorW}px` }}>
+        <style>{GLOBAL_STYLE}</style>
+
+        <Header
+          shell lang={lang} setLang={setLang} setSel={setSel}
+          setShowGuide={openGuide} setShowBriefing={setShowBriefing}
+          tourTarget={tourTarget}
+          inspectorOpen={inspectorOpen} setInspectorOpen={setInspectorOpen}
+          reviewDate={reviewDate} onReturnLive={() => setAsOfDaysAgo(0)}
+        />
+
+        <NavRail view={view} setView={setView} onHelp={openGuide} />
+
+        <main className="shell-main" id="main">
+          {view === 'overview' && (
+            <div className="page">
+              <PageHeader
+                icon="grid"
+                title="Overview"
+                subtitle={`The semiconductor supply chain as the model reads it on ${model.reviewing ? reviewDate : model.datasetAsOf}`}
+                actions={<LensControl />}
+              />
+              <div className="page-body">
+                <div className="ctx">
+                  <LiveBar variant="shell" model={model} whatChanged={whatChanged} hazard={scenario} onClearHazard={resetScenario} source={source} />
+                  <TimeMachine variant="shell" asOfDaysAgo={asOfDaysAgo} setAsOfDaysAgo={setAsOfDaysAgo} setSel={setSel}
+                    selectedId={sel.type === 'event' ? sel.id : null} />
+                </div>
+                <div className="ov-grid">
+                  <Pane id="pane-map" highlight={tourTarget === "pane-map"} title="World map" headless>
+                    <OsmMap model={displayModel} hl={hl} onApplyHazard={setHazard} countries={false} shell />
+                  </Pane>
+                  <Pane id="pane-flow" highlight={tourTarget === "pane-flow"} title="Industry flow" hint="Select a stage to open its subsection">
+                    <FlowGraph sel={sel} setSel={setSel} hl={hl} model={displayModel} scenarioActive={model.scenarioActive} />
+                  </Pane>
+                </div>
+                <section className="card-plain" aria-label="Countries by exposure">
+                  <CountryList model={displayModel} />
+                </section>
+              </div>
+            </div>
+          )}
+
+          {view === 'facilities' && (
+            <div className="page">
+              <PageHeader
+                icon="network"
+                title="Facilities"
+                subtitle="Plant-level view of the chain: every named site, and the modeled links between them"
+                actions={<LensControl />}
+              />
+              <div className="page-body">
+                <Pane id="pane-map" highlight={tourTarget === "pane-map"} title="Facility network" hint="Modeled plant-to-plant relationships, not confirmed shipments or contracts">
+                  {playgroundPane}
+                </Pane>
+              </div>
+            </div>
+          )}
+
+          {view === 'intel' && (
+            <div className="page page-fill">
+              <PageHeader
+                icon="activity"
+                title="Intelligence"
+                subtitle="The event feed, your watchlist, and rankings of companies, stages and owners. Select a row to open it in the details panel."
+              />
+              <div className="page-body page-body-fill">
+                <Pane id="pane-feed" highlight={tourTarget === "pane-feed"} title="Intelligence" headless fill>
+                  <Intel mode="sections" sel={sel} setSel={setSel} model={model} scenario={scenario} onResetScenario={resetScenario} scenarioActive={model.scenarioActive} feedTab={feedTab} setFeedTab={setFeedTab} baseGraph={baseGraph} />
+                </Pane>
+              </div>
+            </div>
+          )}
+        </main>
+
+        {inspectorOpen && (
+          <Inspector
+            id="pane-intel"
+            width={inspectorW}
+            setWidth={setInspectorW}
+            onClose={() => setInspectorOpen(false)}
+            highlight={tourTarget === "pane-intel"}
+            scenarioName={scenario?.name}
+          >
+            <Detail sel={sel} setSel={setSel} model={model} scenario={scenario} onResetScenario={resetScenario} scenarioActive={model.scenarioActive} baseGraph={baseGraph} />
+          </Inspector>
+        )}
+
+        <StatusBar model={model} source={source} gaps={data.LIVE_GAPS} />
+
+        {showGuide && (
+          <Guide
+            key={guideKey}
+            onClose={() => { setShowGuide(false); setTourTarget(null); }}
+            tourTarget={tourTarget} onHighlight={handleHighlight}
+          />
+        )}
+        {showBriefing && <Briefing onClose={() => setShowBriefing(false)} model={model} scenario={scenario} />}
+      </div>
+    );
+  }
+
+  /* Below 1080px: one column that scrolls like a page, with the three
+     panes behind tabs. Unchanged in structure, because on a phone a page
+     that scrolls is what readers expect. */
   return (
     <div style={{ minHeight: "100vh", background: C.bg, color: C.text, fontFamily: FONT_SANS }}>
       <style>{GLOBAL_STYLE}</style>
@@ -479,55 +694,13 @@ function DashboardBody() {
         selectedId={sel.type === 'event' ? sel.id : null} />
       <LensBar scenarioName={scenario?.name} />
 
-      {!wide && <TabBar panes={panes} tab={tab} setTab={setTab} />}
+      <div style={{ padding: '0 16px 12px' }}><TabBar panes={panes} tab={tab} setTab={setTab} /></div>
 
-      {wide ? (
-        <>
-          {/* THE INDUSTRY FLOW IS A RAIL, NOT A ROW.
-
-              It used to sit in row 1 beside the map and scroll away the
-              moment a reader moved down into the intelligence panel —
-              which is where the company profile lives, and therefore
-              where the company's position in the chain matters most. The
-              profile now carries the documented supplier network, the
-              modeled chain and the company's plants, so that column is
-              long; reading any of it meant losing the stage diagram it
-              should be read against.
-
-              So column 2 spans both rows and sticks: the semiconductor
-              chain stays on screen for the whole of the map AND the whole
-              of the profile beneath it. The Facilities workspace keeps the
-              full width it needs, and drops the rail. */}
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: workspace === 'playground' ? "minmax(0, 1fr)" : "minmax(0, 1.9fr) minmax(0, 1fr)",
-            gap: 1, background: C.line, alignItems: 'stretch',
-          }}>
-            <Pane id="pane-map" highlight={tourTarget === "pane-map"} title={workspaceTitle} hint={workspaceHint}>{layer1}</Pane>
-            {workspace !== 'playground' && (
-              <div style={{ gridColumn: 2, gridRow: '1 / span 2', background: C.bg, minWidth: 0 }}>
-                {/* maxHeight plus its own scroller: the flow graph is
-                    taller than some viewports, and a sticky element taller
-                    than the viewport never finishes sticking. */}
-                <div style={{ position: 'sticky', top: 0, maxHeight: '100vh', overflowY: 'auto', overflowX: 'hidden' }}>
-                  <Pane id="pane-flow" highlight={tourTarget === "pane-flow"} title="Industry flow" hint="Select a stage to open its subsection"><FlowGraph sel={sel} setSel={setSel} hl={hl} model={displayModel} scenarioActive={model.scenarioActive} /></Pane>
-                </div>
-              </div>
-            )}
-            <div style={{ gridColumn: 1, gridRow: 2, borderTop: `1px solid ${C.line}`, minWidth: 0 }}>
-              <Pane id="pane-intel" highlight={tourTarget === "pane-intel"} title="Intelligence">
-                <Intel sel={sel} setSel={setSel} model={model} scenario={scenario} onResetScenario={resetScenario} scenarioActive={model.scenarioActive} feedTab={feedTab} setFeedTab={setFeedTab} baseGraph={baseGraph} horizontal />
-              </Pane>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          {tab === "map" && <Pane id="pane-map" highlight={tourTarget === "pane-map"} title={workspaceTitle} hint={workspaceHint}>{layer1}</Pane>}
-          {tab === "flow" && <Pane id="pane-flow" highlight={tourTarget === "pane-flow"} title="Industry flow"><FlowGraph sel={sel} setSel={setSel} hl={hl} model={displayModel} scenarioActive={model.scenarioActive} /></Pane>}
-          {tab === "intel" && <Pane id="pane-intel" highlight={tourTarget === "pane-intel"} title="Intelligence"><Intel sel={sel} setSel={setSel} model={model} scenario={scenario} onResetScenario={resetScenario} scenarioActive={model.scenarioActive} feedTab={feedTab} setFeedTab={setFeedTab} baseGraph={baseGraph} /></Pane>}
-        </>
-      )}
+      <div style={{ padding: '0 12px 12px' }}>
+        {tab === "map" && <Pane id="pane-map" highlight={tourTarget === "pane-map"} title={workspaceTitle} hint={workspaceHint}>{layer1}</Pane>}
+        {tab === "flow" && <Pane id="pane-flow" highlight={tourTarget === "pane-flow"} title="Industry flow"><FlowGraph sel={sel} setSel={setSel} hl={hl} model={displayModel} scenarioActive={model.scenarioActive} /></Pane>}
+        {tab === "intel" && <Pane id="pane-intel" highlight={tourTarget === "pane-intel"} title="Intelligence"><Intel sel={sel} setSel={setSel} model={model} scenario={scenario} onResetScenario={resetScenario} scenarioActive={model.scenarioActive} feedTab={feedTab} setFeedTab={setFeedTab} baseGraph={baseGraph} /></Pane>}
+      </div>
 
       {showGuide && (
         <Guide
@@ -538,24 +711,31 @@ function DashboardBody() {
       )}
       {showBriefing && <Briefing onClose={() => setShowBriefing(false)} model={model} scenario={scenario} />}
 
-      <footer className="mono" style={{ padding: "10px 16px", fontSize: 12, color: C.faint, borderTop: `1px solid ${C.line}`, lineHeight: 1.6 }}>
-        SSCIM INTELLIGENCE · Supply-chain sensitivity and comparison analysis (data as of {model.datasetAsOf}) — not a calibrated, causal, or probabilistic forecast, and not investment advice.
-        Map data © OpenStreetMap contributors · model {model.modelVersion}.
+      {/* The status footer: what this is, where the figures came from, and
+          anything wrong with them, as labelled pills rather than one run-on
+          line. Every statement the old footer made is still made. */}
+      <footer style={{ margin: '4px 16px 0', padding: '14px 16px', fontSize: 12, color: C.faint, border: `1px solid ${C.line}`, borderRadius: 14, background: C.panel2, lineHeight: 1.6, display: 'flex', flexWrap: 'wrap', gap: '8px 14px', alignItems: 'center' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: C.dim, fontWeight: 600 }}>
+          <Icon name="shield" size={14} />
+          SSCIM INTELLIGENCE
+        </span>
+        <span style={{ flex: '1 1 420px', minWidth: 0 }}>
+          Supply-chain sensitivity and comparison analysis (data as of {model.datasetAsOf}) — not a calibrated, causal, or probabilistic forecast, and not investment advice.
+          Map data © OpenStreetMap contributors · model <span className="mono">{model.modelVersion}</span>.
+        </span>
         {source === 'static'
-          ? <span style={{ color: C.amber }}> · STATIC SNAPSHOT — the vault API is not reachable from here, so this page is reading the dataset frozen into the build. Complete and real, but not continuously updated.</span>
-          : <span style={{ color: C.dim }}> · LIVE VAULT — figures read from the vault API.</span>}
+          ? <span style={{ color: C.amber, flexBasis: '100%' }}>STATIC SNAPSHOT — the vault API is not reachable from here, so this page is reading the dataset frozen into the build. Complete and real, but not continuously updated.</span>
+          : <span style={{ color: C.dim, flexBasis: '100%' }}>LIVE VAULT — figures read from the vault API.</span>}
         {/* A live vault older than this build answers 200 with a section
             simply missing, which is how the map once drew 0 of 275 plants
             with nothing on screen to say why. Never silent again. */}
         {data.LIVE_GAPS?.stale && (
-          <span style={{ color: C.amber }}> · STALE VAULT API — {data.LIVE_GAPS.message}</span>
+          <span style={{ color: C.amber, flexBasis: '100%' }}>STALE VAULT API — {data.LIVE_GAPS.message}</span>
         )}
-        {' · '}
-        <a href="docs/reference/EVIDENCE-COVERAGE.md.html" style={{ color: C.copper }}>Evidence coverage</a>
-        {' · '}
-        <a href="docs/reference/SOURCE-REGISTER.md.html" style={{ color: C.copper }}>Source register</a>
+        <a href="docs/reference/EVIDENCE-COVERAGE.md.html" style={{ color: C.copper, display: 'inline-flex', alignItems: 'center', gap: 5 }}><Icon name="checkCircle" size={13} />Evidence coverage</a>
+        <a href="docs/reference/SOURCE-REGISTER.md.html" style={{ color: C.copper, display: 'inline-flex', alignItems: 'center', gap: 5 }}><Icon name="book" size={13} />Source register</a>
         {!model.graphValid && (
-          <span style={{ color: C.red }}> · MODEL DIAGNOSTIC: the stage graph failed validation — see <a href="docs/METHODOLOGY.md.html" style={{ color: C.copper }}>Methodology</a>.</span>
+          <span style={{ color: C.red, flexBasis: '100%' }}>MODEL DIAGNOSTIC: the stage graph failed validation — see <a href="docs/METHODOLOGY.md.html" style={{ color: C.copper }}>Methodology</a>.</span>
         )}
       </footer>
 

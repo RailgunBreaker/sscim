@@ -34,6 +34,15 @@ export const T = {
     ja: 'リリースノートは英語でのみ管理しています。技術的なリリースノートを複数言語に翻訳すると、モデルの挙動について微妙に異なる複数の説明が生まれます。本プロジェクトは説明がただ一つであることに依拠しています。',
   },
 
+  /* --- December 2026 redesign: short interface labels ------------------ */
+  navHome: { en: 'Home', zh: '首页', tw: '首頁', ja: 'ホーム' },
+  navGuideShort: { en: 'Guide', zh: '指南', tw: '指南', ja: 'ガイド' },
+  navUpdates: { en: 'Updates', zh: '更新', tw: '更新', ja: 'アップデート' },
+  filterLabel: { en: 'Show', zh: '显示', tw: '顯示', ja: '表示' },
+  allKinds: { en: 'All changes', zh: '全部更新', tw: '全部更新', ja: 'すべての変更' },
+  releasesLabel: { en: 'Releases', zh: '版本', tw: '版本', ja: 'リリース' },
+  changesCount: { en: 'changes', zh: '项更新', tw: '項更新', ja: '件の変更' },
+  noneOfKind: { en: 'No changes of this kind in this release.', zh: '本版本没有此类更新。', tw: '本版本沒有此類更新。', ja: 'このリリースにはこの種類の変更はありません。' },
   newest: { en: 'Newest', zh: '最新', tw: '最新', ja: '最新' },
   limitsLabel: {
     en: 'What this still does not know',

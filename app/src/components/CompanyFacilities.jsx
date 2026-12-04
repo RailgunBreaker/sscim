@@ -69,7 +69,7 @@ export default function CompanyFacilities({ companyId, setSel, model }) {
               title={(f.stages || []).map((s) => STAGE_BY_ID[s]?.name || s).join(' · ')}
               style={{
                 background: on ? C.panel2 : 'transparent',
-                border: `1px solid ${on ? C.copper : C.line}`, borderRadius: 4,
+                border: `1px solid ${on ? C.copper : C.line}`, borderRadius: 6,
                 color: on ? C.text : C.dim, fontSize: 12, padding: '5px 9px', cursor: 'pointer',
                 textAlign: 'left', fontFamily: 'inherit',
               }}>

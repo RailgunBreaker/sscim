@@ -6,6 +6,7 @@ import { t } from '../i18n/index.js';
 import { useVault } from '../data/VaultContext.jsx';
 import { MODEL_VERSION } from '../engine/registry.js';
 import SearchBox from './SearchBox.jsx';
+import Icon from '../ui/Icon.jsx';
 import Freshness from './Freshness.jsx';
 
 /* The header used to carry, in order: the logo, a build label reading
@@ -25,6 +26,7 @@ import Freshness from './Freshness.jsx';
 
 export default function Header({
   lang, setLang, setSel, setShowGuide, setShowBriefing, tourTarget,
+  shell, inspectorOpen, setInspectorOpen, reviewDate, onReturnLive,
 }) {
   const { data, engine } = useVault();
   const { COMPANIES, COUNTRY_NAMES } = data;
@@ -48,16 +50,32 @@ export default function Header({
 
   const datasetAsOf = engine.MODEL_PRIORS?.datasetAsOf ?? null;
 
+  /* The header's height is published as a CSS variable, so the sticky
+     industry-flow rail can sit directly beneath it at any width the header
+     happens to wrap to. */
+  const headRef = useRef(null);
+  useEffect(() => {
+    const el = headRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--dash-head-h', `${el.offsetHeight}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <header
+      ref={headRef}
+      className="dash-head"
       style={{
         borderBottom: `1px solid ${color.border.default}`,
-        padding: `${space.md}px ${space.lg}px`,
+        padding: `${space.sm + 2}px ${space.lg}px`,
         display: 'flex',
         flexWrap: 'wrap',
         gap: space.md,
         alignItems: 'center',
-        background: color.surface.page,
+        minHeight: 60,
       }}
     >
       <a
@@ -68,25 +86,63 @@ export default function Header({
         <img
           src="sscim-logo.png"
           alt="SSCIM"
+          className="dash-logo"
           style={{ display: 'block', width: 84, height: 'auto', filter: 'grayscale(1) brightness(0) invert(1)' }}
         />
       </a>
 
-      {/* One status, not seven fields. The dataset date and how stale it is
-          are the two things worth knowing at a glance; the rest is in About. */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: space.sm, minWidth: 0 }}>
+      {/* One status, not seven fields: the dataset date and how stale it is,
+          together in one pill. The rest is in About. */}
+      <div
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: space.sm, minWidth: 0,
+          padding: '4px 12px', borderRadius: radius.pill,
+          border: `1px solid ${color.border.default}`, background: color.surface.sunken,
+        }}
+      >
+        <Icon name="database" size={13} style={{ color: color.text.muted }} />
         <span style={{ ...typeStyle.meta, ...tabular, color: color.text.secondary, whiteSpace: 'nowrap' }}>
           {datasetAsOf ? `Data to ${datasetAsOf}` : 'Data snapshot'}
         </span>
+        <span aria-hidden="true" style={{ width: 1, height: 12, background: color.border.control }} />
         <Freshness />
       </div>
 
-      <div style={{ marginLeft: 'auto', display: 'flex', gap: space.sm, alignItems: 'center', flexWrap: 'wrap' }}>
-        <LanguagePicker lang={lang} setLang={setLang} />
+      {/* Reviewing a past date changes every figure in every view, so the
+          frame says so wherever the reader is, with the way back beside it. */}
+      {shell && reviewDate && (
+        <span style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8, padding: '3px 4px 3px 12px', borderRadius: radius.pill,
+          border: `1px solid ${C.copperDim}`, background: 'rgba(127,163,216,.12)', color: C.copper,
+          fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap',
+        }}>
+          <Icon name="clock" size={13} />
+          History review · {reviewDate}
+          <button type="button" onClick={onReturnLive} className="ui-button" aria-label="Return to the current snapshot" title="Return to the current snapshot"
+            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, padding: 0, border: 0, borderRadius: 999, background: 'transparent', color: C.copper, cursor: 'pointer' }}>
+            <Icon name="x" size={13} />
+          </button>
+        </span>
+      )}
+
+      <div className="dash-actions" style={{ marginLeft: 'auto', display: 'flex', gap: space.sm, alignItems: 'center', minWidth: 0 }}>
         <SearchBox setSel={setSel} />
-        <Button variant="quiet" size="sm" onClick={() => setShowGuide(true)}>
-          {t('Help')}
-        </Button>
+        <LanguagePicker lang={lang} setLang={setLang} />
+        {/* On a phone the actions break onto their own row under search. */}
+        <span className="dash-break" aria-hidden="true" />
+        {/* In the desktop frame, Docs and Help live in the navigation rail. */}
+        {!shell && (
+          <Button as="a" href="docs.html" variant="quiet" size="sm" title="Documentation library">
+            <Icon name="book" size={15} />
+            <span className="dash-hide-sm">Docs</span>
+          </Button>
+        )}
+        {!shell && (
+          <Button variant="quiet" size="sm" onClick={() => setShowGuide(true)} title={t('Help')}>
+            <Icon name="help" size={15} />
+            <span className="dash-hide-xs">{t('Help')}</span>
+          </Button>
+        )}
         <Button
           id="btn-briefing"
           variant="primary"
@@ -94,6 +150,7 @@ export default function Header({
           onClick={() => setShowBriefing(true)}
           className={tourTarget === 'btn-briefing' ? 'tour-target ui-button' : 'ui-button'}
         >
+          <Icon name="file" size={15} />
           {t('Generate briefing')}
         </Button>
         <AboutMenu
@@ -103,6 +160,18 @@ export default function Header({
           datasetAsOf={datasetAsOf}
           tourTarget={tourTarget}
         />
+        {shell && (
+          <IconButton
+            label={inspectorOpen ? 'Hide the details panel' : 'Show the details panel'}
+            aria-pressed={Boolean(inspectorOpen)}
+            onClick={() => setInspectorOpen((v) => !v)}
+            size="sm"
+            className="ui-button"
+            style={inspectorOpen ? { color: C.copper, borderColor: C.copperDim } : undefined}
+          >
+            <Icon name="panelRight" size={16} />
+          </IconButton>
+        )}
       </div>
     </header>
   );
@@ -120,10 +189,10 @@ function LanguagePicker({ lang, setLang }) {
       style={{
         display: 'flex',
         gap: 2,
-        padding: 2,
+        padding: 3,
         background: color.surface.sunken,
-        border: `1px solid ${color.border.control}`,
-        borderRadius: radius.md,
+        border: `1px solid ${color.border.default}`,
+        borderRadius: radius.lg - 2,
       }}
     >
       {LANGS.map(([l, short, full]) => {
@@ -142,9 +211,10 @@ function LanguagePicker({ lang, setLang }) {
               background: active ? color.state.accent : 'transparent',
               color: active ? color.text.onAccent : color.text.secondary,
               border: 'none',
-              borderRadius: radius.sm,
+              borderRadius: radius.md - 2,
               padding: `0 ${space.sm}px`,
-              minHeight: 24,
+              minHeight: 26,
+              minWidth: 28,
               fontSize: font.size.meta,
               fontWeight: active ? font.weight.semibold : font.weight.regular,
               fontFamily: 'inherit',
@@ -191,7 +261,7 @@ function AboutMenu({ open, setOpen, scope, datasetAsOf, tourTarget }) {
         className={tourTarget === 'btn-methodology' ? 'tour-target ui-button' : 'ui-button'}
         size="sm"
       >
-        <span aria-hidden="true" style={{ fontSize: 15, lineHeight: 1 }}>i</span>
+        <Icon name="info" size={16} />
       </IconButton>
 
       {open && (
@@ -208,9 +278,9 @@ function AboutMenu({ open, setOpen, scope, datasetAsOf, tourTarget }) {
             maxWidth: 'calc(100vw - 32px)',
             background: color.surface.panel,
             border: `1px solid ${color.border.default}`,
-            borderRadius: radius.lg,
-            boxShadow: '0 8px 28px rgba(0,0,0,.45)',
-            padding: space.lg,
+            borderRadius: radius.xl,
+            boxShadow: '0 18px 48px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.3)',
+            padding: space.lg + 4,
           }}
         >
           <h2 style={{ ...typeStyle.heading, margin: `0 0 ${space.sm}px` }}>About this view</h2>
