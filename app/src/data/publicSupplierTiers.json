@@ -80,11 +80,11 @@
       "tracked": 109,
       "level1": 109,
       "level2": 100,
-      "level3": 95,
+      "level3": 97,
       "upstream": [
-        73,
-        65,
-        59
+        75,
+        68,
+        64
       ],
       "downstream": [
         91,
@@ -1981,6 +1981,198 @@
       "evidence": "P1-self",
       "quote": "中铝郑州为中国有色金属行业龙头企业中国铝业股份有限公司（股票代码：601600）全资子公司，公司向其采购的氧化铝粉主要用于生产球形氧化铝粉。",
       "note": "PDF p.288 (printed 1-1-287). The top-five supplier table (printed 1-1-207 to 1-1-208) names Xinyi Baoqun Quartz (fused quartz and glass materials, 13.91% of H1 2019 purchases, with its affiliate Xinyi Liqun Quartz Processing) and Chalco Zhengzhou (alumina, 7.65%), among others. The accounts-payable table (printed 1-1-462) lists State Grid Jiangsu Electric Power's Lianyungang supply branch for electricity charges."
+    },
+    "northland-tsmc-cppa-2026": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Northland Power",
+      "title": "Northland Power Signs Long-Term Corporate Power Purchase Agreement for Hai Long Offshore Wind Project",
+      "url": "https://northlandpower.com/northland-power-signs-long-term-corporate-power-purchase-agreement-for-hai-long-offshore-wind-project/",
+      "published": "2026-04-30",
+      "evidence": "P1-supplier",
+      "quote": "today announced the signing of a long-term Corporate Power Purchase Agreement (“CPPA”) with Taiwan Semiconductor Manufacturing Company (“TSMC”) for additional power from its Hai Long offshore wind project in Taiwan",
+      "note": "The new 30-year agreement \"builds on the existing long-term partnership with TSMC, established in 2022, which already covers Hai Long 2B and Hai Long 3\"; Hai Long 2A (294 MW) will switch to it, \"and TSMC will offtake 100% of the project's generating capacity\". Hai Long is 1,022 MW in total, owned by Northland (30.6%), Mitsui & Co. (40%) and Gentari (29.4%)."
+    },
+    "amat-supplier-awards-2026": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Applied Materials (GlobeNewswire release, reprinted verbatim by Finviz)",
+      "title": "Applied Materials Awards Suppliers for Outstanding Performance",
+      "url": "https://finviz.com/news/319997/applied-materials-awards-suppliers-for-outstanding-performance",
+      "published": "2026-02-24",
+      "evidence": "P1-buyer",
+      "quote": "The following 12 companies received Supplier Excellence Awards for consistently exceeding Applied’s performance expectations over the past year",
+      "note": "Dateline \"SANTA CLARA, Calif., Feb. 24, 2026 (GLOBE NEWSWIRE)\". All 12 are listed under Best in Class Performance: Applied Energy Systems, CoreDux France, Cortec Precision Manufacturing, Frencken Group, Fujikin, GLTechno Holdings, Jabil, Kawasaki Heavy Industries, Kyocera, Microsoft, Rockwell Automation and Singapore Aerospace Manufacturing. appliedmaterials.com and globenewswire.com refuse scripted requests, so the reprint was read."
+    },
+    "amat-supplier-awards-2024": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Applied Materials (release reprinted verbatim by Semiconductor Digest)",
+      "title": "Applied Materials Announces Supplier Excellence Awards",
+      "url": "https://www.semiconductor-digest.com/applied-materials-announces-supplier-excellence-awards/",
+      "published": "2024-02-06",
+      "evidence": "P1-buyer",
+      "quote": "The following 16 companies received Supplier Excellence Awards in their designated categories for consistently meeting or exceeding Applied’s performance expectations over the past year",
+      "note": "Best in Class Performance: DAIHEN, EDIS Anlagenbau, ETLA, Fujikin, Indicon, MIRAPRO, Moog GAT, Paradigm Manufacturing, SMC, SNT Motiv, TOCALO and UNISEM. Aftermarket Support: Fox Automation Technology. ESG: Brooks Automation US. Innovation and New Product Support: Foxsemicon Integrated Technology. Quality: Ichor Holdings."
+    },
+    "amat-apex-white-mesa-2020": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Applied Materials (release hosted by Apex Clean Energy)",
+      "title": "Applied Materials Commits to 100 Percent Renewable Energy Sourcing Worldwide",
+      "url": "https://www.apexcleanenergy.com/news/applied-materials-commits-to-100-percent-renewable-energy-sourcing-worldwide/",
+      "published": "2020-07-21",
+      "evidence": "P1-buyer",
+      "quote": "Applied has joined other technology leaders in committing to purchase energy from the 500 megawatt (MW) White Mesa Wind project being developed by Apex Clean Energy in Crockett County, Texas.",
+      "note": "Applied's own release, dated Santa Clara, July 21, 2020: \"Applied's power purchase agreement (PPA) covers 10 percent of the project's clean energy output\"."
+    },
+    "asm-supplier-day-2026": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "ASM International",
+      "title": "Supplier Day 2026: partnering to enable next-level growth",
+      "url": "https://www.asm.com/news/supplier-day-2026-partnering-to-enable-next-level-growth",
+      "published": "2026",
+      "evidence": "P1-buyer",
+      "quote": "Supplier Day also featured ASM’s Supplier Performance awards, recognizing suppliers for their outstanding performance and partnership contributions over the past year.",
+      "note": "Supplier Excellence: Plexus Corp (Overall), MiCo Ceramics (Partnership), VAT Group AG (NPI Enabler), Ares Green Technology Corporation (Spares). PRISM Sustainability Award: Plexus Corp (Circularity), Ceva Logistics Solutions Singapore (Climate), Pfeiffer Vacuum+Fab Solutions (Social Impact). Held in Singapore; the page carries no day or month."
+    },
+    "plansee-asml-award-2022": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Plansee",
+      "title": "Plansee receives ASML Excellence Award for its commitment to sustainability",
+      "url": "https://www.plansee.com/en/company/news/2022/plansee-receives-asml-excellence-award.html",
+      "published": "2022-10-12",
+      "evidence": "P1-supplier",
+      "quote": "Plansee High Performance Materials has been awarded the Sustainability Excellence Award 2022 by ASML for its sustainability strategy.",
+      "note": "Received \"in the Netherlands at the end of September\" at ASML's Supplier Days. The release adds: \"Through its long customer relationship with ASML, Plansee has adapted to ASML's way of working over the years\" and now assembles \"entire components in our own clean room\"."
+    },
+    "aalberts-asml-award-2023": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Aalberts",
+      "title": "Aalberts advanced mechatronics honoured with ASML's supplier award",
+      "url": "https://aalberts.com/progress/winner-ASML-suppliers-awards",
+      "published": "2023-11-15",
+      "evidence": "P1-supplier",
+      "quote": "During the annual ASML Suppliers’ Day event, Aalberts advanced mechatronics was honoured with an award for Excellent Cost Performance.",
+      "note": "\"With the annual awards, ASML recognises key suppliers for their excellence in quality, technology, logistics, collaboration, cost, and sustainability performance.\""
+    },
+    "vdl-asml-awards-2021": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "FHI, federation of technology sectors (VDL Groep release)",
+      "title": "VDL wins prizes during Supplier Day ASML",
+      "url": "https://fhi.nl/en/nieuws/vdl-in-de-prijzen-tijdens-supplier-day-asml/",
+      "published": "2021-11-09",
+      "evidence": "P1-supplier",
+      "quote": "The so-called Supplier Recognition Award for Excellent Cost Performance has gone to VDL ETG, in recognition of the excellent commitment to successful transfer, localization and cost reduction of the RH DUV V-frame, a module for ASML's lithography machine.",
+      "note": "VDL's release as carried by the FHI federation: \"VDL TBP Electronics from Dirksland proudly took home the Supplier Recognition Award for Excellent Collaboration\". VDL ETG's CEO: \"We have been working on various modules for ASML for years.\""
+    },
+    "rwe-asml-ppa-2026": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "RWE",
+      "title": "RWE deepens cooperation with ASML",
+      "url": "https://www.rwe.com/-/media/RWE/documents/07-presse/rwe-supply-and-trading/2026/2026-04-02-rwe-deepens-cooperation-with-asml.pdf",
+      "published": "2026-04-02",
+      "evidence": "P1-supplier",
+      "quote": "RWE expands Power Purchase Agreement with ASML, which has been in place since 2021, to 130 megawatts of installed renewable capacity and extends it until 2038",
+      "note": "\"A portfolio consisting of a Belgian offshore wind farm and RWE's onshore and offshore wind farms in the Netherlands will supply the electricity\"; \"ASML will use this power for its facilities in the Netherlands\". OranjeWind is named among the offshore projects."
+    },
+    "rwe-vestas-vanguard-east-2026": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "RWE",
+      "title": "RWE and Vestas agree turbine supply agreement for Vanguard East offshore wind farm",
+      "url": "https://www.rwe.com/en/press/rwe-offshore-wind-gmbh/2026-03-10-rwe-and-vestas-agree-turbine-supply-agreement-for-vanguard-east-offshore-wind-farm/",
+      "published": "2026-03-10",
+      "evidence": "P1-buyer",
+      "quote": "RWE has confirmed a further contract with Vestas, to supply offshore wind turbines to its Vanguard East project, which is being constructed in the UK.",
+      "note": "\"Second Vanguard contract for Vestas to supply 92 of its 15 megawatts machines\"; \"Turbine commissioning at Vanguard East is expected to take place in 2030\". A February 2026 award covered Vanguard West."
+    },
+    "statkraft-zeiss-ppa-2023": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Statkraft",
+      "title": "Statkraft supplies solar and wind power to ZEISS in Germany",
+      "url": "https://www.statkraft.com/newsroom/news-and-stories/2023/statkraft-supplies-solar-and-wind-power-to-zeiss-in-germany/",
+      "published": "2023-09-28",
+      "evidence": "P1-supplier",
+      "quote": "Statkraft will supply 800 GWh of green electricity to German ZEISS sites over a period of eleven years. To achieve this, the companies have concluded several Power Purchase Agreements (PPAs).",
+      "note": "\"The first supply of green electricity started in 2021, and was sourced from several older onshore wind farms in Statkraft's wind portfolio.\" Two new onshore wind farms in Lower Saxony follow in 2025."
+    },
+    "hsc-consumers-energy-2022": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Hemlock Semiconductor",
+      "title": "Hemlock Semiconductor Applauds Approval of Consumers Energy’s Plan to Speed Cleaner Michigan Grid",
+      "url": "https://www.hscpoly.com/hemlock-semiconductor-applauds-approval-of-consumers-energys-plan-to-speed-cleaner-michigan-grid/",
+      "published": "2022-06-23",
+      "evidence": "P1-buyer",
+      "quote": "At full production, HSC is the largest single-site user of electricity in the state of Michigan and the largest customer of Consumers Energy.",
+      "note": "\"A majority of HSC's greenhouse gas emissions are Scope 2, associated with its purchased electricity.\" The page also shows a September 2025 update date."
+    },
+    "linde-china-ppa-2024": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Linde (release via ACCESSWIRE)",
+      "title": "Linde Signs Long-Term Agreements to Purchase Renewable Energy in China",
+      "url": "https://www.accessnewswire.com/newsroom/en/chemicals/linde-signs-long-term-agreements-to-purchase-renewable-energy-in-china-830062",
+      "published": "2024-02-01",
+      "evidence": "P1-buyer",
+      "quote": "Linde has signed separate 25-year agreements with Guangdong Energy Group (GEG) and China Three Gorges Corporation (CTG) to secure a total of 320 gigawatt hours per year of renewable energy.",
+      "note": "\"The renewable power will be generated by solar projects located in the provinces of Guangdong and Jiangsu, and supply is due to start in the first quarter of 2024.\" Linde's July 2026 release on six further PPAs in Spain, Greece, South Africa and India names no counterparty and is not used."
+    },
+    "air-products-poland-vppa-2021": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Air Products",
+      "title": "Air Products Signs Virtual Power Purchase Agreement for Wind Electricity in Poland",
+      "url": "https://www.airproducts.com/company/news-center/2021/03/0330-air-products-virtual-power-purchase-agreement-for-wind-electricity-in-poland",
+      "published": "2021-03-30",
+      "evidence": "P1-buyer",
+      "quote": "Air Products (NYSE: APD), a world-leading industrial gases company, has signed a long-term, virtual power purchase agreement (VPPA) in Poland with Scieki onshore wind farm, owned by Macquarie’s Green Investment Group (GIG).",
+      "note": "A virtual PPA: a financial contract on the wind farm's output and its certificates, not physical delivery to an Air Products plant."
+    },
+    "recurrent-emd-liberty-solar-2023": {
+      "kind": "Company disclosure",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Recurrent Energy (Canadian Solar)",
+      "title": "Recurrent Energy Signs Aggregation Deal for 100 MW of Solar Energy in Texas with Industry Consortium",
+      "url": "https://recurrentenergy.com/recurrent-energy-signs-aggregation-deal-for-100-mw-of-solar-energy-in-texas-with-industry-consortium/",
+      "published": "2023-05-15",
+      "evidence": "P1-supplier",
+      "quote": "today announced that it has signed an aggregated virtual power purchase agreement with EMD Electronics, Biogen Inc., Wayfair Inc., Autodesk, Inc. and a large healthcare company for 100% of the production capacity of the Liberty Solar project.",
+      "note": "\"EMD Electronics, the U.S. and Canada electronics business of Merck KGaA, Darmstadt, Germany, will purchase renewable energy generated by a 40 MW portion of Liberty Solar, serving as the anchor buyer of the project.\" The project, 100 MWac in Liberty County, Texas, was expected to operate in 2024."
+    },
+    "almonty-aif-2025-plansee": {
+      "kind": "Annual securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Almonty Industries",
+      "title": "Annual Information Form for the year ended December 31, 2025 (exhibit 99.1 to Form 40-F)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1670061/000149315226011503/ex99-1.htm",
+      "published": "2026-03-18",
+      "evidence": "P1-supplier",
+      "quote": "AKTC has also entered into an Amended and Restated Supply Agreement (the “Amended and Restated Supply Agreement”), dated December 4, 2020, with Global Tungsten & Powders Corp. (“GTP”) and Plansee Holding AG (“Plansee”), parent company to GTP, for the tungsten concentrate to be mined and processed at the Sangdong Mine.",
+      "note": "AKTC is Almonty's Korean subsidiary. The form says Almonty \"will be economically dependent on the revenue received from GTP pursuant to the Amended and Restated Supply Agreement once the Sangdong Mine reaches commercial production\", so deliveries had not reached commercial scale at filing. Plansee is also a lender to Almonty and was a 10% shareholder."
     }
   },
   "companies": {
@@ -5509,6 +5701,246 @@
       "country": "cn",
       "layer": "materials",
       "role": "Alumina products; a wholly owned subsidiary of Aluminum Corporation of China (中铝郑州)."
+    },
+    "northland-power-inc": {
+      "name": "Northland Power Inc.",
+      "country": "ca",
+      "layer": "energy",
+      "role": "Canadian power producer; developer and 30.6% owner of the Hai Long offshore wind project in Taiwan."
+    },
+    "rwe-ag": {
+      "name": "RWE AG",
+      "country": "de",
+      "layer": "energy",
+      "role": "German power producer and trader, with offshore and onshore wind in Europe."
+    },
+    "consumers-energy-company": {
+      "name": "Consumers Energy Company",
+      "country": "us",
+      "layer": "energy",
+      "role": "Michigan's largest electric and gas utility, a CMS Energy subsidiary."
+    },
+    "apex-clean-energy": {
+      "name": "Apex Clean Energy",
+      "country": "us",
+      "layer": "energy",
+      "role": "US developer of wind and solar projects."
+    },
+    "applied-energy-systems-inc": {
+      "name": "Applied Energy Systems, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "High-purity gas and chemical delivery systems."
+    },
+    "coredux-france-sas": {
+      "name": "CoreDux France S.A.S.",
+      "country": "fr",
+      "layer": "mechanical",
+      "role": "French unit of CoreDux, a maker of flexible lines for gas and fluid transfer."
+    },
+    "cortec-precision-manufacturing": {
+      "name": "Cortec Precision Manufacturing",
+      "country": "us",
+      "layer": "mechanical",
+      "role": "Precision sheet-metal fabrication and machining."
+    },
+    "frencken-group-limited": {
+      "name": "Frencken Group Limited",
+      "country": "sg",
+      "layer": "mechanical",
+      "role": "Precision machining, mechatronics and contract manufacturing."
+    },
+    "fujikin-incorporated": {
+      "name": "Fujikin Incorporated",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "Ultra-high-purity valves and fluid-control components."
+    },
+    "gltechno-holdings-inc": {
+      "name": "GLTechno Holdings, Inc.",
+      "country": "jp",
+      "layer": "materials",
+      "role": "Holding company of Techno Quartz, a maker of quartz parts for semiconductor equipment, and GL Sciences."
+    },
+    "kawasaki-heavy-industries-ltd": {
+      "name": "Kawasaki Heavy Industries, Ltd.",
+      "country": "jp",
+      "layer": "mechanical",
+      "role": "Industrial conglomerate whose products include wafer-handling robots."
+    },
+    "rockwell-automation-inc": {
+      "name": "Rockwell Automation, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Industrial automation and control systems."
+    },
+    "singapore-aerospace-manufacturing-pte-ltd": {
+      "name": "Singapore Aerospace Manufacturing Pte. Ltd.",
+      "country": "sg",
+      "layer": "mechanical",
+      "role": "Precision machining and module assembly."
+    },
+    "daihen-corporation": {
+      "name": "DAIHEN Corporation",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "RF power supplies and wafer-transfer robots, alongside welding and power equipment."
+    },
+    "edis-anlagenbau-gmbh": {
+      "name": "EDIS Anlagenbau GmbH",
+      "country": "de",
+      "layer": "mechanical",
+      "role": "German fabricator of machine frames and complete assemblies."
+    },
+    "etla-limited": {
+      "name": "ETLA Limited",
+      "country": "zz",
+      "layer": "equipment",
+      "role": "Named by Applied Materials as a supplier; the release states neither its business nor its country."
+    },
+    "indicon-llc": {
+      "name": "Indicon LLC",
+      "country": "zz",
+      "layer": "equipment",
+      "role": "Named by Applied Materials as a supplier; the release states neither its business nor its country."
+    },
+    "mirapro-co-ltd": {
+      "name": "MIRAPRO Co., Ltd.",
+      "country": "jp",
+      "layer": "mechanical",
+      "role": "Vacuum chambers and vacuum components."
+    },
+    "moog-gat-gmbh": {
+      "name": "Moog GAT GmbH",
+      "country": "de",
+      "layer": "mechanical",
+      "role": "Rotary unions and slip rings; a Moog Inc. subsidiary."
+    },
+    "paradigm-manufacturing-inc": {
+      "name": "Paradigm Manufacturing, Inc.",
+      "country": "us",
+      "layer": "mechanical",
+      "role": "Precision-machined components."
+    },
+    "smc-corporation": {
+      "name": "SMC Corporation",
+      "country": "jp",
+      "layer": "mechanical",
+      "role": "Pneumatic and fluid-control components."
+    },
+    "snt-motiv-co-ltd": {
+      "name": "SNT Motiv Co., Ltd.",
+      "country": "kr",
+      "layer": "mechanical",
+      "role": "Motors and precision parts."
+    },
+    "tocalo-co-ltd": {
+      "name": "TOCALO Co., Ltd.",
+      "country": "jp",
+      "layer": "materials",
+      "role": "Thermal-spray coatings, including for semiconductor-equipment parts."
+    },
+    "unisem-co-ltd": {
+      "name": "UNISEM Co., Ltd.",
+      "country": "kr",
+      "layer": "equipment",
+      "role": "Gas scrubbers and chillers for fabs and their equipment."
+    },
+    "fox-automation-technology-inc": {
+      "name": "Fox Automation Technology Inc.",
+      "country": "zz",
+      "layer": "equipment",
+      "role": "Named by Applied Materials for aftermarket support; the release states neither its business nor its country."
+    },
+    "brooks-automation": {
+      "name": "Brooks Automation",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Wafer-handling robots and vacuum automation; Applied names Brooks Automation US, LLC."
+    },
+    "mico-ceramics-co-ltd": {
+      "name": "MiCo Ceramics Co., Ltd.",
+      "country": "kr",
+      "layer": "materials",
+      "role": "Ceramic heaters and components for semiconductor equipment."
+    },
+    "vat-group-ag": {
+      "name": "VAT Group AG",
+      "country": "ch",
+      "layer": "mechanical",
+      "role": "Vacuum valves."
+    },
+    "ares-green-technology-corporation": {
+      "name": "Ares Green Technology Corporation",
+      "country": "tw",
+      "layer": "services",
+      "role": "Cleaning, coating and spare parts for equipment; a subsidiary of Malaysia's Frontken Corporation."
+    },
+    "ceva-logistics": {
+      "name": "CEVA Logistics",
+      "country": "fr",
+      "layer": "services",
+      "role": "Logistics; a CMA CGM subsidiary. ASM names its Singapore unit."
+    },
+    "pfeiffer-vacuum": {
+      "name": "Pfeiffer Vacuum",
+      "country": "de",
+      "layer": "equipment",
+      "role": "Vacuum pumps and fab vacuum systems; part of the Busch Group."
+    },
+    "plansee-group": {
+      "name": "Plansee Group",
+      "country": "at",
+      "layer": "metals",
+      "role": "Molybdenum and tungsten products. Plansee SE's High Performance Materials division supplies ASML; Global Tungsten & Powders is a subsidiary."
+    },
+    "aalberts-nv": {
+      "name": "Aalberts N.V.",
+      "country": "nl",
+      "layer": "mechanical",
+      "role": "Industrial group; its advanced mechatronics business builds precision modules for semiconductor equipment."
+    },
+    "vdl-enabling-technologies-group": {
+      "name": "VDL Enabling Technologies Group (VDL ETG)",
+      "country": "nl",
+      "layer": "mechanical",
+      "role": "Mechatronic modules and systems; part of VDL Groep."
+    },
+    "vdl-tbp-electronics": {
+      "name": "VDL TBP Electronics",
+      "country": "nl",
+      "layer": "assembly",
+      "role": "Electronics manufacturing services; part of VDL Groep."
+    },
+    "almonty-industries-inc": {
+      "name": "Almonty Industries Inc.",
+      "country": "ca",
+      "layer": "metals",
+      "role": "Tungsten miner: Panasqueira in Portugal and the Sangdong mine in South Korea."
+    },
+    "recurrent-energy": {
+      "name": "Recurrent Energy",
+      "country": "us",
+      "layer": "energy",
+      "role": "Solar and storage developer; a Canadian Solar subsidiary."
+    },
+    "guangdong-energy-group": {
+      "name": "Guangdong Energy Group",
+      "country": "cn",
+      "layer": "energy",
+      "role": "Guangdong's provincial state-owned energy group."
+    },
+    "china-three-gorges-corporation": {
+      "name": "China Three Gorges Corporation",
+      "country": "cn",
+      "layer": "energy",
+      "role": "State-owned power producer: hydropower, wind and solar."
+    },
+    "macquarie-green-investment-group": {
+      "name": "Macquarie Green Investment Group",
+      "country": "uk",
+      "layer": "energy",
+      "role": "Macquarie's green-infrastructure investor and developer; owner of the Ścieki wind farm in Poland."
     }
   },
   "edges": [
@@ -8411,15 +8843,20 @@
       "supplier": "ichor-holdings-ltd",
       "customer": "applied-materials-inc",
       "products": [
-        "Fluid-delivery and gas-delivery subsystems"
+        "Fluid-delivery and gas-delivery subsystems",
+        "Supplier to Applied Materials (product not stated in the award)"
       ],
       "sources": [
-        "ichr-10k-2025"
+        "ichr-10k-2025",
+        "amat-supplier-awards-2024"
       ],
       "years": [
-        2025
+        2025,
+        2023
       ],
-      "details": []
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
     },
     {
       "supplier": "ultra-clean-holdings-inc",
@@ -16058,6 +16495,761 @@
       ],
       "details": [
         "Lianyungang supply branch; the largest accounts-payable balance at June 30, 2019, for electricity charges."
+      ]
+    },
+    {
+      "supplier": "northland-power-inc",
+      "customer": "taiwan-semiconductor-manufacturing-company-limited",
+      "products": [
+        "Offshore wind power (Hai Long 2A, 2B and 3)"
+      ],
+      "sources": [
+        "northland-tsmc-cppa-2026"
+      ],
+      "years": [
+        2026
+      ],
+      "details": [
+        "A 30-year CPPA signed in April 2026, extending a partnership from 2022. Drawn to Northland as the announcing developer and largest operator; Mitsui and Gentari co-own the project."
+      ]
+    },
+    {
+      "supplier": "applied-energy-systems-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "coredux-france-sas",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "cortec-precision-manufacturing",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "frencken-group-limited",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "fujikin-incorporated",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026",
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2025,
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long.",
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "gltechno-holdings-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "jabil-incorporated",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "kawasaki-heavy-industries-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "kyocera-corporation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "rockwell-automation-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "singapore-aerospace-manufacturing-pte-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "system-microsoft",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long. The release does not say what Microsoft supplies."
+      ]
+    },
+    {
+      "supplier": "daihen-corporation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "edis-anlagenbau-gmbh",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "etla-limited",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "indicon-llc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "mirapro-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "moog-gat-gmbh",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "paradigm-manufacturing-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "smc-corporation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "snt-motiv-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "tocalo-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "unisem-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "fox-automation-technology-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "brooks-automation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "foxsemicon-integrated-technology",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "apex-clean-energy",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Wind power (White Mesa Wind, Texas)"
+      ],
+      "sources": [
+        "amat-apex-white-mesa-2020"
+      ],
+      "years": [
+        2020
+      ],
+      "details": [
+        "A PPA for 10% of a 500 MW project that Apex was developing when Applied signed. The document names Apex as developer, not as the contract counterparty, so the edge is company-level."
+      ]
+    },
+    {
+      "supplier": "plexus-corp",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: Overall, and the PRISM Circularity award. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "mico-ceramics-co-ltd",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: Partnership. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "vat-group-ag",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: NPI Enabler. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "ares-green-technology-corporation",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: Spares. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "ceva-logistics",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "PRISM Climate award, to its Singapore unit. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "pfeiffer-vacuum",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "PRISM Social Impact award, as Pfeiffer Vacuum+Fab Solutions. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "plansee-group",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Refractory-metal components and assemblies"
+      ],
+      "sources": [
+        "plansee-asml-award-2022"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Supplier-announced award; Plansee says it assembles entire components for ASML in its own clean room. No volume stated."
+      ]
+    },
+    {
+      "supplier": "aalberts-nv",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Mechatronic modules (product not stated in the award)"
+      ],
+      "sources": [
+        "aalberts-asml-award-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Supplier-announced award to Aalberts' advanced mechatronics business; the part supplied is not named."
+      ]
+    },
+    {
+      "supplier": "vdl-enabling-technologies-group",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "DUV lithography modules, including the RH DUV V-frame"
+      ],
+      "sources": [
+        "vdl-asml-awards-2021"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "Supplier-announced award naming the module; VDL ETG says it has made \"various modules for ASML for years\"."
+      ]
+    },
+    {
+      "supplier": "vdl-tbp-electronics",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Electronics manufacturing (product not stated in the award)"
+      ],
+      "sources": [
+        "vdl-asml-awards-2021"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "Supplier-announced award for collaboration; the product is not named."
+      ]
+    },
+    {
+      "supplier": "rwe-ag",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Renewable electricity for ASML's Dutch facilities"
+      ],
+      "sources": [
+        "rwe-asml-ppa-2026"
+      ],
+      "years": [
+        2026
+      ],
+      "details": [
+        "A PPA in place since 2021, expanded in April 2026 to 130 MW of capacity and extended to 2038."
+      ]
+    },
+    {
+      "supplier": "vestas-wind-systems-as",
+      "customer": "rwe-ag",
+      "products": [
+        "Offshore wind turbines (Vanguard East and West, UK)"
+      ],
+      "sources": [
+        "rwe-vestas-vanguard-east-2026"
+      ],
+      "years": [
+        2026
+      ],
+      "details": [
+        "An order, with commissioning expected in 2030. Vanguard is not among the wind farms supplying ASML, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "statkraft-as",
+      "customer": "zeiss-semiconductor-manufacturing-technology-carl-zeiss-smt-gmbh",
+      "products": [
+        "Wind and solar power for German ZEISS sites"
+      ],
+      "sources": [
+        "statkraft-zeiss-ppa-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "An 11-year, 800 GWh contract with supply from 2021. Signed with the ZEISS group for its German sites; the document does not single out Carl Zeiss SMT, so the edge is group-level."
+      ]
+    },
+    {
+      "supplier": "consumers-energy-company",
+      "customer": "hemlock-semiconductor",
+      "products": [
+        "Electricity for polysilicon production (Hemlock, Michigan)"
+      ],
+      "sources": [
+        "hsc-consumers-energy-2022"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Hemlock calls itself Consumers Energy's largest customer. Polysilicon refining is electricity-intensive, so this is one of the more material energy edges here."
+      ]
+    },
+    {
+      "supplier": "guangdong-energy-group",
+      "customer": "system-linde",
+      "products": [
+        "Solar power for Linde's operations in China"
+      ],
+      "sources": [
+        "linde-china-ppa-2024"
+      ],
+      "years": [
+        2024
+      ],
+      "details": [
+        "One of two 25-year agreements totalling 320 GWh a year, supply from Q1 2024. Linde's Chinese plants are not the ones serving TSMC in Taiwan, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "china-three-gorges-corporation",
+      "customer": "system-linde",
+      "products": [
+        "Solar power for Linde's operations in China"
+      ],
+      "sources": [
+        "linde-china-ppa-2024"
+      ],
+      "years": [
+        2024
+      ],
+      "details": [
+        "One of two 25-year agreements totalling 320 GWh a year, supply from Q1 2024. Linde's Chinese plants are not the ones serving TSMC in Taiwan, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "macquarie-green-investment-group",
+      "customer": "system-airproducts",
+      "products": [
+        "Wind power, virtual PPA (Ścieki wind farm, Poland)"
+      ],
+      "sources": [
+        "air-products-poland-vppa-2021"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "A long-term virtual PPA with a wind farm GIG owns. Virtual means financial settlement and certificates, not electricity delivered to a plant, and Poland is not where Air Products serves TSMC."
+      ]
+    },
+    {
+      "supplier": "recurrent-energy",
+      "customer": "merck",
+      "products": [
+        "Solar power, virtual PPA (Liberty Solar, Texas)"
+      ],
+      "sources": [
+        "recurrent-emd-liberty-solar-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "A 40 MW share of a virtual PPA, signed by Merck's US and Canadian electronics business; group-level, and financial rather than physical delivery."
+      ]
+    },
+    {
+      "supplier": "almonty-industries-inc",
+      "customer": "plansee-group",
+      "products": [
+        "Tungsten concentrate (Sangdong mine offtake)"
+      ],
+      "sources": [
+        "almonty-aif-2025-plansee"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "A contracted offtake, signed in 2020, for a mine not yet in commercial production at filing. Plansee's tungsten is not tied in the documents to the parts it makes for ASML, so the path is company-level."
       ]
     }
   ]

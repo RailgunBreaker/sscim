@@ -80,11 +80,11 @@
       "tracked": 109,
       "level1": 109,
       "level2": 100,
-      "level3": 95,
+      "level3": 97,
       "upstream": [
-        73,
-        65,
-        59
+        75,
+        68,
+        64
       ],
       "downstream": [
         91,
@@ -3621,6 +3621,246 @@
       "country": "cn",
       "layer": "materials",
       "role": "Alumina products; a wholly owned subsidiary of Aluminum Corporation of China (中铝郑州)."
+    },
+    "northland-power-inc": {
+      "name": "Northland Power Inc.",
+      "country": "ca",
+      "layer": "energy",
+      "role": "Canadian power producer; developer and 30.6% owner of the Hai Long offshore wind project in Taiwan."
+    },
+    "rwe-ag": {
+      "name": "RWE AG",
+      "country": "de",
+      "layer": "energy",
+      "role": "German power producer and trader, with offshore and onshore wind in Europe."
+    },
+    "consumers-energy-company": {
+      "name": "Consumers Energy Company",
+      "country": "us",
+      "layer": "energy",
+      "role": "Michigan's largest electric and gas utility, a CMS Energy subsidiary."
+    },
+    "apex-clean-energy": {
+      "name": "Apex Clean Energy",
+      "country": "us",
+      "layer": "energy",
+      "role": "US developer of wind and solar projects."
+    },
+    "applied-energy-systems-inc": {
+      "name": "Applied Energy Systems, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "High-purity gas and chemical delivery systems."
+    },
+    "coredux-france-sas": {
+      "name": "CoreDux France S.A.S.",
+      "country": "fr",
+      "layer": "mechanical",
+      "role": "French unit of CoreDux, a maker of flexible lines for gas and fluid transfer."
+    },
+    "cortec-precision-manufacturing": {
+      "name": "Cortec Precision Manufacturing",
+      "country": "us",
+      "layer": "mechanical",
+      "role": "Precision sheet-metal fabrication and machining."
+    },
+    "frencken-group-limited": {
+      "name": "Frencken Group Limited",
+      "country": "sg",
+      "layer": "mechanical",
+      "role": "Precision machining, mechatronics and contract manufacturing."
+    },
+    "fujikin-incorporated": {
+      "name": "Fujikin Incorporated",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "Ultra-high-purity valves and fluid-control components."
+    },
+    "gltechno-holdings-inc": {
+      "name": "GLTechno Holdings, Inc.",
+      "country": "jp",
+      "layer": "materials",
+      "role": "Holding company of Techno Quartz, a maker of quartz parts for semiconductor equipment, and GL Sciences."
+    },
+    "kawasaki-heavy-industries-ltd": {
+      "name": "Kawasaki Heavy Industries, Ltd.",
+      "country": "jp",
+      "layer": "mechanical",
+      "role": "Industrial conglomerate whose products include wafer-handling robots."
+    },
+    "rockwell-automation-inc": {
+      "name": "Rockwell Automation, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Industrial automation and control systems."
+    },
+    "singapore-aerospace-manufacturing-pte-ltd": {
+      "name": "Singapore Aerospace Manufacturing Pte. Ltd.",
+      "country": "sg",
+      "layer": "mechanical",
+      "role": "Precision machining and module assembly."
+    },
+    "daihen-corporation": {
+      "name": "DAIHEN Corporation",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "RF power supplies and wafer-transfer robots, alongside welding and power equipment."
+    },
+    "edis-anlagenbau-gmbh": {
+      "name": "EDIS Anlagenbau GmbH",
+      "country": "de",
+      "layer": "mechanical",
+      "role": "German fabricator of machine frames and complete assemblies."
+    },
+    "etla-limited": {
+      "name": "ETLA Limited",
+      "country": "zz",
+      "layer": "equipment",
+      "role": "Named by Applied Materials as a supplier; the release states neither its business nor its country."
+    },
+    "indicon-llc": {
+      "name": "Indicon LLC",
+      "country": "zz",
+      "layer": "equipment",
+      "role": "Named by Applied Materials as a supplier; the release states neither its business nor its country."
+    },
+    "mirapro-co-ltd": {
+      "name": "MIRAPRO Co., Ltd.",
+      "country": "jp",
+      "layer": "mechanical",
+      "role": "Vacuum chambers and vacuum components."
+    },
+    "moog-gat-gmbh": {
+      "name": "Moog GAT GmbH",
+      "country": "de",
+      "layer": "mechanical",
+      "role": "Rotary unions and slip rings; a Moog Inc. subsidiary."
+    },
+    "paradigm-manufacturing-inc": {
+      "name": "Paradigm Manufacturing, Inc.",
+      "country": "us",
+      "layer": "mechanical",
+      "role": "Precision-machined components."
+    },
+    "smc-corporation": {
+      "name": "SMC Corporation",
+      "country": "jp",
+      "layer": "mechanical",
+      "role": "Pneumatic and fluid-control components."
+    },
+    "snt-motiv-co-ltd": {
+      "name": "SNT Motiv Co., Ltd.",
+      "country": "kr",
+      "layer": "mechanical",
+      "role": "Motors and precision parts."
+    },
+    "tocalo-co-ltd": {
+      "name": "TOCALO Co., Ltd.",
+      "country": "jp",
+      "layer": "materials",
+      "role": "Thermal-spray coatings, including for semiconductor-equipment parts."
+    },
+    "unisem-co-ltd": {
+      "name": "UNISEM Co., Ltd.",
+      "country": "kr",
+      "layer": "equipment",
+      "role": "Gas scrubbers and chillers for fabs and their equipment."
+    },
+    "fox-automation-technology-inc": {
+      "name": "Fox Automation Technology Inc.",
+      "country": "zz",
+      "layer": "equipment",
+      "role": "Named by Applied Materials for aftermarket support; the release states neither its business nor its country."
+    },
+    "brooks-automation": {
+      "name": "Brooks Automation",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Wafer-handling robots and vacuum automation; Applied names Brooks Automation US, LLC."
+    },
+    "mico-ceramics-co-ltd": {
+      "name": "MiCo Ceramics Co., Ltd.",
+      "country": "kr",
+      "layer": "materials",
+      "role": "Ceramic heaters and components for semiconductor equipment."
+    },
+    "vat-group-ag": {
+      "name": "VAT Group AG",
+      "country": "ch",
+      "layer": "mechanical",
+      "role": "Vacuum valves."
+    },
+    "ares-green-technology-corporation": {
+      "name": "Ares Green Technology Corporation",
+      "country": "tw",
+      "layer": "services",
+      "role": "Cleaning, coating and spare parts for equipment; a subsidiary of Malaysia's Frontken Corporation."
+    },
+    "ceva-logistics": {
+      "name": "CEVA Logistics",
+      "country": "fr",
+      "layer": "services",
+      "role": "Logistics; a CMA CGM subsidiary. ASM names its Singapore unit."
+    },
+    "pfeiffer-vacuum": {
+      "name": "Pfeiffer Vacuum",
+      "country": "de",
+      "layer": "equipment",
+      "role": "Vacuum pumps and fab vacuum systems; part of the Busch Group."
+    },
+    "plansee-group": {
+      "name": "Plansee Group",
+      "country": "at",
+      "layer": "metals",
+      "role": "Molybdenum and tungsten products. Plansee SE's High Performance Materials division supplies ASML; Global Tungsten & Powders is a subsidiary."
+    },
+    "aalberts-nv": {
+      "name": "Aalberts N.V.",
+      "country": "nl",
+      "layer": "mechanical",
+      "role": "Industrial group; its advanced mechatronics business builds precision modules for semiconductor equipment."
+    },
+    "vdl-enabling-technologies-group": {
+      "name": "VDL Enabling Technologies Group (VDL ETG)",
+      "country": "nl",
+      "layer": "mechanical",
+      "role": "Mechatronic modules and systems; part of VDL Groep."
+    },
+    "vdl-tbp-electronics": {
+      "name": "VDL TBP Electronics",
+      "country": "nl",
+      "layer": "assembly",
+      "role": "Electronics manufacturing services; part of VDL Groep."
+    },
+    "almonty-industries-inc": {
+      "name": "Almonty Industries Inc.",
+      "country": "ca",
+      "layer": "metals",
+      "role": "Tungsten miner: Panasqueira in Portugal and the Sangdong mine in South Korea."
+    },
+    "recurrent-energy": {
+      "name": "Recurrent Energy",
+      "country": "us",
+      "layer": "energy",
+      "role": "Solar and storage developer; a Canadian Solar subsidiary."
+    },
+    "guangdong-energy-group": {
+      "name": "Guangdong Energy Group",
+      "country": "cn",
+      "layer": "energy",
+      "role": "Guangdong's provincial state-owned energy group."
+    },
+    "china-three-gorges-corporation": {
+      "name": "China Three Gorges Corporation",
+      "country": "cn",
+      "layer": "energy",
+      "role": "State-owned power producer: hydropower, wind and solar."
+    },
+    "macquarie-green-investment-group": {
+      "name": "Macquarie Green Investment Group",
+      "country": "uk",
+      "layer": "energy",
+      "role": "Macquarie's green-infrastructure investor and developer; owner of the Ścieki wind farm in Poland."
     }
   }
 }

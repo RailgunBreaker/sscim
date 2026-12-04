@@ -687,11 +687,11 @@ describe('upstream depth pass, 2026-12-04', () => {
     }
   });
 
-  /* 27 documents carry this date: 17 from this pass and 10 from the
-     Chinese and Taiwanese filings pass that followed it. */
+  /* 43 documents carry this date: 17 from this pass, 10 from the Chinese
+     and Taiwanese filings pass that followed it, and 16 from the TSMC pass. */
   it('dates every document in this pass and quotes it', () => {
     const pass = Object.entries(PUBLIC_SUPPLIER_TIERS.sources).filter(([, s]) => s.retrieved === '2026-12-04');
-    expect(pass.length).toBe(27);
+    expect(pass.length).toBe(43);
     for (const [id, s] of pass) {
       expect(s.seen, id).toBe('fetched');
       expect(s.quote?.length, id).toBeGreaterThan(30);
@@ -772,5 +772,95 @@ describe('Chinese and Taiwanese filings pass, 2026-12-04', () => {
     expect(row('luxshare').suppliers).toBe(0);
     const names = Object.values(PUBLIC_SUPPLIER_TIERS.companies).map((c) => c.name);
     expect(names.filter((n) => /\bGTS\b|Umesato/.test(n))).toEqual([]);
+  });
+});
+
+describe('TSMC pass, 2026-12-04', () => {
+  const TSMC = 'taiwan-semiconductor-manufacturing-company-limited';
+  const ASML = 'asml-holding-n-v';
+  const AMAT = 'applied-materials-inc';
+  const rows = () => systemCompanyCoverage(index);
+  const row = (vaultId) => rows().find((r) => r.vaultId === vaultId);
+  const pair = (s, c) => PUBLIC_SUPPLIER_TIERS.edges.find((e) => e.supplier === s && e.customer === c);
+  const stake = Object.fromEntries(SNAPSHOT.companies.map((c) => [c.id, Math.max(0, ...Object.values(c.stakes || {}))]));
+  const PASS = [
+    'northland-tsmc-cppa-2026', 'amat-supplier-awards-2026', 'amat-supplier-awards-2024', 'amat-apex-white-mesa-2020',
+    'asm-supplier-day-2026', 'plansee-asml-award-2022', 'aalberts-asml-award-2023', 'vdl-asml-awards-2021',
+    'rwe-asml-ppa-2026', 'rwe-vestas-vanguard-east-2026', 'statkraft-zeiss-ppa-2023', 'hsc-consumers-energy-2022',
+    'linde-china-ppa-2024', 'air-products-poland-vppa-2021', 'recurrent-emd-liberty-solar-2023', 'almonty-aif-2025-plansee',
+  ];
+  const passEdges = () => PUBLIC_SUPPLIER_TIERS.edges.filter((e) => e.sources.some((s) => PASS.includes(s)));
+
+  /* Before the pass: 72, 33 and 17 firms at TSMC's three levels. */
+  it("widens TSMC's second level and deepens its third", () => {
+    const [l1, l2, l3] = companyCoverage(index, TSMC).levels;
+    expect(l1).toBeGreaterThanOrEqual(73);
+    expect(l2).toBeGreaterThanOrEqual(73);
+    expect(l3).toBeGreaterThanOrEqual(19);
+  });
+
+  it("adds a power seller at level 1 from the seller's own release", () => {
+    const e = pair('northland-power-inc', TSMC);
+    expect(e.sources).toEqual(['northland-tsmc-cppa-2026']);
+    expect(PUBLIC_SUPPLIER_TIERS.sources['northland-tsmc-cppa-2026'].quote).toMatch(/Taiwan Semiconductor Manufacturing Company/);
+  });
+
+  it('reaches level 3 through tungsten, wind turbines and a utility', () => {
+    expect(shortestSupplierPath(index, TSMC, 'almonty-industries-inc')?.nodes)
+      .toEqual([TSMC, ASML, 'plansee-group', 'almonty-industries-inc']);
+    expect(shortestSupplierPath(index, TSMC, 'vestas-wind-systems-as')?.nodes)
+      .toEqual([TSMC, ASML, 'rwe-ag', 'vestas-wind-systems-as']);
+    expect(shortestSupplierPath(index, TSMC, 'consumers-energy-company')?.nodes)
+      .toEqual([TSMC, 'sumco-corporation', 'hemlock-semiconductor', 'consumers-energy-company']);
+  });
+
+  it('gives Applied Materials, ASML and their customers all three levels', () => {
+    for (const id of ['amat', 'asml', 'imec', 'leti', 'tsmc']) {
+      expect(row(id).missingUpstreamLevels, id).toEqual([]);
+    }
+    const material = rows().filter((r) => stake[r.vaultId] >= 0.02);
+    expect(material.filter((r) => r.levels.every((n) => n > 0)).length).toBeGreaterThanOrEqual(62);
+  });
+
+  /* An award says the buyer buys from the firm, never what or how much. */
+  it('claims no product an award does not state', () => {
+    const awards = ['amat-supplier-awards-2026', 'amat-supplier-awards-2024', 'asm-supplier-day-2026'];
+    const awarded = passEdges().filter((e) => e.sources.some((s) => awards.includes(s)));
+    expect(awarded.length).toBe(33);
+    for (const e of awarded) expect(e.products.join(' '), e.supplier).toMatch(/not stated/);
+  });
+
+  it('merges a second award year into one edge', () => {
+    expect(pair('fujikin-incorporated', AMAT).sources).toEqual(['amat-supplier-awards-2026', 'amat-supplier-awards-2024']);
+    expect(pair('fujikin-incorporated', AMAT).years).toEqual([2025, 2023]);
+    const plexus = PUBLIC_SUPPLIER_TIERS.edges.filter((e) => e.supplier === 'plexus-corp' && e.customer === 'asm-international-n-v');
+    expect(plexus).toHaveLength(1);
+  });
+
+  it('dates every edge no later than its newest document', () => {
+    const src = PUBLIC_SUPPLIER_TIERS.sources;
+    for (const e of passEdges()) {
+      const latest = Math.max(...e.sources.map((s) => Number(String(src[s].published ?? src[s].retrieved).slice(0, 4))));
+      expect(Math.max(...e.years), `${e.supplier} -> ${e.customer}`).toBeLessThanOrEqual(latest);
+    }
+  });
+
+  it('cites a fetched primary document with a quote for every source', () => {
+    for (const id of PASS) {
+      const s = PUBLIC_SUPPLIER_TIERS.sources[id];
+      expect(s, id).toBeTruthy();
+      expect(s.seen, id).toBe('fetched');
+      expect(s.retrieved, id).toBe('2026-12-04');
+      expect(s.quote?.length, id).toBeGreaterThan(30);
+      expect(['P1-self', 'P1-buyer', 'P1-supplier'], id).toContain(s.evidence);
+    }
+  });
+
+  /* Read and rejected: Ørsted's release names no offtaker, and the page
+     naming KLA's supplier could not be retrieved. */
+  it('keeps the documents that named no counterparty out of the data', () => {
+    const names = Object.values(PUBLIC_SUPPLIER_TIERS.companies).map((c) => c.name);
+    expect(names.filter((n) => /rsted|Siemens Gamesa/.test(n))).toEqual([]);
+    expect(row('kla').suppliers).toBe(0);
   });
 });

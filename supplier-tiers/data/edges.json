@@ -1,7 +1,7 @@
 {
   "meta": {
     "generated": "2026-12-04",
-    "count": 692
+    "count": 739
   },
   "edges": [
     {
@@ -2903,15 +2903,20 @@
       "supplier": "ichor-holdings-ltd",
       "customer": "applied-materials-inc",
       "products": [
-        "Fluid-delivery and gas-delivery subsystems"
+        "Fluid-delivery and gas-delivery subsystems",
+        "Supplier to Applied Materials (product not stated in the award)"
       ],
       "sources": [
-        "ichr-10k-2025"
+        "ichr-10k-2025",
+        "amat-supplier-awards-2024"
       ],
       "years": [
-        2025
+        2025,
+        2023
       ],
-      "details": []
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
     },
     {
       "supplier": "ultra-clean-holdings-inc",
@@ -10550,6 +10555,761 @@
       ],
       "details": [
         "Lianyungang supply branch; the largest accounts-payable balance at June 30, 2019, for electricity charges."
+      ]
+    },
+    {
+      "supplier": "northland-power-inc",
+      "customer": "taiwan-semiconductor-manufacturing-company-limited",
+      "products": [
+        "Offshore wind power (Hai Long 2A, 2B and 3)"
+      ],
+      "sources": [
+        "northland-tsmc-cppa-2026"
+      ],
+      "years": [
+        2026
+      ],
+      "details": [
+        "A 30-year CPPA signed in April 2026, extending a partnership from 2022. Drawn to Northland as the announcing developer and largest operator; Mitsui and Gentari co-own the project."
+      ]
+    },
+    {
+      "supplier": "applied-energy-systems-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "coredux-france-sas",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "cortec-precision-manufacturing",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "frencken-group-limited",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "fujikin-incorporated",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026",
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2025,
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long.",
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "gltechno-holdings-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "jabil-incorporated",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "kawasaki-heavy-industries-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "kyocera-corporation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "rockwell-automation-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "singapore-aerospace-manufacturing-pte-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "system-microsoft",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2025. An award documents that Applied buys from the firm, not what, how much, or for how long. The release does not say what Microsoft supplies."
+      ]
+    },
+    {
+      "supplier": "daihen-corporation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "edis-anlagenbau-gmbh",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "etla-limited",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "indicon-llc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "mirapro-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "moog-gat-gmbh",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "paradigm-manufacturing-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "smc-corporation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "snt-motiv-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "tocalo-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "unisem-co-ltd",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "fox-automation-technology-inc",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "brooks-automation",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "foxsemicon-integrated-technology",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Supplier to Applied Materials (product not stated in the award)"
+      ],
+      "sources": [
+        "amat-supplier-awards-2024"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named in Applied's Supplier Excellence Awards for 2023. An award documents that Applied buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "apex-clean-energy",
+      "customer": "applied-materials-inc",
+      "products": [
+        "Wind power (White Mesa Wind, Texas)"
+      ],
+      "sources": [
+        "amat-apex-white-mesa-2020"
+      ],
+      "years": [
+        2020
+      ],
+      "details": [
+        "A PPA for 10% of a 500 MW project that Apex was developing when Applied signed. The document names Apex as developer, not as the contract counterparty, so the edge is company-level."
+      ]
+    },
+    {
+      "supplier": "plexus-corp",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: Overall, and the PRISM Circularity award. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "mico-ceramics-co-ltd",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: Partnership. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "vat-group-ag",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: NPI Enabler. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "ares-green-technology-corporation",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Supplier Excellence: Spares. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "ceva-logistics",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "PRISM Climate award, to its Singapore unit. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "pfeiffer-vacuum",
+      "customer": "asm-international-n-v",
+      "products": [
+        "Supplier to ASM (product not stated in the award)"
+      ],
+      "sources": [
+        "asm-supplier-day-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "PRISM Social Impact award, as Pfeiffer Vacuum+Fab Solutions. An award documents that ASM buys from the firm, not what, how much, or for how long."
+      ]
+    },
+    {
+      "supplier": "plansee-group",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Refractory-metal components and assemblies"
+      ],
+      "sources": [
+        "plansee-asml-award-2022"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Supplier-announced award; Plansee says it assembles entire components for ASML in its own clean room. No volume stated."
+      ]
+    },
+    {
+      "supplier": "aalberts-nv",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Mechatronic modules (product not stated in the award)"
+      ],
+      "sources": [
+        "aalberts-asml-award-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Supplier-announced award to Aalberts' advanced mechatronics business; the part supplied is not named."
+      ]
+    },
+    {
+      "supplier": "vdl-enabling-technologies-group",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "DUV lithography modules, including the RH DUV V-frame"
+      ],
+      "sources": [
+        "vdl-asml-awards-2021"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "Supplier-announced award naming the module; VDL ETG says it has made \"various modules for ASML for years\"."
+      ]
+    },
+    {
+      "supplier": "vdl-tbp-electronics",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Electronics manufacturing (product not stated in the award)"
+      ],
+      "sources": [
+        "vdl-asml-awards-2021"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "Supplier-announced award for collaboration; the product is not named."
+      ]
+    },
+    {
+      "supplier": "rwe-ag",
+      "customer": "asml-holding-n-v",
+      "products": [
+        "Renewable electricity for ASML's Dutch facilities"
+      ],
+      "sources": [
+        "rwe-asml-ppa-2026"
+      ],
+      "years": [
+        2026
+      ],
+      "details": [
+        "A PPA in place since 2021, expanded in April 2026 to 130 MW of capacity and extended to 2038."
+      ]
+    },
+    {
+      "supplier": "vestas-wind-systems-as",
+      "customer": "rwe-ag",
+      "products": [
+        "Offshore wind turbines (Vanguard East and West, UK)"
+      ],
+      "sources": [
+        "rwe-vestas-vanguard-east-2026"
+      ],
+      "years": [
+        2026
+      ],
+      "details": [
+        "An order, with commissioning expected in 2030. Vanguard is not among the wind farms supplying ASML, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "statkraft-as",
+      "customer": "zeiss-semiconductor-manufacturing-technology-carl-zeiss-smt-gmbh",
+      "products": [
+        "Wind and solar power for German ZEISS sites"
+      ],
+      "sources": [
+        "statkraft-zeiss-ppa-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "An 11-year, 800 GWh contract with supply from 2021. Signed with the ZEISS group for its German sites; the document does not single out Carl Zeiss SMT, so the edge is group-level."
+      ]
+    },
+    {
+      "supplier": "consumers-energy-company",
+      "customer": "hemlock-semiconductor",
+      "products": [
+        "Electricity for polysilicon production (Hemlock, Michigan)"
+      ],
+      "sources": [
+        "hsc-consumers-energy-2022"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Hemlock calls itself Consumers Energy's largest customer. Polysilicon refining is electricity-intensive, so this is one of the more material energy edges here."
+      ]
+    },
+    {
+      "supplier": "guangdong-energy-group",
+      "customer": "system-linde",
+      "products": [
+        "Solar power for Linde's operations in China"
+      ],
+      "sources": [
+        "linde-china-ppa-2024"
+      ],
+      "years": [
+        2024
+      ],
+      "details": [
+        "One of two 25-year agreements totalling 320 GWh a year, supply from Q1 2024. Linde's Chinese plants are not the ones serving TSMC in Taiwan, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "china-three-gorges-corporation",
+      "customer": "system-linde",
+      "products": [
+        "Solar power for Linde's operations in China"
+      ],
+      "sources": [
+        "linde-china-ppa-2024"
+      ],
+      "years": [
+        2024
+      ],
+      "details": [
+        "One of two 25-year agreements totalling 320 GWh a year, supply from Q1 2024. Linde's Chinese plants are not the ones serving TSMC in Taiwan, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "macquarie-green-investment-group",
+      "customer": "system-airproducts",
+      "products": [
+        "Wind power, virtual PPA (Ścieki wind farm, Poland)"
+      ],
+      "sources": [
+        "air-products-poland-vppa-2021"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "A long-term virtual PPA with a wind farm GIG owns. Virtual means financial settlement and certificates, not electricity delivered to a plant, and Poland is not where Air Products serves TSMC."
+      ]
+    },
+    {
+      "supplier": "recurrent-energy",
+      "customer": "merck",
+      "products": [
+        "Solar power, virtual PPA (Liberty Solar, Texas)"
+      ],
+      "sources": [
+        "recurrent-emd-liberty-solar-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "A 40 MW share of a virtual PPA, signed by Merck's US and Canadian electronics business; group-level, and financial rather than physical delivery."
+      ]
+    },
+    {
+      "supplier": "almonty-industries-inc",
+      "customer": "plansee-group",
+      "products": [
+        "Tungsten concentrate (Sangdong mine offtake)"
+      ],
+      "sources": [
+        "almonty-aif-2025-plansee"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "A contracted offtake, signed in 2020, for a mine not yet in commercial production at filing. Plansee's tungsten is not tied in the documents to the parts it makes for ASML, so the path is company-level."
       ]
     }
   ]

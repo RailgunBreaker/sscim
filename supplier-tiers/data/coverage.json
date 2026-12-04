@@ -4,11 +4,11 @@
     "tracked": 109,
     "level1": 109,
     "level2": 100,
-    "level3": 95,
+    "level3": 97,
     "upstream": [
-      73,
-      65,
-      59
+      75,
+      68,
+      64
     ],
     "downstream": [
       91,
@@ -77,11 +77,11 @@
       "id": "system-airproducts",
       "vaultId": "airproducts",
       "name": "Air Products",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 2,
       "documented": true,
       "levels": [
-        0,
+        1,
         0,
         0
       ],
@@ -91,7 +91,10 @@
         71
       ],
       "upstreamPaths": [
-        null,
+        [
+          "system-airproducts",
+          "macquarie-green-investment-group"
+        ],
         null,
         null
       ],
@@ -113,7 +116,6 @@
         ]
       ],
       "missingUpstreamLevels": [
-        1,
         2,
         3
       ],
@@ -129,7 +131,7 @@
       "levels": [
         2,
         13,
-        89
+        90
       ],
       "downstreamLevels": [
         1,
@@ -177,7 +179,7 @@
       "levels": [
         3,
         13,
-        88
+        89
       ],
       "downstreamLevels": [
         4,
@@ -230,13 +232,13 @@
       "documented": true,
       "levels": [
         7,
-        83,
-        45
+        84,
+        85
       ],
       "downstreamLevels": [
         18,
-        8,
-        41
+        9,
+        43
       ],
       "upstreamPaths": [
         [
@@ -378,8 +380,8 @@
       "documented": true,
       "levels": [
         1,
-        72,
-        33
+        73,
+        73
       ],
       "downstreamLevels": [
         1,
@@ -480,8 +482,8 @@
       "documented": true,
       "levels": [
         187,
-        140,
-        49
+        141,
+        86
       ],
       "downstreamLevels": [
         0,
@@ -521,13 +523,13 @@
       "id": "applied-materials-inc",
       "vaultId": "amat",
       "name": "Applied Materials",
-      "suppliers": 3,
+      "suppliers": 30,
       "customers": 4,
       "documented": true,
       "levels": [
-        3,
-        0,
-        0
+        30,
+        2,
+        13
       ],
       "downstreamLevels": [
         4,
@@ -539,8 +541,17 @@
           "applied-materials-inc",
           "advanced-energy-industries"
         ],
-        null,
-        null
+        [
+          "applied-materials-inc",
+          "system-microsoft",
+          "system-amd"
+        ],
+        [
+          "applied-materials-inc",
+          "system-microsoft",
+          "system-amd",
+          "samsung-electronics-company-limited"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -559,10 +570,7 @@
           "semtech-corporation"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -580,7 +588,7 @@
       "downstreamLevels": [
         4,
         55,
-        10
+        11
       ],
       "upstreamPaths": [
         [
@@ -628,8 +636,8 @@
       "documented": true,
       "levels": [
         11,
-        81,
-        21
+        82,
+        60
       ],
       "downstreamLevels": [
         4,
@@ -649,8 +657,8 @@
         [
           "advanced-semiconductor-engineering-technology-holding-co-ltd",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "asm-international-n-v",
-          "benchmark-electronics"
+          "applied-materials-inc",
+          "applied-energy-systems-inc"
         ]
       ],
       "downstreamPaths": [
@@ -677,11 +685,11 @@
       "id": "asm-international-n-v",
       "vaultId": "asmi",
       "name": "ASM International",
-      "suppliers": 4,
+      "suppliers": 10,
       "customers": 2,
       "documented": true,
       "levels": [
-        4,
+        10,
         2,
         70
       ],
@@ -731,13 +739,13 @@
       "id": "asml-holding-n-v",
       "vaultId": "asml",
       "name": "ASML",
-      "suppliers": 5,
+      "suppliers": 10,
       "customers": 4,
       "documented": true,
       "levels": [
-        5,
-        0,
-        0
+        10,
+        3,
+        2
       ],
       "downstreamLevels": [
         4,
@@ -749,8 +757,17 @@
           "asml-holding-n-v",
           "ichor-holdings-ltd"
         ],
-        null,
-        null
+        [
+          "asml-holding-n-v",
+          "zeiss-semiconductor-manufacturing-technology-carl-zeiss-smt-gmbh",
+          "statkraft-as"
+        ],
+        [
+          "asml-holding-n-v",
+          "zeiss-semiconductor-manufacturing-technology-carl-zeiss-smt-gmbh",
+          "statkraft-as",
+          "andritz-ag"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -769,10 +786,7 @@
           "semtech-corporation"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -865,7 +879,7 @@
       "levels": [
         5,
         22,
-        73
+        75
       ],
       "downstreamLevels": [
         1,
@@ -912,8 +926,8 @@
       "documented": true,
       "levels": [
         7,
-        78,
-        41
+        79,
+        80
       ],
       "downstreamLevels": [
         2,
@@ -967,7 +981,7 @@
       "levels": [
         1,
         7,
-        82
+        83
       ],
       "downstreamLevels": [
         2,
@@ -1106,8 +1120,8 @@
       "documented": true,
       "levels": [
         1,
-        3,
-        0
+        30,
+        2
       ],
       "downstreamLevels": [
         0,
@@ -1124,16 +1138,19 @@
           "applied-materials-inc",
           "advanced-energy-industries"
         ],
-        null
+        [
+          "system-leti",
+          "applied-materials-inc",
+          "system-microsoft",
+          "system-amd"
+        ]
       ],
       "downstreamPaths": [
         null,
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         1,
         2,
@@ -1371,12 +1388,12 @@
       "levels": [
         2,
         8,
-        86
+        87
       ],
       "downstreamLevels": [
         3,
         30,
-        8
+        9
       ],
       "upstreamPaths": [
         [
@@ -1425,12 +1442,12 @@
       "levels": [
         1,
         9,
-        2
+        3
       ],
       "downstreamLevels": [
         3,
         22,
-        9
+        10
       ],
       "upstreamPaths": [
         [
@@ -1527,7 +1544,7 @@
       "levels": [
         2,
         13,
-        89
+        90
       ],
       "downstreamLevels": [
         1,
@@ -1669,7 +1686,7 @@
       "levels": [
         5,
         79,
-        93
+        130
       ],
       "downstreamLevels": [
         0,
@@ -1715,7 +1732,7 @@
       "levels": [
         3,
         10,
-        2
+        3
       ],
       "downstreamLevels": [
         0,
@@ -1766,7 +1783,7 @@
       "downstreamLevels": [
         3,
         41,
-        10
+        11
       ],
       "upstreamPaths": [
         null,
@@ -1846,8 +1863,8 @@
       "documented": true,
       "levels": [
         1,
-        5,
-        0
+        10,
+        3
       ],
       "downstreamLevels": [
         1,
@@ -1864,7 +1881,12 @@
           "asml-holding-n-v",
           "ichor-holdings-ltd"
         ],
-        null
+        [
+          "system-imec",
+          "asml-holding-n-v",
+          "zeiss-semiconductor-manufacturing-technology-carl-zeiss-smt-gmbh",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -1883,9 +1905,7 @@
           "apple-inc"
         ]
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -1943,8 +1963,8 @@
       "documented": true,
       "levels": [
         1,
-        72,
-        33
+        73,
+        73
       ],
       "downstreamLevels": [
         3,
@@ -1997,8 +2017,8 @@
       "documented": true,
       "levels": [
         66,
-        80,
-        18
+        117,
+        24
       ],
       "downstreamLevels": [
         5,
@@ -2017,9 +2037,9 @@
         ],
         [
           "intel-corporation",
-          "asm-international-n-v",
-          "celestica-inc",
-          "broadcom-limited"
+          "applied-materials-inc",
+          "system-microsoft",
+          "system-nvidia"
         ]
       ],
       "downstreamPaths": [
@@ -2146,7 +2166,7 @@
       "levels": [
         1,
         6,
-        90
+        91
       ],
       "downstreamLevels": [
         1,
@@ -2291,7 +2311,7 @@
       "downstreamLevels": [
         2,
         21,
-        11
+        12
       ],
       "upstreamPaths": [
         null,
@@ -2380,7 +2400,7 @@
       "levels": [
         2,
         13,
-        89
+        90
       ],
       "downstreamLevels": [
         0,
@@ -2420,11 +2440,11 @@
       "id": "system-linde",
       "vaultId": "linde",
       "name": "Linde",
-      "suppliers": 0,
+      "suppliers": 2,
       "customers": 2,
       "documented": true,
       "levels": [
-        0,
+        2,
         0,
         0
       ],
@@ -2434,7 +2454,10 @@
         71
       ],
       "upstreamPaths": [
-        null,
+        [
+          "system-linde",
+          "guangdong-energy-group"
+        ],
         null,
         null
       ],
@@ -2456,7 +2479,6 @@
         ]
       ],
       "missingUpstreamLevels": [
-        1,
         2,
         3
       ],
@@ -2511,8 +2533,8 @@
       "documented": true,
       "levels": [
         2,
-        74,
-        41
+        75,
+        81
       ],
       "downstreamLevels": [
         1,
@@ -2565,8 +2587,8 @@
       "documented": true,
       "levels": [
         4,
-        79,
-        35
+        80,
+        75
       ],
       "downstreamLevels": [
         1,
@@ -2614,7 +2636,7 @@
       "levels": [
         1,
         9,
-        87
+        88
       ],
       "downstreamLevels": [
         0,
@@ -2708,12 +2730,12 @@
       "levels": [
         7,
         38,
-        76
+        77
       ],
       "downstreamLevels": [
         3,
         33,
-        9
+        10
       ],
       "upstreamPaths": [
         [
@@ -2757,16 +2779,16 @@
       "vaultId": "microsoft",
       "name": "Microsoft (Azure)",
       "suppliers": 2,
-      "customers": 1,
+      "customers": 2,
       "documented": true,
       "levels": [
         2,
         13,
-        89
+        90
       ],
       "downstreamLevels": [
-        1,
-        3,
+        2,
+        5,
         44
       ],
       "upstreamPaths": [
@@ -2909,8 +2931,8 @@
       "documented": true,
       "levels": [
         10,
-        11,
-        4
+        38,
+        6
       ],
       "downstreamLevels": [
         1,
@@ -2929,9 +2951,9 @@
         ],
         [
           "system-nexchip",
-          "system-siltronic",
-          "wacker-chemie-ag",
-          "statkraft-as"
+          "applied-materials-inc",
+          "system-microsoft",
+          "system-amd"
         ]
       ],
       "downstreamPaths": [
@@ -3049,7 +3071,7 @@
       "documented": true,
       "levels": [
         9,
-        2,
+        3,
         1
       ],
       "downstreamLevels": [
@@ -3103,13 +3125,13 @@
       "documented": true,
       "levels": [
         9,
-        87,
-        62
+        88,
+        101
       ],
       "downstreamLevels": [
         30,
-        9,
-        14
+        10,
+        16
       ],
       "upstreamPaths": [
         [
@@ -3157,8 +3179,8 @@
       "documented": true,
       "levels": [
         3,
-        72,
-        33
+        73,
+        73
       ],
       "downstreamLevels": [
         10,
@@ -3345,8 +3367,8 @@
       "documented": true,
       "levels": [
         8,
-        87,
-        61
+        88,
+        99
       ],
       "downstreamLevels": [
         4,
@@ -3400,7 +3422,7 @@
       "levels": [
         2,
         9,
-        86
+        87
       ],
       "downstreamLevels": [
         1,
@@ -3447,8 +3469,8 @@
       "documented": true,
       "levels": [
         2,
-        5,
-        0
+        10,
+        3
       ],
       "downstreamLevels": [
         0,
@@ -3465,16 +3487,19 @@
           "asml-holding-n-v",
           "ichor-holdings-ltd"
         ],
-        null
+        [
+          "system-rapidus",
+          "asml-holding-n-v",
+          "zeiss-semiconductor-manufacturing-technology-carl-zeiss-smt-gmbh",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         null,
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         1,
         2,
@@ -3490,13 +3515,13 @@
       "documented": true,
       "levels": [
         10,
-        73,
-        36
+        74,
+        76
       ],
       "downstreamLevels": [
         27,
         4,
-        38
+        39
       ],
       "upstreamPaths": [
         [
@@ -3590,13 +3615,13 @@
       "documented": true,
       "levels": [
         13,
-        18,
-        83
+        21,
+        84
       ],
       "downstreamLevels": [
         4,
         40,
-        9
+        10
       ],
       "upstreamPaths": [
         [
@@ -3783,7 +3808,7 @@
       "levels": [
         1,
         7,
-        82
+        83
       ],
       "downstreamLevels": [
         1,
@@ -3891,12 +3916,12 @@
       "levels": [
         4,
         6,
-        89
+        90
       ],
       "downstreamLevels": [
         2,
         30,
-        8
+        9
       ],
       "upstreamPaths": [
         [
@@ -4037,7 +4062,7 @@
       "levels": [
         1,
         9,
-        2
+        3
       ],
       "downstreamLevels": [
         3,
@@ -4136,7 +4161,7 @@
       "downstreamLevels": [
         6,
         37,
-        52
+        53
       ],
       "upstreamPaths": [
         null,
@@ -4177,7 +4202,7 @@
       "levels": [
         5,
         9,
-        2
+        3
       ],
       "downstreamLevels": [
         11,
@@ -4230,7 +4255,7 @@
       "documented": true,
       "levels": [
         1,
-        0,
+        1,
         0
       ],
       "downstreamLevels": [
@@ -4243,7 +4268,11 @@
           "sumco-corporation",
           "hemlock-semiconductor"
         ],
-        null,
+        [
+          "sumco-corporation",
+          "hemlock-semiconductor",
+          "consumers-energy-company"
+        ],
         null
       ],
       "downstreamPaths": [
@@ -4264,7 +4293,6 @@
         ]
       ],
       "missingUpstreamLevels": [
-        2,
         3
       ],
       "missingDownstreamLevels": []
@@ -4319,7 +4347,7 @@
       "levels": [
         3,
         75,
-        92
+        129
       ],
       "downstreamLevels": [
         0,
@@ -4365,7 +4393,7 @@
       "levels": [
         2,
         8,
-        88
+        89
       ],
       "downstreamLevels": [
         3,
@@ -4465,7 +4493,7 @@
       "levels": [
         2,
         14,
-        89
+        90
       ],
       "downstreamLevels": [
         0,
@@ -4651,7 +4679,7 @@
       "levels": [
         3,
         78,
-        78
+        116
       ],
       "downstreamLevels": [
         1,
@@ -4699,7 +4727,7 @@
       "levels": [
         3,
         15,
-        80
+        81
       ],
       "downstreamLevels": [
         0,
@@ -4739,18 +4767,18 @@
       "id": "taiwan-semiconductor-manufacturing-company-limited",
       "vaultId": "tsmc",
       "name": "TSMC",
-      "suppliers": 72,
+      "suppliers": 73,
       "customers": 16,
       "documented": true,
       "levels": [
-        72,
-        33,
-        17
+        73,
+        73,
+        19
       ],
       "downstreamLevels": [
         16,
         72,
-        7
+        8
       ],
       "upstreamPaths": [
         [
@@ -4799,12 +4827,12 @@
       "levels": [
         8,
         12,
-        6
+        12
       ],
       "downstreamLevels": [
         7,
         22,
-        9
+        10
       ],
       "upstreamPaths": [
         [
@@ -4818,9 +4846,9 @@
         ],
         [
           "united-microelectronics-corporation",
-          "system-imec",
-          "asml-holding-n-v",
-          "ichor-holdings-ltd"
+          "sumco-corporation",
+          "hemlock-semiconductor",
+          "consumers-energy-company"
         ]
       ],
       "downstreamPaths": [
@@ -4990,8 +5018,8 @@
       "documented": true,
       "levels": [
         1,
-        72,
-        33
+        73,
+        73
       ],
       "downstreamLevels": [
         2,
@@ -5045,7 +5073,7 @@
       "levels": [
         1,
         8,
-        87
+        88
       ],
       "downstreamLevels": [
         0,
@@ -5139,12 +5167,12 @@
       "levels": [
         2,
         8,
-        86
+        87
       ],
       "downstreamLevels": [
         2,
         29,
-        8
+        9
       ],
       "upstreamPaths": [
         [
@@ -5193,7 +5221,7 @@
       "levels": [
         2,
         11,
-        92
+        93
       ],
       "downstreamLevels": [
         0,
@@ -5239,7 +5267,7 @@
       "levels": [
         2,
         10,
-        2
+        3
       ],
       "downstreamLevels": [
         0,

@@ -11,24 +11,24 @@ graph is separate from the propagation model defined in
 | Record | Current count |
 | --- | ---: |
 | System companies eligible for tracking and centring | 109 |
-| Companies with profiles in the public registry | 488 |
-| Documented relationships | 692 |
-| Public source documents | 168 |
+| Companies with profiles in the public registry | 528 |
+| Documented relationships | 739 |
+| Public source documents | 184 |
 | System companies with a documented connection | 109 |
 | System companies reaching level 2 in either direction | 100 |
-| System companies reaching level 3 in either direction | 95 |
+| System companies reaching level 3 in either direction | 97 |
 | System companies with no documented connection | 0 |
 
 All 109 tracked companies now have at least one sourced connection. **This is
 not complete three-level coverage**: 9 still lack level 2 in either direction,
-and 14 lack level 3. The additional registry companies provide context and
+and 12 lack level 3. The additional registry companies provide context and
 profiles; they do not acquire tracking controls or modeled scores.
 
 | Direction | Level 1 | Level 2 | Level 3 |
 | --- | ---: | ---: | ---: |
-| Upstream suppliers | 73 | 65 | 59 |
+| Upstream suppliers | 75 | 68 | 64 |
 | Downstream customers | 91 | 70 | 68 |
-| At least one direction | 109 | 100 | 95 |
+| At least one direction | 109 | 100 | 97 |
 
 Each count is the number of tracked companies with at least one firm at that
 exact shortest distance. A company can appear in both directional rows; those
@@ -65,12 +65,12 @@ standard public-company profile; unresearched ownership remains unknown.
 
 Remaining third-level gaps (in both directions):
 
-AMEC, AT&S, Biren, Cambricon, CEA-Leti, CXMT, Empyrean, IBM Research, Luxshare, NAURA, onsemi, Rapidus, Sony Semiconductor, Sumitomo Chemical.
+AMEC, AT&S, Biren, Cambricon, CXMT, Empyrean, IBM Research, Luxshare, NAURA, onsemi, Sony Semiconductor, Sumitomo Chemical.
 
 The upstream gaps among material producers are listed under the
-[December 4 Chinese and Taiwanese filings](#chinese-and-taiwanese-filings-2026-12-04),
-which followed the [upstream depth pass](#upstream-depth-pass-2026-12-04)
-the same day.
+[December 4 TSMC pass](#tsmc-three-supplier-levels-2026-12-04). It was the
+third pass that day, after the [upstream depth pass](#upstream-depth-pass-2026-12-04)
+and the [Chinese and Taiwanese filings](#chinese-and-taiwanese-filings-2026-12-04).
 
 ## Explore the chain
 
@@ -148,6 +148,7 @@ Chaining disclosures from different years does not establish simultaneous trade.
 | `supplier-tiers/expand-renesas.mjs` | One company in both directions: the Renesas pass, ten of whose fourteen edges are downstream |
 | `supplier-tiers/expand-upstream.mjs` | December 4 upstream depth pass: suppliers behind the suppliers where chains stopped, including electricity under the `energy` layer |
 | `supplier-tiers/expand-asia-filings.mjs` | December 4 Chinese and Taiwanese filings: suppliers named in STAR Market prospectuses and MOPS annual reports, with the documents read and rejected |
+| `supplier-tiers/expand-tsmc.mjs` | December 4 TSMC pass: TSMC's first three supplier levels, from power contracts, equipment makers' supplier awards and their suppliers' filings |
 | `supplier-tiers/coverage.mjs` | Shared directional coverage and example-path calculation |
 | `supplier-tiers/data/{companies,edges,sources,coverage}.json` | Generated research outputs and all-company coverage ledger |
 | `app/src/data/publicSupplierTiers.json` | Generated application dataset |
@@ -676,6 +677,156 @@ Two kinds of document are the next places to look:
 - **Korean business reports on DART**, for SK Siltron, Samsung
   Electro-Mechanics and Simmtech. These have a raw-material section that
   can name suppliers.
+
+## TSMC: three supplier levels, 2026-12-04
+
+Before this pass, 72 firms supplied TSMC directly, but only 33 sat one
+level further up. Most of TSMC's direct suppliers had no documented
+supplier of their own. TSMC's own filings cannot fill that gap. Its 20-F
+and its MOPS annual report code every supplier, and the 20-F refers only
+to "our electricity supplier". So every edge in this pass comes from a
+document the other party published:
+
+- **Level 1.** A power seller announcing its contract with TSMC.
+- **Level 2.** Applied Materials and ASM naming their suppliers in award
+  lists; ASML's suppliers announcing awards from ASML; and the power
+  contracts behind ASML, Applied, Linde, Air Products and Merck.
+- **Level 3.** The contracts behind those suppliers: a tungsten offtake, a
+  utility, two power contracts and a turbine order.
+
+The pass added 16 documents, 40 firms and 47 supplier-customer pairs. It
+also added a second document to two pairs: Ichor → Applied Materials,
+which already existed, and Fujikin → Applied Materials, which the pass
+created. Every document was fetched and read on 2026-12-04, and each
+source carries a verbatim quote. Where the publisher's site refuses
+scripted requests, as Applied Materials' and GlobeNewswire's do, the
+quote comes from a verbatim reprint, and the source names the reprint.
+
+| TSMC's upstream, by shortest distance | Level 1 | Level 2 | Level 3 |
+| --- | ---: | ---: | ---: |
+| Before | 72 | 33 | 17 |
+| After | 73 | 73 | 19 |
+
+| Material producers (102) | Upstream L1 | L2 | L3 | All three |
+| --- | ---: | ---: | ---: | ---: |
+| Before | 69 | 63 | 58 | 58 |
+| After | 71 | 66 | 62 | 62 |
+
+| Gained a third level | Shortest path to it |
+| --- | --- |
+| ASML | ZEISS ← Statkraft ← ANDRITZ; RWE ← Vestas ← ZF |
+| Applied Materials | Microsoft ← AMD ← Samsung |
+| imec | ASML ← ZEISS ← Statkraft |
+| CEA-Leti | Applied Materials ← Microsoft ← AMD |
+
+Rapidus, a tracked company below the 2% threshold, gains its third level
+the same way as imec.
+
+- **Northland Power → TSMC.** Northland's April 2026 release announces a
+  30-year contract under which TSMC takes power from the Hai Long offshore
+  wind project. It extends a partnership from 2022. Hai Long is co-owned
+  with Mitsui and Gentari. The edge is drawn to Northland, the developer
+  that announced it.
+- **Applied Materials' award winners.** Applied's February 2026 release
+  names 12 Supplier Excellence winners, and its February 2024 release
+  names 16. Together they name 27 firms, Fujikin in both years. Most were
+  new to the registry: Fujikin, Frencken, DAIHEN, SMC, TOCALO, UNISEM,
+  Kawasaki Heavy Industries and others. Jabil, Kyocera, Foxsemicon, Ichor
+  and Microsoft were already there. An award says Applied buys from the
+  firm. It does not say what, so each of these edges says "product not
+  stated". Three winners (ETLA, Indicon and Fox Automation Technology)
+  carry no country, because the release gives none.
+- **ASM's 2026 Supplier Day.** ASM names seven awards to six firms:
+  Plexus (twice), MiCo Ceramics, VAT Group, Ares Green Technology, CEVA
+  Logistics and Pfeiffer Vacuum.
+- **ASML's suppliers, in their own words.** Plansee (2022), Aalberts
+  (2023), and VDL ETG and VDL TBP Electronics (2021) each announced an
+  ASML supplier award. VDL ETG names the module it makes, the RH DUV
+  V-frame.
+- **Power behind the level-1 suppliers.**
+  - RWE's April 2026 release expands its 2021 contract with ASML to
+    130 MW, running to 2038.
+  - Applied's 2020 release commits it to 10% of the White Mesa wind
+    project in Texas, which Apex Clean Energy was developing.
+  - Linde's 2024 release names Guangdong Energy and China Three Gorges
+    for its power in China.
+  - Air Products' 2021 release names the Polish wind farm owned by
+    Macquarie's Green Investment Group.
+  - Recurrent Energy's 2023 release names Merck's US electronics business
+    as the anchor buyer of a Texas solar project.
+
+  The Air Products and Merck contracts are virtual: they settle
+  financially and carry the certificates, but no electricity is delivered
+  to a plant. Their details say so.
+- **Level 3.**
+  - **Almonty → Plansee.** Almonty's 2025 annual information form, filed
+    with its 40-F, records a 2020 supply agreement with Plansee and
+    Plansee's subsidiary Global Tungsten & Powders. It covers the tungsten
+    concentrate of the Sangdong mine. The form says Sangdong had not yet
+    reached commercial production, so the edge is a contracted offtake.
+  - **Vestas → RWE.** RWE's March 2026 release orders 92 Vestas turbines
+    for Vanguard East, with commissioning expected in 2030.
+  - **Statkraft → ZEISS.** Statkraft's 2023 release covers 800 GWh over
+    eleven years for ZEISS's German sites. It does not single out Carl
+    Zeiss SMT, so the edge is group-level.
+  - **Consumers Energy → Hemlock.** Hemlock's 2022 page calls itself
+    "the largest customer of Consumers Energy".
+
+Most of these level-3 paths are company-level. The documents do not tie
+Almonty's tungsten to the parts Plansee makes for ASML. Vanguard is not
+among the wind farms that supply ASML, and Linde's Chinese plants are
+not the ones that serve TSMC. Each edge's detail states this.
+
+Microsoft as a supplier of Applied Materials adds no new firm at TSMC's
+third level. AMD and NVIDIA, Microsoft's documented suppliers, were
+already at TSMC's level 2 as suppliers of Cadence and Pegatron. The loop
+is in the documents: Applied names Microsoft without saying what it
+supplies. It does not mean TSMC's production depends on its customers.
+
+### Read and rejected
+
+- **Ørsted.** Its February 2025 release on Greater Changhua 2b and 4
+  names the 66 Siemens Gamesa turbines. It does not name the buyer, only
+  "a corporate customer". The July 2020 announcement that named TSMC
+  could not be retrieved, and press coverage of it is secondary. Ørsted
+  stays out until a primary document naming TSMC has been read.
+- **Northland's Hai Long releases** do not name the turbine supplier.
+- **ASML's own 2026 award list** exists only as a LinkedIn repost.
+- **Applied's 2025 award release.** The copy retrieved held no release
+  text.
+- **Plexus's page on its KLA award** returned 404, so KLA still has no
+  documented supplier.
+- **Linde's July 2026 release** on six power contracts in Spain, Greece,
+  South Africa and India names no counterparty.
+- **Merck's 2025 Korean power contract.** The reprint returned nothing.
+
+### What is still missing
+
+Among the 102 material producers:
+
+- **31 have no documented supplier.**
+  - Equipment makers: KLA, Tokyo Electron, Kokusai, Canon, Nikon,
+    Hitachi High-Tech, Ebara, Onto and Nova.
+  - Materials makers: Shin-Etsu, SK Siltron, JSR, TOK, Resonac, Sumitomo
+    Chemical, DuPont, Entegris and SK Materials.
+  - Gas: Taiyo Nippon Sanso.
+  - Substrate makers: Ibiden, Unimicron, Shinko, AT&S and Samsung
+    Electro-Mechanics.
+  - OSATs: Amkor, SPIL and KYEC.
+  - Others: IBM Research, Luxshare, onsemi and Sony Semiconductor.
+- **5 stop at the first step:** Air Products and Linde, behind their
+  power sellers; Lam Research; Powertech; and GlobalWafers.
+- **4 stop at the second step:** AMEC, CXMT, NAURA and SUMCO.
+
+Level 3 behind TSMC stays thin. Most of the new level-2 firms publish
+nothing that names their own suppliers: Fujikin, Frencken, VAT, Kyocera,
+Jabil and the rest. The next places to look:
+
+- **Japanese equipment makers' own supplier events.** Tokyo Electron,
+  Kokusai and SCREEN have no published award lists like Applied's.
+- **Korean business reports on DART**, for MiCo Ceramics, UNISEM and SNT
+  Motiv. These have a raw-material section that can name suppliers.
+- **A primary Ørsted or TSMC document** for Greater Changhua 2b and 4.
 
 ## Profile audit: 2026-11-25
 
