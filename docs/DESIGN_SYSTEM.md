@@ -24,6 +24,7 @@ across all six pages, including the December 2026 redesign described in
 | `app/src/ui/tokens.js` | The same values as a JavaScript vocabulary, for components that compose inline styles. |
 | `app/src/ui/primitives.jsx` | The small set of React controls the dashboard repeats. |
 | `app/src/ui/icons.js`, `app/src/ui/Icon.jsx` | One set of 24×24 stroke icons, drawn once and used both by the React pages (`<Icon name>`) and by the static documentation pages (`iconSvg(name)`). |
+| `app/src/ui/brand.js`, `app/src/ui/BrandLogo.jsx` | The logo as geometry, drawn by the React pages (`<BrandLogo>`), the documentation generator (`brandSvg()`) and `npm run brand`, which writes the files in `app/public/`. |
 | `app/src/components/SiteHeader.jsx`, `siteNav.js` | The reading pages' shared header and its four destinations. The documentation generator imports the same list. |
 | `app/src/components/ReadingAids.jsx` | Scroll-spy, the reading-progress bar, *On this page* and *Back to top*, shared by the guide and the changelog. |
 | `app/scripts/build-doc-pages.mjs` | The documentation reader, which imports `ui/css.js` so the static pages and the application cannot drift. |
@@ -78,6 +79,39 @@ eyeballed. Primary, secondary and muted text each clear WCAG AA (4.5:1) on all
 three dark surfaces; the accent clears AA on all three; text on the accent fill
 clears AA; each state colour clears 3:1 on a panel. The suite also refuses the
 specific muted value that once failed, so it cannot return unnoticed.
+
+## The logo
+
+The mark is a silicon wafer: a ring with the orientation notch at the
+bottom. A circuit trace with 45° bends crosses it and turns into an S. The
+trace runs from a supplier node at its top end to the company it reaches
+at its bottom end. Only that second node is coloured, in the accent. The
+wordmark uses the same stroke weight and the same chamfered corners as
+the trace.
+
+It replaced a raster PNG with three problems:
+
+- Its teal and orange nodes were the `green` and `amber` state hues, which
+  break the rule above.
+- Dark surfaces had to invert it with a CSS filter.
+- At favicon size it blurred, and no page had a favicon.
+
+| Rule | Detail |
+| --- | --- |
+| Colour | Everything but the reached node is `currentColor`, so the logo takes the text colour around it in either theme. The reached node is `var(--accent)`, or `C.accent` in the dashboard. No other colour is used. |
+| Sizes | 26px tall in the headers and footer, 22px below 640px. The mark alone is used from 16px up. |
+| Favicon | The mark on a graphite tile (`favicon.svg`, with `favicon.ico` as a fallback), so it shows on light and dark tab strips. The home-screen icon is `apple-touch-icon.png`. |
+| Accessibility | Inside a link that has its own name, the logo is hidden from assistive technology. Where it stands alone, it is an image labelled "SSCIM". |
+
+Every copy comes from `app/src/ui/brand.js`. `npm run brand` rewrites the
+files in `app/public/` from it. It needs a local Edge or Chrome to draw
+the PNG and ICO files, so it is run by hand when the logo changes.
+`app/src/ui/brand.test.js` fails in these cases:
+
+- a committed SVG differs from the geometry in `brand.js`;
+- the inline copy in `404.html` differs from it;
+- a page is missing its icon links;
+- a node touches the wafer ring.
 
 ## Typography
 

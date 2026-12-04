@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Public multi-tier semiconductor supplier graph",
-    "generated": "2026-11-25",
+    "generated": "2026-12-04",
     "focal": [
       "apple-inc",
       "huawei-technologies-co-ltd"
@@ -36,7 +36,8 @@
       "assembly": "Final assembly (ODM/EMS)",
       "brand": "Brand / system owner",
       "construction": "Fab construction and facilities",
-      "services": "IT and business services"
+      "services": "IT and business services",
+      "energy": "Electricity, fuel and power-generation equipment"
     },
     "countries": {
       "us": "United States",
@@ -78,17 +79,17 @@
     "documentedLevels": {
       "tracked": 109,
       "level1": 109,
-      "level2": 92,
-      "level3": 81,
+      "level2": 100,
+      "level3": 95,
       "upstream": [
-        63,
-        48,
-        37
+        73,
+        65,
+        59
       ],
       "downstream": [
-        89,
-        65,
-        62
+        91,
+        70,
+        68
       ],
       "noDocumentedCounterparty": [],
       "note": "Exact shortest-distance coverage, walking each direction separately. Combined coverage means at least one direction reaches that level. Missing paths are research gaps in this dataset, not proof that no supplier exists. Historical, planned and design-enablement links remain qualified by their evidence; paths do not establish simultaneous shipments or a product bill of materials."
@@ -3404,6 +3405,222 @@
       "country": "us",
       "layer": "services",
       "role": "Authorized reseller of end-of-life and obsolete semiconductors."
+    },
+    "taiwan-power-company": {
+      "name": "Taiwan Power Company",
+      "country": "tw",
+      "layer": "energy",
+      "role": "Taiwan's state-owned electric utility; supplies grid electricity to the island's fabs and assembly plants."
+    },
+    "mitsubishi-heavy-industries-ltd": {
+      "name": "Mitsubishi Heavy Industries, Ltd.",
+      "country": "jp",
+      "layer": "energy",
+      "role": "Builds gas turbines and combined-cycle power plants under the Mitsubishi Power brand."
+    },
+    "ctci-corporation": {
+      "name": "CTCI Corporation",
+      "country": "tw",
+      "layer": "construction",
+      "role": "Taiwanese engineering, procurement and construction contractor for power and process plants."
+    },
+    "statkraft-as": {
+      "name": "Statkraft AS",
+      "country": "no",
+      "layer": "energy",
+      "role": "Norway's state-owned power producer, largely hydropower."
+    },
+    "andritz-ag": {
+      "name": "ANDRITZ AG",
+      "country": "at",
+      "layer": "energy",
+      "role": "Industrial technology group; its hydro division builds and refurbishes hydropower turbines."
+    },
+    "vattenfall-ab": {
+      "name": "Vattenfall AB",
+      "country": "se",
+      "layer": "energy",
+      "role": "Swedish state-owned power producer; operator and part-owner of the Hollandse Kust Zuid offshore wind farm."
+    },
+    "vestas-wind-systems-as": {
+      "name": "Vestas Wind Systems A/S",
+      "country": "dk",
+      "layer": "energy",
+      "role": "Wind turbine manufacturer."
+    },
+    "kulicke-and-soffa-industries-inc": {
+      "name": "Kulicke & Soffa Industries, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Wire bonders and other assembly equipment for semiconductor packaging."
+    },
+    "shinkawa-ltd": {
+      "name": "Shinkawa Ltd.",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "Wire bonders and die bonders for semiconductor assembly."
+    },
+    "plexus-corp": {
+      "name": "Plexus Corp.",
+      "country": "us",
+      "layer": "assembly",
+      "role": "Contract manufacturer that builds and tests equipment for industrial and semiconductor-test customers."
+    },
+    "marubeni-corporation": {
+      "name": "Marubeni Corporation",
+      "country": "jp",
+      "layer": "services",
+      "role": "Japanese trading house; named among NSIG's main overseas suppliers."
+    },
+    "state-grid-shanghai-municipal-electric-power-company": {
+      "name": "State Grid Shanghai Municipal Electric Power Company",
+      "country": "cn",
+      "layer": "energy",
+      "role": "Shanghai's grid utility, a State Grid subsidiary."
+    },
+    "state-grid-jiangsu-electric-power-co-ltd": {
+      "name": "State Grid Jiangsu Electric Power Co., Ltd.",
+      "country": "cn",
+      "layer": "energy",
+      "role": "Jiangsu's grid utility, a State Grid subsidiary."
+    },
+    "vantaan-energia-oy": {
+      "name": "Vantaan Energia Oy",
+      "country": "fi",
+      "layer": "energy",
+      "role": "Municipal energy company in Vantaa, Finland; electricity and district heat."
+    },
+    "grinm-semiconductor-materials-co-ltd": {
+      "name": "GRINM Semiconductor Materials Co., Ltd.",
+      "country": "cn",
+      "layer": "wafers",
+      "role": "Chinese silicon wafer and substrate maker (有研半导体材料)."
+    },
+    "zhonghuan-advanced-semiconductor-materials-co-ltd": {
+      "name": "Zhonghuan Advanced Semiconductor Materials Co., Ltd.",
+      "country": "cn",
+      "layer": "wafers",
+      "role": "Chinese silicon wafer maker (中环领先), with its Tianjin affiliate."
+    },
+    "ferrotec-holdings-corporation": {
+      "name": "Ferrotec Holdings Corporation",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "Equipment parts, vacuum seals, quartz and ceramic components and wafer processing, through Ferrotec (USA), ADMAP and its Hangzhou subsidiaries."
+    },
+    "mks-instruments-inc": {
+      "name": "MKS Instruments, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Power, gas-flow, vacuum and measurement subsystems for semiconductor equipment."
+    },
+    "jingjiang-pioneer-semiconductor-technology-co-ltd": {
+      "name": "Jingjiang Pioneer Semiconductor Technology Co., Ltd.",
+      "country": "cn",
+      "layer": "mechanical",
+      "role": "Precision metal parts for etch and deposition equipment (靖江先锋半导体)."
+    },
+    "guanggang-gases": {
+      "name": "Guanggang Gases",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Chinese electronic and industrial gas supplier (广钢气体), with Guangzhou and Hefei operations."
+    },
+    "wah-lee-industrial-corp": {
+      "name": "Wah Lee Industrial Corp.",
+      "country": "tw",
+      "layer": "services",
+      "role": "Taiwanese distributor of photoresists, chemicals and materials, with a Shanghai affiliate."
+    },
+    "sino-american-silicon-products-inc": {
+      "name": "Sino-American Silicon Products Inc.",
+      "country": "tw",
+      "layer": "energy",
+      "role": "GlobalWafers' parent; solar products, solar power plants and green-power matching."
+    },
+    "chang-wah-technology-corp": {
+      "name": "Chang Wah Technology Corp.",
+      "country": "tw",
+      "layer": "substrates_pcb",
+      "role": "Lead frames and packaging materials."
+    },
+    "simmtech-co-ltd": {
+      "name": "Simmtech Co., Ltd.",
+      "country": "kr",
+      "layer": "substrates_pcb",
+      "role": "Package substrates and module PCBs."
+    },
+    "nichiden-seimitsu-kogyo-co-ltd": {
+      "name": "Nichiden Seimitsu Kogyo Co., Ltd.",
+      "country": "jp",
+      "layer": "substrates_pcb",
+      "role": "Lead frames."
+    },
+    "phoenix-pioneer-technology-inc": {
+      "name": "Phoenix Pioneer Technology Inc.",
+      "country": "tw",
+      "layer": "substrates_pcb",
+      "role": "Package substrates."
+    },
+    "leading-interconnect-semiconductor-technology-co-ltd": {
+      "name": "Leading Interconnect Semiconductor Technology Co., Ltd.",
+      "country": "cn",
+      "layer": "substrates_pcb",
+      "role": "Package substrates."
+    },
+    "lintec-corporation": {
+      "name": "LINTEC Corporation",
+      "country": "jp",
+      "layer": "materials",
+      "role": "Adhesive films, including die-attach and dicing tapes."
+    },
+    "nippon-micrometal-corporation": {
+      "name": "Nippon Micrometal Corporation",
+      "country": "jp",
+      "layer": "metals",
+      "role": "Bonding wire."
+    },
+    "tanaka-kikinzoku-kogyo-kk": {
+      "name": "TANAKA Kikinzoku Kogyo K.K.",
+      "country": "jp",
+      "layer": "metals",
+      "role": "Precious-metal products, including gold bonding wire."
+    },
+    "chao-young-corp": {
+      "name": "Chao Young Corp.",
+      "country": "tw",
+      "layer": "materials",
+      "role": "Named supplier of moulding compound to Powertech."
+    },
+    "jiangsu-huahai-chengke-new-materials-co-ltd": {
+      "name": "Jiangsu Huahai Chengke New Materials Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Epoxy moulding compound and packaging adhesives for semiconductor assembly (华海诚科)."
+    },
+    "jiangsu-novoray-new-material-co-ltd": {
+      "name": "Jiangsu Novoray New Material Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Silica and spherical alumina powders for moulding compounds and laminates (联瑞新材)."
+    },
+    "chang-chun-plastics-co-ltd": {
+      "name": "Chang Chun Plastics Co., Ltd.",
+      "country": "tw",
+      "layer": "materials",
+      "role": "Epoxy and phenolic resins; part of the Chang Chun Group."
+    },
+    "xinyi-baoqun-quartz-co-ltd": {
+      "name": "Xinyi Baoqun Quartz Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Fused quartz and glass materials (新沂市宝群石英), with an affiliated quartz processing plant."
+    },
+    "chalco-zhengzhou-research-institute-of-non-ferrous-metals": {
+      "name": "Chalco Zhengzhou Research Institute of Non-ferrous Metals Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Alumina products; a wholly owned subsidiary of Aluminum Corporation of China (中铝郑州)."
     }
   }
 }

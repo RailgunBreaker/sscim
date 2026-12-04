@@ -32,6 +32,8 @@ import { expandSystem } from './expand-system.mjs';
 import { expandFilings } from './expand-filings.mjs';
 import { expandCoverage } from './expand-coverage.mjs';
 import { expandRenesas } from './expand-renesas.mjs';
+import { expandUpstream } from './expand-upstream.mjs';
+import { expandAsiaFilings } from './expand-asia-filings.mjs';
 import { supplierCoverage, coverageSummary } from './coverage.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -340,6 +342,7 @@ const LAYERS = {
   brand: "Brand / system owner",
   construction: "Fab construction and facilities",
   services: "IT and business services",
+  energy: "Electricity, fuel and power-generation equipment",
 };
 
 /* ---------------------------------------------------------------- *
@@ -1150,6 +1153,14 @@ expandCoverage({ meta, sources: SOURCES, companies, edges });
    a pair an earlier pass created (TSMC → Renesas), and merging into an
    existing edge requires that edge to exist. */
 expandRenesas({ meta, sources: SOURCES, companies, edges });
+/* Upstream depth. Runs after every other pass because it adds documents
+   to pairs earlier passes created (Silicon Motion's customers, UMC's
+   wafer suppliers) as well as new pairs behind their dead ends. */
+expandUpstream({ meta, sources: SOURCES, companies, edges });
+/* Chinese and Taiwanese filings. After the upstream pass, because it
+   merges into pairs that pass and earlier ones created (NSIG -> TSMC,
+   GlobalWafers' customers) and relies on Wacker's suppliers existing. */
+expandAsiaFilings({ meta, sources: SOURCES, companies, edges });
 const coverage = supplierCoverage(companies, edges);
 meta.documentedLevels = coverageSummary(coverage);
 

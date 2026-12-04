@@ -16,9 +16,9 @@ together and must agree. `npm run docs:verify` fails if they do not.
 | | |
 | --- | --- |
 | Model version | `sscim-model-v7.1-exposure-robustness` |
-| Dataset as-of | `2026-11-25` |
-| Base chain index | 5.442088 |
-| Assumption envelope (Part B) | [5.199487, 6.071136] over 200 draws |
+| Dataset as-of | `2026-12-04` |
+| Base chain index | 5.414618 |
+| Assumption envelope (Part B) | [5.191364, 6.024295] over 200 draws |
 | Structural Spearman vs base | mean 0.9971, min 0.9930 |
 | Company-criticality Spearman vs base | mean 0.9896, min 0.9569 |
 | Modal top-five companies held in | 71.5% of draws |

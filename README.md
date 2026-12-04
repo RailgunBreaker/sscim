@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="app/public/sscim-logo-dark.svg" />
+  <img src="app/public/sscim-logo.svg" alt="SSCIM" width="240" />
+</picture>
+
 # SSCIM — Semiconductor Supply Chain Intelligence Map
 
 Restored to the September 4 research structure on October 14, 2026, with a
@@ -38,20 +43,20 @@ fitted to nothing.
   anything, walk back and forward, filter by company / country / stage /
   relationship type / strength, and open any connection to see exactly which
   company edge and which stage reach produced it.
-- **Public supplier network** - explore 452 registered firms and 612 cited
+- **Public supplier network** - explore 488 registered firms and 692 cited
   relationships from any of the 109 system companies, inside that company's own
   profile rather than in a workspace of its own. Levels 1-3 measure
   distance from the selected company; each connection points supplier to
   customer and opens its evidence. A persistent legend, level lists and
   shortest citation paths explain the graph. Dragging a node animates its
   neighbours while keeping the node under the pointer, then settles on release.
-- **A profile for every chain company** - all 452 use the standard profile
+- **A profile for every chain company** - all 488 use the standard profile
   format, each at its own `#sel=company:<id>` URL, and each carrying its own
   documented network and its own plants. Tracking and modeled scores remain
   limited to the 109 system companies; outside firms provide context and
   explicitly mark unknown control fields. All 109 now have at least one
-  documented connection; 17 still lack a second level in either direction and
-  28 lack a third.
+  documented connection; 12 still lack a second level in either direction and
+  21 lack a third. Upstream, 49 reach a third supplier level.
   Modeled relationships and public disclosures stay separate. See the
   [public supplier network guide](docs/PUBLIC_SUPPLIER_NETWORK.md).
 - **Geographic view** — every plant on a world map with the modeled links

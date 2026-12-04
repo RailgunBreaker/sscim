@@ -261,6 +261,37 @@ Micron, Samsung and TSMC searches did not yield additional verified in-window
 operating announcements for this pass; HP's scheduled earnings call was not
 treated as a published earnings result.
 
+### Daily source review: 2026-12-04
+
+The December 4 JST review adds six display-only records, each from the
+publisher's own page:
+[NVIDIA's November 30 compliance expansion](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs),
+[the BIS remote-access FAQs of December 1](https://www.bis.gov/media/documents/faq-12.1.2026.pdf),
+[the WSTS Autumn 2026 forecast](https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027),
+[Marvell's third-quarter fiscal 2027 results](https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction),
+[AWS's Trainium3SR announcement](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)
+and [SIA's statement on the permitting bill's passage](https://www.semiconductors.org/sia-applauds-congressional-passage-of-bipartisan-permitting-reform-legislation/).
+The BIS entry clarifies the November 19 rule already recorded; it is a
+separate record rather than an edit of that one. No new calibrated disruption
+assumptions were assigned. The vault now contains 192 events, with ages
+recomputed against December 4.
+
+The window is the default one, November 26 through December 4. From `server/`:
+
+```powershell
+node scripts/apply-news.mjs --as-of 2026-12-04
+```
+
+Because the records are display-only, the chain index moved only through
+decay: 5.442 on November 25 to 5.415 on December 4. Replaying the new vault
+nine days back returns the old figure exactly.
+
+This is a selected-source review as of the run on December 4 JST. Left out:
+Micron's remarks at the UBS conference, which reached this review only through
+press coverage, and TSMC's Arizona Phase 5 groundbreaking, scheduled for
+December 4 local time and so not yet held. SIA's October sales figures had
+not been published.
+
 ## Reviewing candidates
 
 Candidates arrive from the ingest feeds and wait for a human. Either interface works:

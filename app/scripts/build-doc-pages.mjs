@@ -39,6 +39,7 @@ import { labelFor } from '../src/docs/docTags.js';
 import { SITE_SECTIONS, SITE_MAP_FOOTNOTE } from '../src/components/siteMapLinks.js';
 import { BASE_CSS, FOOT_CSS, THEME_BOOTSTRAP } from '../src/ui/css.js';
 import { iconSvg } from '../src/ui/icons.js';
+import { brandSvg } from '../src/ui/brand.js';
 import { NAV } from '../src/components/siteNav.js';
 
 const outDir = path.join(repoDir, 'dist-app');
@@ -331,6 +332,16 @@ const READER_JS = `
 })();
 `;
 
+/* The same three icon links every page's <head> carries (see index.html):
+   the vector favicon, a PNG fallback for browsers that ignore SVG icons,
+   and the home-screen icon. Prefixed, because document pages sit at
+   different depths. */
+const faviconLinks = (root) => [
+  `<link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />`,
+  `<link rel="icon" href="${root}favicon.ico" sizes="32x32" />`,
+  `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png" />`,
+].join('\n');
+
 const shell = ({ title, description, path: docPath, body, root }) => `<!doctype html>
 <html lang="en">
 <head>
@@ -339,6 +350,7 @@ const shell = ({ title, description, path: docPath, body, root }) => `<!doctype 
 <title>${escape(title)} — SSCIM</title>
 <meta name="description" content="${escape(description)}" />
 <link rel="canonical" href="https://sscim.railgunbreaker.icu/${docPath}" />
+${faviconLinks(root)}
 <link rel="stylesheet" href="${root}vendor/katex/katex.min.css" />
 <script>${THEME_BOOTSTRAP}</script>
 <style>${BASE_CSS}${FOOT_CSS}${READER_CSS}</style>
@@ -346,7 +358,7 @@ const shell = ({ title, description, path: docPath, body, root }) => `<!doctype 
 <body>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-head" data-open="false"><div class="shell bar">
-  <a class="brand" href="${root}index.html" aria-label="SSCIM home"><img src="${root}sscim-logo.png" alt="SSCIM" /></a>
+  <a class="brand" href="${root}index.html" aria-label="SSCIM home">${brandSvg({ height: 26 })}</a>
   <nav class="site-nav" id="site-nav" aria-label="Site">
     ${NAV.map((item) => `<a class="nav-link" href="${root}${item.href}"${item.id === 'docs' ? ' aria-current="page"' : ''}>${iconSvg(item.icon, 16)}${escape(item.label)}</a>`).join('\n    ')}
   </nav>
@@ -402,7 +414,7 @@ function siteMap(root) {
   return `<footer class="site-foot"><div class="shell">
   <div class="foot-grid">
     <div class="foot-brand">
-      <img src="${root}sscim-logo.png" alt="SSCIM" width="84" />
+      ${brandSvg({ height: 26, title: 'SSCIM' })}
       <p>Trace how a disruption moves through the semiconductor supply chain — with the arithmetic shown.</p>
       <span class="badge"><span class="dot" aria-hidden="true"></span>Research prototype · not investment advice</span>
     </div>

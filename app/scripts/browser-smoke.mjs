@@ -110,9 +110,10 @@ function isExpectedVaultFailure(text, message, base) {
   // The app's own deliberate notice that it fell back.
   if (/vault API unreachable/i.test(text)) return true;
   // Resource load failures were already tolerated at any origin, and stay
-  // that way: this build legitimately requests third-party favicons, and a
-  // served favicon.ico 404 is same-origin. Narrowing that is a separate
-  // question from this one, and is not smuggled in here.
+  // that way: this build legitimately requests third-party favicons for
+  // company logos. (The site's own favicon.ico is now served, so that
+  // same-origin 404 no longer occurs.) Narrowing the tolerance is a
+  // separate question from this one, and is not smuggled in here.
   if (RESOURCE_FAILURE.test(text)) return true;
   /* A CORS block is tolerated ONLY when the blocked request left this
      server's origin. A same-origin CORS failure would mean the build is
