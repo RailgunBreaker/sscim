@@ -34,6 +34,7 @@ import { expandCoverage } from './expand-coverage.mjs';
 import { expandRenesas } from './expand-renesas.mjs';
 import { expandUpstream } from './expand-upstream.mjs';
 import { expandAsiaFilings } from './expand-asia-filings.mjs';
+import { expandTsmc } from './expand-tsmc.mjs';
 import { supplierCoverage, coverageSummary } from './coverage.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -1161,6 +1162,9 @@ expandUpstream({ meta, sources: SOURCES, companies, edges });
    merges into pairs that pass and earlier ones created (NSIG -> TSMC,
    GlobalWafers' customers) and relies on Wacker's suppliers existing. */
 expandAsiaFilings({ meta, sources: SOURCES, companies, edges });
+/* TSMC's first three levels. Last, because it adds suppliers behind
+   firms earlier passes created (Hemlock, Statkraft, Vestas, Microsoft). */
+expandTsmc({ meta, sources: SOURCES, companies, edges });
 const coverage = supplierCoverage(companies, edges);
 meta.documentedLevels = coverageSummary(coverage);
 
