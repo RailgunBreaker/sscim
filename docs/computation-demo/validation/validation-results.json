@@ -1,7 +1,7 @@
 {
   "modelVersion": "sscim-model-v7.1-exposure-robustness",
-  "datasetAsOf": "2026-11-25",
-  "generatedAt": "2026-11-24T16:59:01.171Z",
+  "datasetAsOf": "2026-12-04",
+  "generatedAt": "2026-12-04T06:28:51.622Z",
   "whatThisEstablishes": [
     "Recoverability of three coefficients under a synthetic, correctly specified data-generating process.",
     "Correctness of the numerical optimization and Wald variance machinery.",
@@ -14,7 +14,7 @@
     "An independent implementation — this script imports the engine primitives it checks."
   ],
   "partC": {
-    "chainIndexBase": 5.442087530330903,
+    "chainIndexBase": 5.414617551266084,
     "deterministic": true,
     "matchedExplicitBaseParameters": true
   },
@@ -52,28 +52,28 @@
       {
         "parameter": "downstreamTransmission",
         "truth": 0.55,
-        "meanEstimate": 0.5498729090639312,
-        "bias": -0.00012709093606888544,
-        "sdEstimate": 0.02806856747944295,
-        "meanSE": 0.02666110388377655,
+        "meanEstimate": 0.5499704037873178,
+        "bias": -0.000029596212682281298,
+        "sdEstimate": 0.028456688700878672,
+        "meanSE": 0.027002467189732617,
         "syntheticCoverage95": 0.9333333333333333
       },
       {
         "parameter": "upstreamTransmission",
         "truth": 0.3,
-        "meanEstimate": 0.3038294153594591,
-        "bias": 0.003829415359459132,
-        "sdEstimate": 0.02106322520721327,
-        "meanSE": 0.02024265013968214,
+        "meanEstimate": 0.3039574442386922,
+        "bias": 0.003957444238692209,
+        "sdEstimate": 0.02113051744692041,
+        "meanSE": 0.02047603732905431,
         "syntheticCoverage95": 0.9666666666666667
       },
       {
         "parameter": "marketHalfLifeDays",
         "truth": 45,
-        "meanEstimate": 44.801777801071715,
-        "bias": -0.19822219892828485,
-        "sdEstimate": 1.6357748182225098,
-        "meanSE": 1.7165410633981897,
+        "meanEstimate": 44.77391770868757,
+        "bias": -0.22608229131243007,
+        "sdEstimate": 1.7645253957656468,
+        "meanSE": 1.8516706475859617,
         "syntheticCoverage95": 0.95
       }
     ],
@@ -87,14 +87,14 @@
       "marketHalfLifeDays"
     ],
     "chainIndex": {
-      "base": 5.442087530330903,
-      "mean": 5.576198675938385,
+      "base": 5.414617551266084,
+      "mean": 5.545674086099881,
       "assumptionEnvelope": {
-        "low": 5.199487064665259,
-        "high": 6.071135812388944
+        "low": 5.1913644640063605,
+        "high": 6.024294758190685
       },
-      "p2_5": 5.2196021554276495,
-      "p97_5": 6.003465034127367,
+      "p2_5": 5.209270441925595,
+      "p97_5": 5.958316094783067,
       "note": "The envelope is the span over the declared assumption box. It is NOT a confidence interval: the box is a choice, not a distribution over the truth. Percentiles are reported only to describe where the sampled values fell."
     },
     "companyCriticalitySpearman": {

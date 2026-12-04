@@ -1,0 +1,56 @@
+[
+  {
+    "id": "n261130_nvidia_compliance",
+    "date": "2026-11-30",
+    "title": "NVIDIA expands its export-control compliance programmes",
+    "summary": "NVIDIA says it will require its Fleet Intelligence location-verification tool for non-US neocloud providers, apply the Commerce Department's remote-access rule worldwide and keep conducting post-shipment checks at customer sites. It is also creating a chief compliance officer reporting to the CEO and board, and has named a vice president for global intelligence to lead a new national-security team. These are compliance measures, not changes to output; the release gives no figure for shipments affected.",
+    "source": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+    "stages": ["design", "logic_ai", "m_ai"],
+    "countries": ["us"]
+  },
+  {
+    "id": "n261201_bis_remote_access_faq",
+    "date": "2026-12-01",
+    "title": "BIS publishes FAQs on the remote-access rule's 90-day grace period",
+    "summary": "The Bureau of Industry and Security says data centres already providing more than 12,000,000 aggregate TPP of remote access to Country Group D:5 or Macau companies on November 19 have until February 17, 2027 to obtain authorisation through an advisory opinion; new access after November 19 needs a licence at once. The savings clause covers only physical shipments en route on November 19 and completed by December 21, 2026, not remote access. This clarifies the November 19 rule already recorded; it adds no new controls.",
+    "source": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf",
+    "stages": ["logic_ai", "m_ai"],
+    "countries": ["us", "cn"]
+  },
+  {
+    "id": "n261201_wsts_autumn",
+    "date": "2026-12-01",
+    "title": "WSTS autumn forecast: $1.8 trillion market in 2026, $2.6 trillion in 2027",
+    "summary": "World Semiconductor Trade Statistics now projects 2026 market growth of 127% to USD 1.8 trillion, about USD 292 billion above its spring forecast, and USD 2.6 trillion in 2027. Memory is forecast to grow about 345% and pass USD 1 trillion in annual sales, driven by AI demand and higher average selling prices; logic grows 55% to USD 464 billion. Much of the revenue growth reflects prices rather than physical units, so it does not by itself measure output or supply stress.",
+    "source": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
+    "stages": ["memory_fab", "hbm", "logic_ai"],
+    "countries": ["us", "kr", "tw", "jp"]
+  },
+  {
+    "id": "n261201_marvell_q3",
+    "date": "2026-12-01",
+    "title": "Marvell reports third-quarter fiscal 2027 results and files Lumentum merger documents",
+    "summary": "Marvell reports record third-quarter revenue of $3.155 billion, up 52% year on year, with data-centre revenue up 75%, and guides fourth-quarter revenue to $3.900 billion, plus or minus 5%. The company says it is filing the Form S-4 registration for its combination with Lumentum and aims to close by the end of calendar 2027. The outlook and deal timing are forward-looking; revenue growth does not by itself quantify chip output.",
+    "source": "https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction",
+    "stages": ["design", "logic_ai"],
+    "countries": ["us"]
+  },
+  {
+    "id": "n261201_aws_trainium3sr",
+    "date": "2026-12-01",
+    "title": "AWS unveils Trainium3SR, an SRAM-based inference chip paired with Trainium3",
+    "summary": "Amazon announced Trainium3SR, a system in which a new SRAM-based chip handles the decode step of inference while Trainium3 handles prefill. It is available in limited preview, with more capacity over the next few months. Amazon also says Trainium4 is on track for 10 times Trainium3's compute and 5 times its memory bandwidth. This is a product announcement; it gives no wafer volumes, foundry or supply figures.",
+    "source": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+    "stages": ["design", "logic_ai", "m_ai"],
+    "countries": ["us"]
+  },
+  {
+    "id": "n261202_us_permitting_reform",
+    "date": "2026-12-02",
+    "title": "Congress passes the Bipartisan American Affordability and Jobs Act on permitting",
+    "summary": "The Semiconductor Industry Association says Congress has given final passage to the Bipartisan American Affordability and Jobs Act, which streamlines federal permitting and environmental reviews, and that the bill is heading to the President. SIA expects it to support domestic semiconductor production. The law is not yet signed, and the statement gives no estimate of how much faster fabs would be built.",
+    "source": "https://www.semiconductors.org/sia-applauds-congressional-passage-of-bipartisan-permitting-reform-legislation/",
+    "stages": ["adv_fab", "mature_fab"],
+    "countries": ["us"]
+  }
+]
