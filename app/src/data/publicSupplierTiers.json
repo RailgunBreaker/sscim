@@ -79,17 +79,17 @@
     "documentedLevels": {
       "tracked": 109,
       "level1": 109,
-      "level2": 97,
-      "level3": 88,
+      "level2": 100,
+      "level3": 95,
       "upstream": [
-        67,
-        59,
-        49
+        73,
+        65,
+        59
       ],
       "downstream": [
-        89,
-        67,
-        67
+        91,
+        70,
+        68
       ],
       "noDocumentedCounterparty": [],
       "note": "Exact shortest-distance coverage, walking each direction separately. Combined coverage means at least one direction reaches that level. Missing paths are research gaps in this dataset, not proof that no supplier exists. Historical, planned and design-enablement links remain qualified by their evidence; paths do not establish simultaneous shipments or a product bill of materials."
@@ -1861,6 +1861,126 @@
       "evidence": "P1-buyer",
       "quote": "Through the partnership, Vestas becomes ZF's preferred supplier to perform uptower repair work and ZF becomes Vestas' preferred supplier for shop repairs and replacement units.",
       "note": "Describes an expansion of an existing partnership with \"leading gearbox provider ZF\". The release runs both ways; only ZF's supply of gearbox repairs and replacement units to Vestas is recorded, because the reverse is a service to ZF's gearboxes in the field."
+    },
+    "nsig-ipo-2020-suppliers": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "National Silicon Industry Group (沪硅产业)",
+      "title": "STAR Market IPO prospectus, April 2020: suppliers",
+      "url": "https://static.cninfo.com.cn/finalpage/2020-04-15/1207500150.PDF",
+      "published": "2020-04-15",
+      "evidence": "P1-self",
+      "quote": "公司主要境内供应商有研半导体材料有限公司、中环领先半导体材料有限公司等已复工，公司主要境外供应商Hemlock、瓦克集团、丸红株式会社、环球晶圆等位于美国、德国、日本与中国台湾地区，其生产经营目前未受疫情影响。",
+      "note": "PDF p.15 (printed 1-1-14): \"The company's main domestic suppliers GRINM Semiconductor Materials and Zhonghuan Advanced Semiconductor Materials have resumed work; its main overseas suppliers Hemlock, the Wacker group, Marubeni and GlobalWafers are in the US, Germany, Japan and Taiwan.\" The top-five table (printed 1-1-217 to 1-1-218) names State Grid Shanghai (electricity, 8.83% of Jan-Sep 2019 purchases), GRINM (substrate wafers, 5.15%), Zhonghuan Advanced (4.23%) and, for 2017, Vantaan Energia Oy (electricity and district heat for Okmetic in Finland, 4.52%). It codes the rest as S001 to S008 and notes that the top five \"include Hemlock, Wacker, Marubeni, GlobalWafers, Umesato Electronic Co and Ferrotec\"; the coded rows are polysilicon, dopants, outsourced processing and quartz crucibles. Umesato Electronic and a 2018 packaging supplier are not added."
+    },
+    "nsig-ipo-2020-customers": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "National Silicon Industry Group (沪硅产业)",
+      "title": "STAR Market IPO prospectus, April 2020: customers",
+      "url": "https://static.cninfo.com.cn/finalpage/2020-04-15/1207500150.PDF",
+      "published": "2020-04-15",
+      "evidence": "P1-self",
+      "quote": "报告期内，公司主要客户包括长江存储、博世、台积电、华微电子、Soitec、Qorvo、Murata、Teledyne DALSA Semiconductor Inc.、Vishay、Pure Wafer、North Texas Epitaxy LLC、EpiTek Silicon 等。",
+      "note": "PDF p.212 (printed 1-1-211): \"In the reporting period the company's main customers include YMTC, Bosch, TSMC, Jilin Sino-Microelectronics, Soitec, Qorvo, Murata ...\" The top-five table names YMTC in 2018 (300mm wafers, 6.44% of sales; YMTC there includes Wuhan Xinxin) and Soitec in 2019 (7.26%). Customers without a node here are not added."
+    },
+    "nexchip-ipo-2023": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Nexchip Semiconductor (晶合集成)",
+      "title": "STAR Market IPO prospectus, April 2023: raw materials and important suppliers",
+      "url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216593341.PDF",
+      "published": "2023-04-26",
+      "evidence": "P1-self",
+      "quote": "报告期内，发行人生产经营所需的原材料主要包括硅片、化学品、气体、靶材、零配件以及光阻等，重要供应商包括：GlobalWafers、Applied Materials、中环领先半导体等。",
+      "note": "PDF p.41: \"important suppliers include GlobalWafers, Applied Materials and Zhonghuan Advanced\". The top-five raw-material table (PDF pp.209-210) names, for 2020-2022: GlobalWafers (wafers, 22.27% of 2022 raw-material purchases), Applied Materials South East Asia and Applied Materials China (spare parts, 8.88%), Zhonghuan Advanced (wafers, 6.08%), DuPont and Rohm and Haas Electronic Materials entities (photoresist, chemicals and parts, 4.29%), Guanggang Gases (gases, 4.14%), Wah Lee Industrial with Shanghai Yikang (photoresist and chemicals, 2020-2021), Siltronic Singapore (wafers, 4.50% in 2021) and Air Liquide (Shanghai) International Trading with Air Liquide (Hefei) Industrial Gases (gases, 4.33% in 2020). PDF p.395 adds that Nexchip has purchasing relationships with AMEC, E-Town, NAURA, Air Liquide and Chongqing AST outside the qualified-supplier list it inherited from Powerchip."
+    },
+    "nxp-vis-vsmc-2024": {
+      "kind": "Press release",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "VIS and NXP Semiconductors",
+      "title": "VIS and NXP to Establish a Joint Venture to Build and Operate a 300mm Fab",
+      "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-VSMC",
+      "published": "2024-06-05",
+      "evidence": "P1-buyer",
+      "quote": "The underlying process technologies are planned to be licensed and transferred to the joint venture from TSMC.",
+      "note": "Joint announcement by VIS and NXP. VIS takes 60% of VisionPower Semiconductor Manufacturing Company (VSMC) and operates the fab. An NXP release of September 28, 2026 reports the fab in risk production, with volume production from the first quarter of 2027."
+    },
+    "tsmc-6k-2025-05-vsmc": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Taiwan Semiconductor Manufacturing Company",
+      "title": "Form 6-K, May 13, 2025: board resolutions",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000054/tsm-boardx20250513x6k.htm",
+      "published": "2025-05-13",
+      "evidence": "P1-supplier",
+      "quote": "Approved transaction to sell TSMC equipment valued at about between US$71 million and US$73 million to VisionPower Semiconductor Manufacturing Company Pte Ltd (VSMC), a subsidiary of TSMC's affiliate.",
+      "note": "The affiliate is VIS, whose 2025 annual report lists TSMC as its largest shareholder; the joint-venture release names VIS as VSMC's 60% owner."
+    },
+    "pti-annual-report-2025": {
+      "kind": "Annual securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Powertech Technology",
+      "title": "2025 Annual Report (English edition, MOPS): suppliers of major raw materials",
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=6239&filename=2025_6239_20260527FE4.pdf",
+      "published": "2026-05-27",
+      "evidence": "P1-self",
+      "quote": "Our company mainly provides IC processing for our customers. The suppliers of the key raw materials used in packaging operations are listed below",
+      "note": "Printed p.101. The list: lead frames from Shinko Electric, Chang Wah Technology and Nichiden Seimitsu Kogyo; substrates from Kinsus, Shinko, Simmtech, Samsung Electro-Mechanics, Leading Interconnect, Phoenix Pioneer and GTS; die-attach film from Resonac Semiconductor Materials (Taiwan), Nitto Denko, LINTEC and Henkel Korea; gold wire from Nippon Micrometal and TANAKA Kikinzoku; compound from Chao Young, Resonac, KYOCERA Asia-Pacific and Chang Wah. The ten-percent supplier is coded \"A\" (10.46% of 2025 purchases). GTS is not added because the report gives no fuller name."
+    },
+    "globalwafers-annual-report-2025": {
+      "kind": "Annual securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "GlobalWafers",
+      "title": "2025 Annual Report (English edition, MOPS)",
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=6488&filename=2025_6488_20260525FE4.pdf",
+      "published": "2026-05-25",
+      "evidence": "P1-self",
+      "quote": "the Company's parent, Sino-American Silicon Products Inc. (SAS), as a Green Energy Total Solution Provider, leverages its extensive experience and vertically integrated supply chain advantages to assist the Group in the construction of solar power plants to increase green energy generation",
+      "note": "Printed p.10. The ten-percent purchase table (printed p.139) lists \"Company g\", relationship \"Parent company\", at NT$1,760,498 thousand or 10.1% of 2024 net purchases; it is below 10% in 2025. The main silicon supplier is coded \"Company d\" (22.79% of 2025 purchases) and is not identified."
+    },
+    "amec-ipo-2019": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Advanced Micro-Fabrication Equipment Inc. China (中微公司)",
+      "title": "STAR Market IPO prospectus, June 2019: principal suppliers",
+      "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/201906/000064_20190611_31LJ.pdf",
+      "published": "2019-06-11",
+      "evidence": "P1-self",
+      "quote": "2018 年度：1 超科林 气体输送系统 15,898.80 10.53%；2 Ferrotec 机械类 13,879.02 9.19%；3 万机仪器 电器类、仪器仪表类等 8,036.73 5.32%",
+      "note": "Table cells from printed p.1-1-173 (\"principal suppliers\"), amounts in RMB 10,000. The definitions (PDF p.18) identify 超科林 as Ultra Clean Micro-Electronics Equipment (Shanghai), Ferrotec as Ferrotec (USA), ADMAP and the Hangzhou Dahe companies, 万机仪器 as the MKS Instruments entities in China, Hong Kong, Singapore and Korea, and 新光电气 as Shinko Electric Industries. Each year's rows sum to the stated total (2018: 52,305.88, 34.63%). Smaller named suppliers (Pearl Kogyo, Rorze, Angkun Vision, Zhilang Xinguang, AT&M) are not added."
+    },
+    "huahai-chengke-ipo-2023": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Jiangsu Huahai Chengke New Materials (华海诚科)",
+      "title": "STAR Market IPO prospectus, March 2023: customers and suppliers",
+      "url": "https://static.cninfo.com.cn/finalpage/2023-03-30/1216260520.PDF",
+      "published": "2023-03-30",
+      "evidence": "P1-self",
+      "quote": "一方面，公司产品专用性强，主要应用于半导体封装领域，报告期各期前五名客户华天科技、长电科技、扬杰科技、银河微电、重庆平伟、晶导微、虹扬科技均为全球和国内主要的半导体封装厂商。",
+      "note": "PDF p.122 (printed 1-1-121). The customer table (printed 1-1-166 to 1-1-167) puts JCET (长电科技, with its Chuzhou and Suqian units) in the top five in every year 2019 to mid-2022. The supplier table (printed 1-1-169 to 1-1-170) names Jiangsu Novoray (silica powder, the largest supplier each year, 18.47% of H1 2022 raw-material purchases) and Chang Chun Plastics (epoxy and phenolic resins, second in H1 2022 at 11.47%), with Hunan Jiashengde, Lianyungang Huawei Silicon Micro Powder (a related party), Kunshan Ruhong, Tozai Boeki and Dalian Liansheng."
+    },
+    "novoray-ipo-2019": {
+      "kind": "Securities filing",
+      "seen": "fetched",
+      "retrieved": "2026-12-04",
+      "publisher": "Jiangsu Novoray New Material (联瑞新材)",
+      "title": "STAR Market IPO prospectus, November 2019: suppliers",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-11-11/1207079484.PDF",
+      "published": "2019-11-11",
+      "evidence": "P1-self",
+      "quote": "中铝郑州为中国有色金属行业龙头企业中国铝业股份有限公司（股票代码：601600）全资子公司，公司向其采购的氧化铝粉主要用于生产球形氧化铝粉。",
+      "note": "PDF p.288 (printed 1-1-287). The top-five supplier table (printed 1-1-207 to 1-1-208) names Xinyi Baoqun Quartz (fused quartz and glass materials, 13.91% of H1 2019 purchases, with its affiliate Xinyi Liqun Quartz Processing) and Chalco Zhengzhou (alumina, 7.65%), among others. The accounts-payable table (printed 1-1-462) lists State Grid Jiangsu Electric Power's Lianyungang supply branch for electricity charges."
     }
   },
   "companies": {
@@ -5233,6 +5353,162 @@
       "country": "us",
       "layer": "assembly",
       "role": "Contract manufacturer that builds and tests equipment for industrial and semiconductor-test customers."
+    },
+    "marubeni-corporation": {
+      "name": "Marubeni Corporation",
+      "country": "jp",
+      "layer": "services",
+      "role": "Japanese trading house; named among NSIG's main overseas suppliers."
+    },
+    "state-grid-shanghai-municipal-electric-power-company": {
+      "name": "State Grid Shanghai Municipal Electric Power Company",
+      "country": "cn",
+      "layer": "energy",
+      "role": "Shanghai's grid utility, a State Grid subsidiary."
+    },
+    "state-grid-jiangsu-electric-power-co-ltd": {
+      "name": "State Grid Jiangsu Electric Power Co., Ltd.",
+      "country": "cn",
+      "layer": "energy",
+      "role": "Jiangsu's grid utility, a State Grid subsidiary."
+    },
+    "vantaan-energia-oy": {
+      "name": "Vantaan Energia Oy",
+      "country": "fi",
+      "layer": "energy",
+      "role": "Municipal energy company in Vantaa, Finland; electricity and district heat."
+    },
+    "grinm-semiconductor-materials-co-ltd": {
+      "name": "GRINM Semiconductor Materials Co., Ltd.",
+      "country": "cn",
+      "layer": "wafers",
+      "role": "Chinese silicon wafer and substrate maker (有研半导体材料)."
+    },
+    "zhonghuan-advanced-semiconductor-materials-co-ltd": {
+      "name": "Zhonghuan Advanced Semiconductor Materials Co., Ltd.",
+      "country": "cn",
+      "layer": "wafers",
+      "role": "Chinese silicon wafer maker (中环领先), with its Tianjin affiliate."
+    },
+    "ferrotec-holdings-corporation": {
+      "name": "Ferrotec Holdings Corporation",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "Equipment parts, vacuum seals, quartz and ceramic components and wafer processing, through Ferrotec (USA), ADMAP and its Hangzhou subsidiaries."
+    },
+    "mks-instruments-inc": {
+      "name": "MKS Instruments, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Power, gas-flow, vacuum and measurement subsystems for semiconductor equipment."
+    },
+    "jingjiang-pioneer-semiconductor-technology-co-ltd": {
+      "name": "Jingjiang Pioneer Semiconductor Technology Co., Ltd.",
+      "country": "cn",
+      "layer": "mechanical",
+      "role": "Precision metal parts for etch and deposition equipment (靖江先锋半导体)."
+    },
+    "guanggang-gases": {
+      "name": "Guanggang Gases",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Chinese electronic and industrial gas supplier (广钢气体), with Guangzhou and Hefei operations."
+    },
+    "wah-lee-industrial-corp": {
+      "name": "Wah Lee Industrial Corp.",
+      "country": "tw",
+      "layer": "services",
+      "role": "Taiwanese distributor of photoresists, chemicals and materials, with a Shanghai affiliate."
+    },
+    "sino-american-silicon-products-inc": {
+      "name": "Sino-American Silicon Products Inc.",
+      "country": "tw",
+      "layer": "energy",
+      "role": "GlobalWafers' parent; solar products, solar power plants and green-power matching."
+    },
+    "chang-wah-technology-corp": {
+      "name": "Chang Wah Technology Corp.",
+      "country": "tw",
+      "layer": "substrates_pcb",
+      "role": "Lead frames and packaging materials."
+    },
+    "simmtech-co-ltd": {
+      "name": "Simmtech Co., Ltd.",
+      "country": "kr",
+      "layer": "substrates_pcb",
+      "role": "Package substrates and module PCBs."
+    },
+    "nichiden-seimitsu-kogyo-co-ltd": {
+      "name": "Nichiden Seimitsu Kogyo Co., Ltd.",
+      "country": "jp",
+      "layer": "substrates_pcb",
+      "role": "Lead frames."
+    },
+    "phoenix-pioneer-technology-inc": {
+      "name": "Phoenix Pioneer Technology Inc.",
+      "country": "tw",
+      "layer": "substrates_pcb",
+      "role": "Package substrates."
+    },
+    "leading-interconnect-semiconductor-technology-co-ltd": {
+      "name": "Leading Interconnect Semiconductor Technology Co., Ltd.",
+      "country": "cn",
+      "layer": "substrates_pcb",
+      "role": "Package substrates."
+    },
+    "lintec-corporation": {
+      "name": "LINTEC Corporation",
+      "country": "jp",
+      "layer": "materials",
+      "role": "Adhesive films, including die-attach and dicing tapes."
+    },
+    "nippon-micrometal-corporation": {
+      "name": "Nippon Micrometal Corporation",
+      "country": "jp",
+      "layer": "metals",
+      "role": "Bonding wire."
+    },
+    "tanaka-kikinzoku-kogyo-kk": {
+      "name": "TANAKA Kikinzoku Kogyo K.K.",
+      "country": "jp",
+      "layer": "metals",
+      "role": "Precious-metal products, including gold bonding wire."
+    },
+    "chao-young-corp": {
+      "name": "Chao Young Corp.",
+      "country": "tw",
+      "layer": "materials",
+      "role": "Named supplier of moulding compound to Powertech."
+    },
+    "jiangsu-huahai-chengke-new-materials-co-ltd": {
+      "name": "Jiangsu Huahai Chengke New Materials Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Epoxy moulding compound and packaging adhesives for semiconductor assembly (华海诚科)."
+    },
+    "jiangsu-novoray-new-material-co-ltd": {
+      "name": "Jiangsu Novoray New Material Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Silica and spherical alumina powders for moulding compounds and laminates (联瑞新材)."
+    },
+    "chang-chun-plastics-co-ltd": {
+      "name": "Chang Chun Plastics Co., Ltd.",
+      "country": "tw",
+      "layer": "materials",
+      "role": "Epoxy and phenolic resins; part of the Chang Chun Group."
+    },
+    "xinyi-baoqun-quartz-co-ltd": {
+      "name": "Xinyi Baoqun Quartz Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Fused quartz and glass materials (新沂市宝群石英), with an affiliated quartz processing plant."
+    },
+    "chalco-zhengzhou-research-institute-of-non-ferrous-metals": {
+      "name": "Chalco Zhengzhou Research Institute of Non-ferrous Metals Co., Ltd.",
+      "country": "cn",
+      "layer": "materials",
+      "role": "Alumina products; a wholly owned subsidiary of Aluminum Corporation of China (中铝郑州)."
     }
   },
   "edges": [
@@ -13805,16 +14081,20 @@
       "supplier": "system-nsig",
       "customer": "taiwan-semiconductor-manufacturing-company-limited",
       "products": [
-        "Semiconductor silicon wafers"
+        "Semiconductor silicon wafers",
+        "Silicon wafers"
       ],
       "sources": [
-        "nsig-2025-trustee"
+        "nsig-2025-trustee",
+        "nsig-ipo-2020-customers"
       ],
       "years": [
-        2025
+        2025,
+        2019
       ],
       "details": [
-        "Named customer in issuer-supplied information in the bond trustee filing. No specific wafer size or volume assigned to individual customers."
+        "Named customer in issuer-supplied information in the bond trustee filing. No specific wafer size or volume assigned to individual customers.",
+        "Named among NSIG's main customers in 2016-2019; no amount is given by name."
       ]
     },
     {
@@ -14927,6 +15207,857 @@
       ],
       "details": [
         "Preferred-supplier status from 2018. A partnership announcement, not a disclosed volume."
+      ]
+    },
+    {
+      "supplier": "wacker-chemie-ag",
+      "customer": "system-nsig",
+      "products": [
+        "Polysilicon and other raw materials"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "the Wacker group (瓦克集团) is named among NSIG's main overseas suppliers and among its top five suppliers in 2016-2019. The table codes those rows, so no share is attributed by name; the coded purchases are polysilicon, dopants, processing and crucibles."
+      ]
+    },
+    {
+      "supplier": "hemlock-semiconductor",
+      "customer": "system-nsig",
+      "products": [
+        "Polysilicon and other raw materials"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Hemlock is named among NSIG's main overseas suppliers and among its top five suppliers in 2016-2019. The table codes those rows, so no share is attributed by name; the coded purchases are polysilicon, dopants, processing and crucibles."
+      ]
+    },
+    {
+      "supplier": "marubeni-corporation",
+      "customer": "system-nsig",
+      "products": [
+        "Raw materials (trading house)"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named among NSIG's main overseas suppliers and its top five in 2016-2019; the filing does not say which goods Marubeni traded."
+      ]
+    },
+    {
+      "supplier": "system-globalwafers",
+      "customer": "system-nsig",
+      "products": [
+        "Raw materials or processing (not attributed by name)"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named among NSIG's main overseas suppliers and its top five in 2016-2019. The coded rows include outsourced processing, substrate wafers and crucibles; the filing does not say which was GlobalWafers'."
+      ]
+    },
+    {
+      "supplier": "ferrotec-holdings-corporation",
+      "customer": "system-nsig",
+      "products": [
+        "Raw materials or processing (not attributed by name)"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named in the note to the 2016-2019 top-five table, not in the main-supplier sentence."
+      ]
+    },
+    {
+      "supplier": "state-grid-shanghai-municipal-electric-power-company",
+      "customer": "system-nsig",
+      "products": [
+        "Electricity"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "NSIG's largest single supplier in January-September 2019: RMB 44.6 million, 8.83% of purchases."
+      ]
+    },
+    {
+      "supplier": "grinm-semiconductor-materials-co-ltd",
+      "customer": "system-nsig",
+      "products": [
+        "Substrate wafers"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named main domestic supplier; 5.15% of January-September 2019 purchases."
+      ]
+    },
+    {
+      "supplier": "zhonghuan-advanced-semiconductor-materials-co-ltd",
+      "customer": "system-nsig",
+      "products": [
+        "Substrate wafers"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named main domestic supplier; 4.23% of January-September 2019 purchases."
+      ]
+    },
+    {
+      "supplier": "vantaan-energia-oy",
+      "customer": "system-nsig",
+      "products": [
+        "Electricity and district heat (Okmetic, Vantaa)"
+      ],
+      "sources": [
+        "nsig-ipo-2020-suppliers"
+      ],
+      "years": [
+        2017
+      ],
+      "details": [
+        "A top-five supplier in 2017 (4.52%), serving NSIG's Finnish subsidiary Okmetic."
+      ]
+    },
+    {
+      "supplier": "system-nsig",
+      "customer": "system-ymtc",
+      "products": [
+        "300mm silicon wafers"
+      ],
+      "sources": [
+        "nsig-ipo-2020-customers"
+      ],
+      "years": [
+        2018
+      ],
+      "details": [
+        "A top-five customer in 2018 (6.44% of sales), and with Wuhan Xinxin one of the two main customers the filing places in Hubei. NSIG and YMTC were related parties at the time."
+      ]
+    },
+    {
+      "supplier": "system-nsig",
+      "customer": "soitec-sa",
+      "products": [
+        "200mm and smaller wafers, including SOI"
+      ],
+      "sources": [
+        "nsig-ipo-2020-customers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "NSIG's largest customer in January-September 2019 (7.26%); the filing lists Soitec as a related party."
+      ]
+    },
+    {
+      "supplier": "system-nsig",
+      "customer": "robert-bosch-gmbh",
+      "products": [
+        "Silicon wafers"
+      ],
+      "sources": [
+        "nsig-ipo-2020-customers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named among NSIG's main customers in 2016-2019; no amount is given by name."
+      ]
+    },
+    {
+      "supplier": "system-nsig",
+      "customer": "qorvo-incorporated",
+      "products": [
+        "Silicon wafers"
+      ],
+      "sources": [
+        "nsig-ipo-2020-customers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named among NSIG's main customers in 2016-2019; no amount is given by name."
+      ]
+    },
+    {
+      "supplier": "system-nsig",
+      "customer": "murata-manufacturing-company-limited",
+      "products": [
+        "Silicon wafers"
+      ],
+      "sources": [
+        "nsig-ipo-2020-customers"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Named among NSIG's main customers in 2016-2019; no amount is given by name."
+      ]
+    },
+    {
+      "supplier": "system-globalwafers",
+      "customer": "system-nexchip",
+      "products": [
+        "Silicon wafers"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Largest raw-material supplier in each of 2020-2022: 28.93%, 25.59% and 22.27%."
+      ]
+    },
+    {
+      "supplier": "applied-materials-inc",
+      "customer": "system-nexchip",
+      "products": [
+        "Spare parts"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Second-largest raw-material supplier in each of 2020-2022, at 7.9-10.3% a year."
+      ]
+    },
+    {
+      "supplier": "zhonghuan-advanced-semiconductor-materials-co-ltd",
+      "customer": "system-nexchip",
+      "products": [
+        "Silicon wafers"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Third-largest raw-material supplier in 2022 (6.08%)."
+      ]
+    },
+    {
+      "supplier": "system-dupont",
+      "customer": "system-nexchip",
+      "products": [
+        "Photoresist, chemicals and parts"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Through DuPont and Rohm and Haas Electronic Materials entities; a top-five supplier in each of 2020-2022."
+      ]
+    },
+    {
+      "supplier": "guanggang-gases",
+      "customer": "system-nexchip",
+      "products": [
+        "Gases"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Fifth-largest raw-material supplier in 2022 (4.14%)."
+      ]
+    },
+    {
+      "supplier": "wah-lee-industrial-corp",
+      "customer": "system-nexchip",
+      "products": [
+        "Photoresist and chemicals (distribution)"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "A top-five supplier in 2020 and 2021, with its Shanghai affiliate."
+      ]
+    },
+    {
+      "supplier": "system-siltronic",
+      "customer": "system-nexchip",
+      "products": [
+        "Silicon wafers"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2021
+      ],
+      "details": [
+        "Through Siltronic Singapore; fifth-largest raw-material supplier in 2021 (4.50%)."
+      ]
+    },
+    {
+      "supplier": "system-airliquide",
+      "customer": "system-nexchip",
+      "products": [
+        "Gases"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2020
+      ],
+      "details": [
+        "Through its Shanghai trading and Hefei industrial-gas entities; fourth-largest raw-material supplier in 2020 (4.33%), and named again among suppliers Nexchip found itself."
+      ]
+    },
+    {
+      "supplier": "system-amec",
+      "customer": "system-nexchip",
+      "products": [
+        "Process equipment"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named among suppliers Nexchip developed outside the list inherited from Powerchip; no amount is given."
+      ]
+    },
+    {
+      "supplier": "system-naura",
+      "customer": "system-nexchip",
+      "products": [
+        "Process equipment"
+      ],
+      "sources": [
+        "nexchip-ipo-2023"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Named among suppliers Nexchip developed outside the list inherited from Powerchip; no amount is given."
+      ]
+    },
+    {
+      "supplier": "taiwan-semiconductor-manufacturing-company-limited",
+      "customer": "system-vis",
+      "products": [
+        "Process technology licence and used fab equipment (VSMC, Singapore)"
+      ],
+      "sources": [
+        "nxp-vis-vsmc-2024",
+        "tsmc-6k-2025-05-vsmc"
+      ],
+      "years": [
+        2024,
+        2025
+      ],
+      "details": [
+        "Process technology to be licensed and transferred to VSMC, VIS's 60%-owned Singapore joint venture with NXP. Planned in 2024; volume production starts in 2027.",
+        "Sale of US$71-73 million of TSMC equipment to VSMC, approved by TSMC's board in May 2025."
+      ]
+    },
+    {
+      "supplier": "system-shinko",
+      "customer": "system-pti",
+      "products": [
+        "Lead frames and substrates"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "chang-wah-technology-corp",
+      "customer": "system-pti",
+      "products": [
+        "Lead frames and moulding compound"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "nichiden-seimitsu-kogyo-co-ltd",
+      "customer": "system-pti",
+      "products": [
+        "Lead frames"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "kinsus-interconnect-technology-corp",
+      "customer": "system-pti",
+      "products": [
+        "Package substrates"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "simmtech-co-ltd",
+      "customer": "system-pti",
+      "products": [
+        "Package substrates"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "samsung-electro-mechanics-company-limited",
+      "customer": "system-pti",
+      "products": [
+        "Package substrates"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "leading-interconnect-semiconductor-technology-co-ltd",
+      "customer": "system-pti",
+      "products": [
+        "Package substrates"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "phoenix-pioneer-technology-inc",
+      "customer": "system-pti",
+      "products": [
+        "Package substrates"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "resonac-corporation",
+      "customer": "system-pti",
+      "products": [
+        "Die-attach film and moulding compound"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "nitto-denko-corporation",
+      "customer": "system-pti",
+      "products": [
+        "Die-attach film"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "lintec-corporation",
+      "customer": "system-pti",
+      "products": [
+        "Die-attach film"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "henkel-ag-and-company-kgaa",
+      "customer": "system-pti",
+      "products": [
+        "Die-attach film (Henkel Korea)"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "nippon-micrometal-corporation",
+      "customer": "system-pti",
+      "products": [
+        "Gold bonding wire"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "tanaka-kikinzoku-kogyo-kk",
+      "customer": "system-pti",
+      "products": [
+        "Gold bonding wire"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "chao-young-corp",
+      "customer": "system-pti",
+      "products": [
+        "Moulding compound"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "kyocera-corporation",
+      "customer": "system-pti",
+      "products": [
+        "Moulding compound (KYOCERA Asia-Pacific)"
+      ],
+      "sources": [
+        "pti-annual-report-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Listed as a main supplier of a key packaging raw material; the report gives no shares."
+      ]
+    },
+    {
+      "supplier": "sino-american-silicon-products-inc",
+      "customer": "system-globalwafers",
+      "products": [
+        "Purchases from parent (goods not stated); solar plant construction and green-power matching"
+      ],
+      "sources": [
+        "globalwafers-annual-report-2025"
+      ],
+      "years": [
+        2024
+      ],
+      "details": [
+        "The parent was 10.1% of GlobalWafers' 2024 purchases. The report identifies the supplier only by its relationship, \"Parent company\", and names the parent elsewhere."
+      ]
+    },
+    {
+      "supplier": "ultra-clean-holdings-inc",
+      "customer": "system-amec",
+      "products": [
+        "Gas delivery systems"
+      ],
+      "sources": [
+        "amec-ipo-2019"
+      ],
+      "years": [
+        2018
+      ],
+      "details": [
+        "AMEC's largest supplier in 2018 (10.53%) and second-largest in 2017 (9.16%)."
+      ]
+    },
+    {
+      "supplier": "ferrotec-holdings-corporation",
+      "customer": "system-amec",
+      "products": [
+        "Mechanical parts"
+      ],
+      "sources": [
+        "amec-ipo-2019"
+      ],
+      "years": [
+        2018
+      ],
+      "details": [
+        "Largest supplier in 2016 and 2017 (12.16%, 10.67%), second in 2018 (9.19%)."
+      ]
+    },
+    {
+      "supplier": "mks-instruments-inc",
+      "customer": "system-amec",
+      "products": [
+        "Electrical parts and instruments"
+      ],
+      "sources": [
+        "amec-ipo-2019"
+      ],
+      "years": [
+        2018
+      ],
+      "details": [
+        "Third-largest supplier in 2018 (5.32%), fifth in 2016."
+      ]
+    },
+    {
+      "supplier": "jingjiang-pioneer-semiconductor-technology-co-ltd",
+      "customer": "system-amec",
+      "products": [
+        "Mechanical parts"
+      ],
+      "sources": [
+        "amec-ipo-2019"
+      ],
+      "years": [
+        2018
+      ],
+      "details": [
+        "A top-five supplier in 2017 and 2018 (5.24% in 2018)."
+      ]
+    },
+    {
+      "supplier": "system-shinko",
+      "customer": "system-amec",
+      "products": [
+        "Electromechanical parts"
+      ],
+      "sources": [
+        "amec-ipo-2019"
+      ],
+      "years": [
+        2016
+      ],
+      "details": [
+        "Second-largest supplier in 2016 (5.49%), not in the top five afterwards."
+      ]
+    },
+    {
+      "supplier": "jiangsu-huahai-chengke-new-materials-co-ltd",
+      "customer": "jcet-group-company-limited",
+      "products": [
+        "Epoxy moulding compound"
+      ],
+      "sources": [
+        "huahai-chengke-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "A top-five customer of Huahai Chengke in each year 2019 to mid-2022, at 4.0-7.0% of its sales. Huahai Chengke records JCET as a related party."
+      ]
+    },
+    {
+      "supplier": "jiangsu-novoray-new-material-co-ltd",
+      "customer": "jiangsu-huahai-chengke-new-materials-co-ltd",
+      "products": [
+        "Silica powder"
+      ],
+      "sources": [
+        "huahai-chengke-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "Largest raw-material supplier in each year 2019 to mid-2022 (11.52% to 18.47%)."
+      ]
+    },
+    {
+      "supplier": "chang-chun-plastics-co-ltd",
+      "customer": "jiangsu-huahai-chengke-new-materials-co-ltd",
+      "products": [
+        "Epoxy and phenolic resins"
+      ],
+      "sources": [
+        "huahai-chengke-ipo-2023"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "A top-five raw-material supplier in each year 2019 to mid-2022 (7.48% to 11.47%)."
+      ]
+    },
+    {
+      "supplier": "xinyi-baoqun-quartz-co-ltd",
+      "customer": "jiangsu-novoray-new-material-co-ltd",
+      "products": [
+        "Fused quartz and glass materials"
+      ],
+      "sources": [
+        "novoray-ipo-2019"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Largest supplier in January-June 2019 (13.91%), with its affiliate; also in the 2018 top five."
+      ]
+    },
+    {
+      "supplier": "chalco-zhengzhou-research-institute-of-non-ferrous-metals",
+      "customer": "jiangsu-novoray-new-material-co-ltd",
+      "products": [
+        "Alumina powder for spherical alumina"
+      ],
+      "sources": [
+        "novoray-ipo-2019"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "A top-five supplier in 2018 and January-June 2019 (7.65%)."
+      ]
+    },
+    {
+      "supplier": "state-grid-jiangsu-electric-power-co-ltd",
+      "customer": "jiangsu-novoray-new-material-co-ltd",
+      "products": [
+        "Electricity"
+      ],
+      "sources": [
+        "novoray-ipo-2019"
+      ],
+      "years": [
+        2019
+      ],
+      "details": [
+        "Lianyungang supply branch; the largest accounts-payable balance at June 30, 2019, for electricity charges."
       ]
     }
   ]

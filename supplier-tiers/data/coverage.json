@@ -3,17 +3,17 @@
   "summary": {
     "tracked": 109,
     "level1": 109,
-    "level2": 97,
-    "level3": 88,
+    "level2": 100,
+    "level3": 95,
     "upstream": [
-      67,
-      59,
-      49
+      73,
+      65,
+      59
     ],
     "downstream": [
-      89,
-      67,
-      67
+      91,
+      70,
+      68
     ],
     "noDocumentedCounterparty": [],
     "note": "Exact shortest-distance coverage, walking each direction separately. Combined coverage means at least one direction reaches that level. Missing paths are research gaps in this dataset, not proof that no supplier exists. Historical, planned and design-enablement links remain qualified by their evidence; paths do not establish simultaneous shipments or a product bill of materials."
@@ -24,7 +24,7 @@
       "vaultId": "airliquide",
       "name": "Air Liquide",
       "suppliers": 1,
-      "customers": 2,
+      "customers": 3,
       "documented": true,
       "levels": [
         1,
@@ -32,8 +32,8 @@
         1
       ],
       "downstreamLevels": [
-        2,
-        15,
+        3,
+        16,
         71
       ],
       "upstreamPaths": [
@@ -87,7 +87,7 @@
       ],
       "downstreamLevels": [
         2,
-        15,
+        16,
         71
       ],
       "upstreamPaths": [
@@ -182,7 +182,7 @@
       "downstreamLevels": [
         4,
         5,
-        64
+        65
       ],
       "upstreamPaths": [
         [
@@ -231,12 +231,12 @@
       "levels": [
         7,
         83,
-        38
+        45
       ],
       "downstreamLevels": [
         18,
         8,
-        40
+        41
       ],
       "upstreamPaths": [
         [
@@ -279,17 +279,17 @@
       "id": "system-amec",
       "vaultId": "amec",
       "name": "AMEC",
-      "suppliers": 1,
-      "customers": 0,
+      "suppliers": 6,
+      "customers": 1,
       "documented": true,
       "levels": [
-        1,
+        6,
         2,
         0
       ],
       "downstreamLevels": [
-        0,
-        0,
+        1,
+        1,
         0
       ],
       "upstreamPaths": [
@@ -305,16 +305,21 @@
         null
       ],
       "downstreamPaths": [
-        null,
-        null,
+        [
+          "system-amec",
+          "system-nexchip"
+        ],
+        [
+          "system-amec",
+          "system-nexchip",
+          "himax-technologies-inc"
+        ],
         null
       ],
       "missingUpstreamLevels": [
         3
       ],
       "missingDownstreamLevels": [
-        1,
-        2,
         3
       ]
     },
@@ -374,7 +379,7 @@
       "levels": [
         1,
         72,
-        25
+        33
       ],
       "downstreamLevels": [
         1,
@@ -426,7 +431,7 @@
       ],
       "downstreamLevels": [
         1,
-        15,
+        16,
         72
       ],
       "upstreamPaths": [
@@ -475,8 +480,8 @@
       "documented": true,
       "levels": [
         187,
-        139,
-        31
+        140,
+        49
       ],
       "downstreamLevels": [
         0,
@@ -517,7 +522,7 @@
       "vaultId": "amat",
       "name": "Applied Materials",
       "suppliers": 3,
-      "customers": 3,
+      "customers": 4,
       "documented": true,
       "levels": [
         3,
@@ -525,8 +530,8 @@
         0
       ],
       "downstreamLevels": [
-        3,
-        18,
+        4,
+        19,
         70
       ],
       "upstreamPaths": [
@@ -624,7 +629,7 @@
       "levels": [
         11,
         81,
-        13
+        21
       ],
       "downstreamLevels": [
         4,
@@ -682,7 +687,7 @@
       ],
       "downstreamLevels": [
         2,
-        18,
+        19,
         69
       ],
       "upstreamPaths": [
@@ -736,7 +741,7 @@
       ],
       "downstreamLevels": [
         4,
-        19,
+        20,
         73
       ],
       "upstreamPaths": [
@@ -854,13 +859,13 @@
       "id": "robert-bosch-gmbh",
       "vaultId": "bosch",
       "name": "Bosch",
-      "suppliers": 4,
+      "suppliers": 5,
       "customers": 1,
       "documented": true,
       "levels": [
-        4,
-        14,
-        72
+        5,
+        22,
+        73
       ],
       "downstreamLevels": [
         1,
@@ -908,7 +913,7 @@
       "levels": [
         7,
         78,
-        33
+        41
       ],
       "downstreamLevels": [
         2,
@@ -966,7 +971,7 @@
       ],
       "downstreamLevels": [
         2,
-        40,
+        41,
         46
       ],
       "upstreamPaths": [
@@ -1060,7 +1065,7 @@
       ],
       "downstreamLevels": [
         2,
-        15,
+        16,
         71
       ],
       "upstreamPaths": [
@@ -1183,7 +1188,7 @@
       "vaultId": "dupont",
       "name": "DuPont",
       "suppliers": 0,
-      "customers": 1,
+      "customers": 2,
       "documented": true,
       "levels": [
         0,
@@ -1191,8 +1196,8 @@
         0
       ],
       "downstreamLevels": [
-        1,
-        15,
+        2,
+        16,
         72
       ],
       "upstreamPaths": [
@@ -1238,7 +1243,7 @@
       ],
       "downstreamLevels": [
         1,
-        15,
+        16,
         72
       ],
       "upstreamPaths": [
@@ -1324,7 +1329,7 @@
       ],
       "downstreamLevels": [
         4,
-        27,
+        28,
         66
       ],
       "upstreamPaths": [
@@ -1419,8 +1424,8 @@
       "documented": true,
       "levels": [
         1,
-        0,
-        0
+        9,
+        2
       ],
       "downstreamLevels": [
         3,
@@ -1432,8 +1437,17 @@
           "system-gf",
           "system-nsig"
         ],
-        null,
-        null
+        [
+          "system-gf",
+          "system-nsig",
+          "wacker-chemie-ag"
+        ],
+        [
+          "system-gf",
+          "system-nsig",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -1452,31 +1466,31 @@
           "system-nvidia"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
       "id": "system-globalwafers",
       "vaultId": "globalwafers",
       "name": "GlobalWafers",
-      "suppliers": 0,
-      "customers": 2,
+      "suppliers": 1,
+      "customers": 4,
       "documented": true,
       "levels": [
-        0,
+        1,
         0,
         0
       ],
       "downstreamLevels": [
-        2,
-        10,
-        43
+        4,
+        21,
+        58
       ],
       "upstreamPaths": [
-        null,
+        [
+          "system-globalwafers",
+          "sino-american-silicon-products-inc"
+        ],
         null,
         null
       ],
@@ -1498,7 +1512,6 @@
         ]
       ],
       "missingUpstreamLevels": [
-        1,
         2,
         3
       ],
@@ -1562,7 +1575,7 @@
       "levels": [
         1,
         1,
-        0
+        9
       ],
       "downstreamLevels": [
         1,
@@ -1579,7 +1592,12 @@
           "semiconductor-manufacturing-international-corporation",
           "system-nsig"
         ],
-        null
+        [
+          "hisilicon-technologies-co-ltd",
+          "semiconductor-manufacturing-international-corporation",
+          "system-nsig",
+          "wacker-chemie-ag"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -1589,9 +1607,7 @@
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         2,
         3
@@ -1653,7 +1669,7 @@
       "levels": [
         5,
         79,
-        86
+        93
       ],
       "downstreamLevels": [
         0,
@@ -1698,8 +1714,8 @@
       "documented": true,
       "levels": [
         3,
-        1,
-        0
+        10,
+        2
       ],
       "downstreamLevels": [
         0,
@@ -1716,16 +1732,19 @@
           "hubei-xingfu-electronic-materials",
           "hubei-xingfa-chemicals"
         ],
-        null
+        [
+          "system-huahong",
+          "system-nsig",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         null,
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         1,
         2,
@@ -1925,7 +1944,7 @@
       "levels": [
         1,
         72,
-        25
+        33
       ],
       "downstreamLevels": [
         3,
@@ -1979,7 +1998,7 @@
       "levels": [
         66,
         80,
-        11
+        18
       ],
       "downstreamLevels": [
         5,
@@ -2027,13 +2046,13 @@
       "id": "jcet-group-company-limited",
       "vaultId": "jcet",
       "name": "JCET",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 1,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        1,
+        2,
+        3
       ],
       "downstreamLevels": [
         1,
@@ -2041,9 +2060,21 @@
         0
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "jcet-group-company-limited",
+          "jiangsu-huahai-chengke-new-materials-co-ltd"
+        ],
+        [
+          "jcet-group-company-limited",
+          "jiangsu-huahai-chengke-new-materials-co-ltd",
+          "jiangsu-novoray-new-material-co-ltd"
+        ],
+        [
+          "jcet-group-company-limited",
+          "jiangsu-huahai-chengke-new-materials-co-ltd",
+          "jiangsu-novoray-new-material-co-ltd",
+          "xinyi-baoqun-quartz-co-ltd"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -2053,11 +2084,7 @@
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         2,
         3
@@ -2077,7 +2104,7 @@
       ],
       "downstreamLevels": [
         1,
-        15,
+        16,
         72
       ],
       "upstreamPaths": [
@@ -2119,7 +2146,7 @@
       "levels": [
         1,
         6,
-        76
+        90
       ],
       "downstreamLevels": [
         1,
@@ -2171,7 +2198,7 @@
       ],
       "downstreamLevels": [
         2,
-        18,
+        19,
         70
       ],
       "upstreamPaths": [
@@ -2217,7 +2244,7 @@
       ],
       "downstreamLevels": [
         2,
-        18,
+        19,
         70
       ],
       "upstreamPaths": [
@@ -2309,7 +2336,7 @@
       ],
       "downstreamLevels": [
         3,
-        17,
+        18,
         70
       ],
       "upstreamPaths": [
@@ -2403,7 +2430,7 @@
       ],
       "downstreamLevels": [
         2,
-        15,
+        16,
         71
       ],
       "upstreamPaths": [
@@ -2485,7 +2512,7 @@
       "levels": [
         2,
         74,
-        33
+        41
       ],
       "downstreamLevels": [
         1,
@@ -2539,7 +2566,7 @@
       "levels": [
         4,
         79,
-        27
+        35
       ],
       "downstreamLevels": [
         1,
@@ -2633,7 +2660,7 @@
       "levels": [
         2,
         1,
-        0
+        9
       ],
       "downstreamLevels": [
         1,
@@ -2650,7 +2677,12 @@
           "semiconductor-manufacturing-international-corporation",
           "system-nsig"
         ],
-        null
+        [
+          "microchip-technology-incorporated",
+          "semiconductor-manufacturing-international-corporation",
+          "system-nsig",
+          "wacker-chemie-ag"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -2660,9 +2692,7 @@
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         2,
         3
@@ -2677,8 +2707,8 @@
       "documented": true,
       "levels": [
         7,
-        21,
-        78
+        38,
+        76
       ],
       "downstreamLevels": [
         3,
@@ -2737,7 +2767,7 @@
       "downstreamLevels": [
         1,
         3,
-        43
+        44
       ],
       "upstreamPaths": [
         [
@@ -2827,7 +2857,7 @@
       "vaultId": "naura",
       "name": "NAURA",
       "suppliers": 1,
-      "customers": 0,
+      "customers": 1,
       "documented": true,
       "levels": [
         1,
@@ -2835,8 +2865,8 @@
         0
       ],
       "downstreamLevels": [
-        0,
-        0,
+        1,
+        1,
         0
       ],
       "upstreamPaths": [
@@ -2852,16 +2882,21 @@
         null
       ],
       "downstreamPaths": [
-        null,
-        null,
+        [
+          "system-naura",
+          "system-nexchip"
+        ],
+        [
+          "system-naura",
+          "system-nexchip",
+          "himax-technologies-inc"
+        ],
         null
       ],
       "missingUpstreamLevels": [
         3
       ],
       "missingDownstreamLevels": [
-        1,
-        2,
         3
       ]
     },
@@ -2869,13 +2904,13 @@
       "id": "system-nexchip",
       "vaultId": "nexchip",
       "name": "Nexchip",
-      "suppliers": 0,
+      "suppliers": 10,
       "customers": 1,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        10,
+        11,
+        4
       ],
       "downstreamLevels": [
         1,
@@ -2883,9 +2918,21 @@
         0
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-nexchip",
+          "system-globalwafers"
+        ],
+        [
+          "system-nexchip",
+          "system-globalwafers",
+          "sino-american-silicon-products-inc"
+        ],
+        [
+          "system-nexchip",
+          "system-siltronic",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -2895,11 +2942,7 @@
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         2,
         3
@@ -3001,23 +3044,35 @@
       "id": "system-nsig",
       "vaultId": "nsig",
       "name": "NSIG",
-      "suppliers": 0,
-      "customers": 7,
+      "suppliers": 9,
+      "customers": 12,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        9,
+        2,
+        1
       ],
       "downstreamLevels": [
-        7,
+        12,
         30,
         66
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-nsig",
+          "wacker-chemie-ag"
+        ],
+        [
+          "system-nsig",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ],
+        [
+          "system-nsig",
+          "wacker-chemie-ag",
+          "statkraft-as",
+          "andritz-ag"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -3036,11 +3091,7 @@
           "huawei-technologies-co-ltd"
         ]
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -3053,12 +3104,12 @@
       "levels": [
         9,
         87,
-        40
+        62
       ],
       "downstreamLevels": [
         30,
         9,
-        13
+        14
       ],
       "upstreamPaths": [
         [
@@ -3107,7 +3158,7 @@
       "levels": [
         3,
         72,
-        25
+        33
       ],
       "downstreamLevels": [
         10,
@@ -3205,7 +3256,7 @@
       ],
       "downstreamLevels": [
         2,
-        15,
+        16,
         71
       ],
       "upstreamPaths": [
@@ -3241,11 +3292,11 @@
       "id": "system-pti",
       "vaultId": "pti",
       "name": "Powertech (PTI)",
-      "suppliers": 0,
+      "suppliers": 16,
       "customers": 3,
       "documented": true,
       "levels": [
-        0,
+        16,
         0,
         0
       ],
@@ -3255,7 +3306,10 @@
         33
       ],
       "upstreamPaths": [
-        null,
+        [
+          "system-pti",
+          "system-shinko"
+        ],
         null,
         null
       ],
@@ -3277,7 +3331,6 @@
         ]
       ],
       "missingUpstreamLevels": [
-        1,
         2,
         3
       ],
@@ -3293,7 +3346,7 @@
       "levels": [
         8,
         87,
-        40
+        61
       ],
       "downstreamLevels": [
         4,
@@ -3438,7 +3491,7 @@
       "levels": [
         10,
         73,
-        28
+        36
       ],
       "downstreamLevels": [
         27,
@@ -3487,7 +3540,7 @@
       "vaultId": "resonac",
       "name": "Resonac",
       "suppliers": 0,
-      "customers": 1,
+      "customers": 2,
       "documented": true,
       "levels": [
         0,
@@ -3495,9 +3548,9 @@
         0
       ],
       "downstreamLevels": [
-        1,
-        15,
-        72
+        2,
+        18,
+        71
       ],
       "upstreamPaths": [
         null,
@@ -3538,7 +3591,7 @@
       "levels": [
         13,
         18,
-        76
+        83
       ],
       "downstreamLevels": [
         4,
@@ -3587,7 +3640,7 @@
       "vaultId": "samsungem",
       "name": "Samsung Electro-Mech",
       "suppliers": 0,
-      "customers": 1,
+      "customers": 2,
       "documented": true,
       "levels": [
         0,
@@ -3595,9 +3648,9 @@
         0
       ],
       "downstreamLevels": [
-        1,
-        0,
-        0
+        2,
+        3,
+        4
       ],
       "upstreamPaths": [
         null,
@@ -3609,18 +3662,24 @@
           "samsung-electro-mechanics-company-limited",
           "apple-inc"
         ],
-        null,
-        null
+        [
+          "samsung-electro-mechanics-company-limited",
+          "system-pti",
+          "micron-technology-incorporated"
+        ],
+        [
+          "samsung-electro-mechanics-company-limited",
+          "system-pti",
+          "micron-technology-incorporated",
+          "qualcomm-incorporated"
+        ]
       ],
       "missingUpstreamLevels": [
         1,
         2,
         3
       ],
-      "missingDownstreamLevels": [
-        2,
-        3
-      ]
+      "missingDownstreamLevels": []
     },
     {
       "id": "shin-etsu-chemical-co-ltd",
@@ -3636,7 +3695,7 @@
       ],
       "downstreamLevels": [
         2,
-        18,
+        19,
         70
       ],
       "upstreamPaths": [
@@ -3673,7 +3732,7 @@
       "vaultId": "shinko",
       "name": "Shinko Electric",
       "suppliers": 0,
-      "customers": 1,
+      "customers": 3,
       "documented": true,
       "levels": [
         0,
@@ -3681,9 +3740,9 @@
         0
       ],
       "downstreamLevels": [
-        1,
-        5,
-        2
+        3,
+        9,
+        7
       ],
       "upstreamPaths": [
         null,
@@ -3728,7 +3787,7 @@
       ],
       "downstreamLevels": [
         1,
-        15,
+        16,
         71
       ],
       "upstreamPaths": [
@@ -3773,7 +3832,7 @@
       "vaultId": "siltronic",
       "name": "Siltronic",
       "suppliers": 1,
-      "customers": 4,
+      "customers": 5,
       "documented": true,
       "levels": [
         1,
@@ -3781,8 +3840,8 @@
         1
       ],
       "downstreamLevels": [
-        4,
-        15,
+        5,
+        16,
         38
       ],
       "upstreamPaths": [
@@ -3832,7 +3891,7 @@
       "levels": [
         4,
         6,
-        75
+        89
       ],
       "downstreamLevels": [
         2,
@@ -3977,8 +4036,8 @@
       "documented": true,
       "levels": [
         1,
-        0,
-        0
+        9,
+        2
       ],
       "downstreamLevels": [
         3,
@@ -3990,8 +4049,17 @@
           "semiconductor-manufacturing-international-corporation",
           "system-nsig"
         ],
-        null,
-        null
+        [
+          "semiconductor-manufacturing-international-corporation",
+          "system-nsig",
+          "wacker-chemie-ag"
+        ],
+        [
+          "semiconductor-manufacturing-international-corporation",
+          "system-nsig",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -4010,10 +4078,7 @@
           "qualcomm-incorporated"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -4070,7 +4135,7 @@
       ],
       "downstreamLevels": [
         6,
-        36,
+        37,
         52
       ],
       "upstreamPaths": [
@@ -4111,8 +4176,8 @@
       "documented": true,
       "levels": [
         5,
-        1,
-        1
+        9,
+        2
       ],
       "downstreamLevels": [
         11,
@@ -4126,12 +4191,12 @@
         ],
         [
           "stmicroelectronics-n-v",
-          "system-siltronic",
+          "system-nsig",
           "wacker-chemie-ag"
         ],
         [
           "stmicroelectronics-n-v",
-          "system-siltronic",
+          "system-nsig",
           "wacker-chemie-ag",
           "statkraft-as"
         ]
@@ -4170,7 +4235,7 @@
       ],
       "downstreamLevels": [
         2,
-        18,
+        19,
         72
       ],
       "upstreamPaths": [
@@ -4304,7 +4369,7 @@
       ],
       "downstreamLevels": [
         3,
-        43,
+        44,
         44
       ],
       "upstreamPaths": [
@@ -4358,7 +4423,7 @@
       ],
       "downstreamLevels": [
         1,
-        15,
+        16,
         72
       ],
       "upstreamPaths": [
@@ -4400,7 +4465,7 @@
       "levels": [
         2,
         14,
-        82
+        89
       ],
       "downstreamLevels": [
         0,
@@ -4420,7 +4485,7 @@
         [
           "system-tesla",
           "stmicroelectronics-n-v",
-          "system-siltronic",
+          "system-nsig",
           "wacker-chemie-ag"
         ]
       ],
@@ -4446,7 +4511,7 @@
       "levels": [
         3,
         8,
-        4
+        12
       ],
       "downstreamLevels": [
         1,
@@ -4498,7 +4563,7 @@
       ],
       "downstreamLevels": [
         1,
-        15,
+        16,
         72
       ],
       "upstreamPaths": [
@@ -4544,7 +4609,7 @@
       ],
       "downstreamLevels": [
         3,
-        17,
+        18,
         70
       ],
       "upstreamPaths": [
@@ -4585,7 +4650,7 @@
       "documented": true,
       "levels": [
         3,
-        69,
+        78,
         78
       ],
       "downstreamLevels": [
@@ -4634,7 +4699,7 @@
       "levels": [
         3,
         15,
-        72
+        80
       ],
       "downstreamLevels": [
         0,
@@ -4675,15 +4740,15 @@
       "vaultId": "tsmc",
       "name": "TSMC",
       "suppliers": 72,
-      "customers": 15,
+      "customers": 16,
       "documented": true,
       "levels": [
         72,
-        25,
-        15
+        33,
+        17
       ],
       "downstreamLevels": [
-        15,
+        16,
         72,
         7
       ],
@@ -4733,8 +4798,8 @@
       "documented": true,
       "levels": [
         8,
-        4,
-        5
+        12,
+        6
       ],
       "downstreamLevels": [
         7,
@@ -4920,13 +4985,13 @@
       "id": "system-vis",
       "vaultId": "vis",
       "name": "Vanguard (VIS)",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 2,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        1,
+        72,
+        33
       ],
       "downstreamLevels": [
         2,
@@ -4934,9 +4999,21 @@
         3
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-vis",
+          "taiwan-semiconductor-manufacturing-company-limited"
+        ],
+        [
+          "system-vis",
+          "taiwan-semiconductor-manufacturing-company-limited",
+          "abb-ltd"
+        ],
+        [
+          "system-vis",
+          "taiwan-semiconductor-manufacturing-company-limited",
+          "applied-materials-inc",
+          "advanced-energy-industries"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -4955,11 +5032,7 @@
           "qualcomm-incorporated"
         ]
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -5017,7 +5090,7 @@
       "documented": true,
       "levels": [
         2,
-        5,
+        21,
         2
       ],
       "downstreamLevels": [
@@ -5160,13 +5233,13 @@
       "id": "system-ymtc",
       "vaultId": "ymtc",
       "name": "YMTC",
-      "suppliers": 1,
+      "suppliers": 2,
       "customers": 0,
       "documented": true,
       "levels": [
-        1,
-        1,
-        0
+        2,
+        10,
+        2
       ],
       "downstreamLevels": [
         0,
@@ -5183,16 +5256,19 @@
           "hubei-xingfu-electronic-materials",
           "hubei-xingfa-chemicals"
         ],
-        null
+        [
+          "system-ymtc",
+          "system-nsig",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         null,
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         1,
         2,

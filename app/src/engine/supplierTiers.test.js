@@ -403,11 +403,20 @@ describe('the export-control hole is real and visible', () => {
   /* The most honest thing in the dataset is what is missing from it.
      A future edit that quietly fills Huawei's upstream with plausible
      unsourced suppliers would pass every other test here. */
-  it('leaves Huawei with at most one documented supplier step', () => {
+  /* This used to cap Huawei's total upstream reach at four firms. Once
+     NSIG's 2020 prospectus documented SMIC's wafer supply, that number
+     grew with SMIC's own chain while Huawei's own position stayed the
+     same. The test now pins Huawei's position directly: one documented
+     supplier, HiSilicon, and nothing further upstream that does not come
+     through SMIC. */
+  it('leaves Huawei with one documented supplier, reached only through SMIC', () => {
     const huawei = 'huawei-technologies-co-ltd';
+    const hisilicon = 'hisilicon-technologies-co-ltd';
+    const smic = 'semiconductor-manufacturing-international-corporation';
     expect(index.companies[huawei]).toBeTruthy();
-    const reach = reachableCount(index, huawei, 'upstream');
-    expect(reach).toBeLessThanOrEqual(4);
+    expect(index.suppliersOf[huawei].map((e) => e.supplier)).toEqual([hisilicon]);
+    expect(index.suppliersOf[hisilicon].map((e) => e.supplier)).toEqual([smic]);
+    expect(reachableCount(index, huawei, 'upstream')).toBe(reachableCount(index, smic, 'upstream') + 2);
   });
 
   it('carries Huawei’s only documented chain through a teardown and a government rule', () => {
@@ -678,12 +687,90 @@ describe('upstream depth pass, 2026-12-04', () => {
     }
   });
 
+  /* 27 documents carry this date: 17 from this pass and 10 from the
+     Chinese and Taiwanese filings pass that followed it. */
   it('dates every document in this pass and quotes it', () => {
     const pass = Object.entries(PUBLIC_SUPPLIER_TIERS.sources).filter(([, s]) => s.retrieved === '2026-12-04');
-    expect(pass.length).toBe(17);
+    expect(pass.length).toBe(27);
     for (const [id, s] of pass) {
       expect(s.seen, id).toBe('fetched');
       expect(s.quote?.length, id).toBeGreaterThan(30);
     }
+  });
+});
+
+describe('Chinese and Taiwanese filings pass, 2026-12-04', () => {
+  const rows = () => systemCompanyCoverage(index);
+  const row = (vaultId) => rows().find((r) => r.vaultId === vaultId);
+  const pair = (s, c) => PUBLIC_SUPPLIER_TIERS.edges.find((e) => e.supplier === s && e.customer === c);
+  const stake = Object.fromEntries(SNAPSHOT.companies.map((c) => [c.id, Math.max(0, ...Object.values(c.stakes || {}))]));
+  const PASS = [
+    'nsig-ipo-2020-suppliers', 'nsig-ipo-2020-customers', 'nexchip-ipo-2023', 'nxp-vis-vsmc-2024',
+    'tsmc-6k-2025-05-vsmc', 'pti-annual-report-2025', 'globalwafers-annual-report-2025', 'amec-ipo-2019',
+    'huahai-chengke-ipo-2023', 'novoray-ipo-2019',
+  ];
+
+  it('raises the floor of material producers with all three upstream levels', () => {
+    const material = rows().filter((r) => stake[r.vaultId] >= 0.02);
+    expect(material.length).toBe(102);
+    expect(material.filter((r) => r.levels.every((n) => n > 0)).length).toBeGreaterThanOrEqual(58);
+  });
+
+  it('carries NSIG and the fabs behind it to level three', () => {
+    for (const id of ['nsig', 'smic', 'huahong', 'ymtc', 'gf', 'hisilicon', 'microchip', 'nexchip', 'vis', 'jcet']) {
+      expect(row(id).missingUpstreamLevels, id).toEqual([]);
+    }
+    const path = shortestSupplierPath(index, 'system-nsig', 'statkraft-as');
+    expect(path?.nodes).toEqual(['system-nsig', 'wacker-chemie-ag', 'statkraft-as']);
+  });
+
+  /* JCET names no supplier. It is reached from the other side: its
+     moulding-compound supplier's prospectus names it as a customer. */
+  it('reaches JCET through its supplier\'s prospectus', () => {
+    const path = shortestSupplierPath(index, 'jcet-group-company-limited', 'xinyi-baoqun-quartz-co-ltd');
+    expect(path?.nodes).toEqual([
+      'jcet-group-company-limited', 'jiangsu-huahai-chengke-new-materials-co-ltd',
+      'jiangsu-novoray-new-material-co-ltd', 'xinyi-baoqun-quartz-co-ltd',
+    ]);
+    expect(PUBLIC_SUPPLIER_TIERS.sources['huahai-chengke-ipo-2023'].quote).toMatch(/长电科技/);
+  });
+
+  it('merges a second document into an existing pair instead of adding an edge', () => {
+    const tsmc = 'taiwan-semiconductor-manufacturing-company-limited';
+    const pairs = PUBLIC_SUPPLIER_TIERS.edges.filter((e) => e.supplier === 'system-nsig' && e.customer === tsmc);
+    expect(pairs).toHaveLength(1);
+    expect(pairs[0].sources).toContain('nsig-ipo-2020-customers');
+    expect(pairs[0].sources.length).toBeGreaterThan(1);
+    expect(pair(tsmc, 'system-vis').sources).toEqual(['nxp-vis-vsmc-2024', 'tsmc-6k-2025-05-vsmc']);
+  });
+
+  /* Prospectus tables describe the years before listing, so no edge this
+     pass touches may claim a year later than the newest of its documents. */
+  it('dates every edge no later than its document', () => {
+    const src = PUBLIC_SUPPLIER_TIERS.sources;
+    for (const e of PUBLIC_SUPPLIER_TIERS.edges.filter((x) => x.sources.some((s) => PASS.includes(s)))) {
+      const latest = Math.max(...e.sources.map((s) => Number(String(src[s].published ?? src[s].retrieved).slice(0, 4))));
+      expect(Math.max(...e.years), `${e.supplier} -> ${e.customer}`).toBeLessThanOrEqual(latest);
+    }
+  });
+
+  it('cites a fetched primary document with a quote for every source', () => {
+    for (const id of PASS) {
+      const s = PUBLIC_SUPPLIER_TIERS.sources[id];
+      expect(s, id).toBeTruthy();
+      expect(s.seen, id).toBe('fetched');
+      expect(s.retrieved, id).toBe('2026-12-04');
+      expect(s.quote?.length, id).toBeGreaterThan(30);
+      expect(['P1-self', 'P1-buyer', 'P1-supplier'], id).toContain(s.evidence);
+    }
+  });
+
+  /* Read and rejected: coded or withheld names stay out. */
+  it('keeps the documents that named no supplier out of the data', () => {
+    expect(row('cxmt').suppliers).toBe(1);
+    expect(row('kyec').suppliers).toBe(0);
+    expect(row('luxshare').suppliers).toBe(0);
+    const names = Object.values(PUBLIC_SUPPLIER_TIERS.companies).map((c) => c.name);
+    expect(names.filter((n) => /\bGTS\b|Umesato/.test(n))).toEqual([]);
   });
 });
