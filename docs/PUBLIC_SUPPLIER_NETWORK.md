@@ -1,6 +1,6 @@
 # Public supplier network
 
-Updated 2026-11-25. This guide describes the documented supplier network.
+Updated 2026-12-04. This guide describes the documented supplier network.
 It is no longer a workspace of its own: it is the **Network** section of a
 company profile, drawn around the company whose profile is open. The public
 graph is separate from the propagation model defined in
@@ -11,24 +11,24 @@ graph is separate from the propagation model defined in
 | Record | Current count |
 | --- | ---: |
 | System companies eligible for tracking and centring | 109 |
-| Companies with profiles in the public registry | 452 |
-| Documented relationships | 612 |
-| Public source documents | 141 |
+| Companies with profiles in the public registry | 462 |
+| Documented relationships | 639 |
+| Public source documents | 158 |
 | System companies with a documented connection | 109 |
-| System companies reaching level 2 in either direction | 92 |
-| System companies reaching level 3 in either direction | 81 |
+| System companies reaching level 2 in either direction | 97 |
+| System companies reaching level 3 in either direction | 88 |
 | System companies with no documented connection | 0 |
 
 All 109 tracked companies now have at least one sourced connection. **This is
-not complete three-level coverage**: 17 still lack level 2 in either direction,
-and 28 lack level 3. The additional registry companies provide context and
+not complete three-level coverage**: 12 still lack level 2 in either direction,
+and 21 lack level 3. The additional registry companies provide context and
 profiles; they do not acquire tracking controls or modeled scores.
 
 | Direction | Level 1 | Level 2 | Level 3 |
 | --- | ---: | ---: | ---: |
-| Upstream suppliers | 63 | 48 | 36 |
-| Downstream customers | 89 | 64 | 61 |
-| At least one direction | 109 | 92 | 81 |
+| Upstream suppliers | 67 | 59 | 49 |
+| Downstream customers | 89 | 67 | 67 |
+| At least one direction | 109 | 97 | 88 |
 
 Each count is the number of tracked companies with at least one firm at that
 exact shortest distance. A company can appear in both directional rows; those
@@ -65,7 +65,10 @@ standard public-company profile; unresearched ownership remains unknown.
 
 Remaining third-level gaps (in both directions):
 
-AMEC, AT&S, Biren, Cambricon, CEA-Leti, CXMT, Empyrean, HiSilicon (Huawei), Hitachi High-Tech, Hua Hong, IBM Research, Inari Amertron, JCET, Kioxia, KYEC, Luxshare, Microchip, Nanya, NAURA, Nexchip, Nikon, Nova, onsemi, Rapidus, Samsung Electro-Mech, Shinko Electric, SMIC, Sony Semiconductor, Sumitomo Chemical, UNISOC, UTAC, Winbond, YMTC.
+AMEC, AT&S, Biren, Cambricon, CEA-Leti, CXMT, Empyrean, HiSilicon (Huawei), Hua Hong, IBM Research, JCET, Luxshare, Microchip, NAURA, Nexchip, onsemi, Rapidus, Samsung Electro-Mech, Sony Semiconductor, Sumitomo Chemical, YMTC.
+
+The upstream gaps among material producers are listed in the
+[December 4 upstream pass](#upstream-depth-pass-2026-12-04).
 
 ## Explore the chain
 
@@ -141,6 +144,7 @@ Chaining disclosures from different years does not establish simultaneous trade.
 | `supplier-tiers/data/company-crosswalk.json` | Reviewed mapping from public legal entities to system IDs |
 | `supplier-tiers/expand-coverage.mjs` | November 25 primary-source expansion and explicit historical/announced relationship qualifications |
 | `supplier-tiers/expand-renesas.mjs` | One company in both directions: the Renesas pass, ten of whose fourteen edges are downstream |
+| `supplier-tiers/expand-upstream.mjs` | December 4 upstream depth pass: suppliers behind the suppliers where chains stopped, including electricity under the `energy` layer |
 | `supplier-tiers/coverage.mjs` | Shared directional coverage and example-path calculation |
 | `supplier-tiers/data/{companies,edges,sources,coverage}.json` | Generated research outputs and all-company coverage ledger |
 | `app/src/data/publicSupplierTiers.json` | Generated application dataset |
@@ -410,6 +414,124 @@ The drawn result is recorded at
 [`after/company-renesas-1366x936.png`](screenshots/after/company-renesas-1366x936.png):
 six firms to the left of Renesas, ten to the right.
 
+## Upstream depth pass: 2026-12-04
+
+The target for this pass is upstream depth for the companies that make
+things at scale. 102 of the 109 tracked companies have a modeled share
+of at least 2% in some production stage. The seven below that line are
+Ansys, Biren, Cambricon, Empyrean, Inari, Rapidus and UTAC. For each of
+the 102, the goal is a documented supplier at the first, second and
+third upstream steps. Before the pass, 36 of them had all three. After
+it, 48 do.
+
+| Material producers (102) | Upstream L1 | L2 | L3 | All three |
+| --- | ---: | ---: | ---: | ---: |
+| Before | 59 | 46 | 36 | 36 |
+| After | 63 | 57 | 48 | 48 |
+
+Most chains did not stop at the tracked company. They stopped one step
+behind it, at a supplier with no documented supplier of its own. So this
+pass went after those dead ends first, because one document behind a dead
+end deepens every chain that runs through it. It added 17 documents,
+10 firms and 27 new supplier-customer pairs, and refreshed 7 existing
+pairs. Every document was fetched and read on 2026-12-04, and each source
+carries a verbatim quote.
+
+- **Silicon Motion's foundries.** Its fiscal 2025 20-F names TSMC and
+  SMIC as the primary foundries "that manufacture most of our
+  semiconductors". It also names its assembly-and-test houses and its
+  ten-percent customers: Micron, Kioxia and, in 2023, SK hynix. Kioxia
+  and SK hynix now reach TSMC's own suppliers at the third step.
+- **ChipMOS's equipment and power.** Advantest testers, Shinkawa and
+  Kulicke & Soffa wire bonders, Shibaura assembly equipment, and "its
+  electricity supplier, the Taiwan Power Company". Nanya and Winbond,
+  which ChipMOS assembles for, now reach Taipower's suppliers.
+- **The FPGA inside the emulators.** Synopsys (HAPS-200 and ZeBu-200),
+  Cadence (Protium X3) and Siemens EDA (Veloce proFPGA CS) each name the
+  AMD Versal Premium VP1902 their hardware is built on.
+- **Arm's compute.** AWS states that Arm runs "the vast majority of its
+  electronic design automation (EDA) workloads" on AWS. For an IP
+  licensor, design compute is the production input. The edge says it is
+  a cloud service, not shipped goods. UNISOC reaches a third level
+  through Arm.
+- **Contract manufacturers.** Celestica's DS5000 switch is built on
+  Broadcom Tomahawk 5 and Intel Xeon D. That deepens ASM International,
+  which Celestica manufactures for. Teradyne's 10-K names Flex and Plexus
+  as the builders of its tester families.
+
+### Electricity is a supply relationship
+
+Earlier passes left utilities out. Power is one of the largest inputs to
+several stages, though. Wacker makes silicon metal, the feedstock of
+hyperpure polysilicon, "in an energy-intensive process". An air-separation
+plant runs mainly on electricity. So where a company's own filing or a
+signed power purchase agreement names the supplier, the edge is recorded.
+These firms sit under a new `energy` layer, drawn with construction and
+services. The firms that build those suppliers' turbines and power plants
+follow the same rule as fab equipment does for a fab.
+
+| Chain | Documented steps |
+| --- | --- |
+| Siltronic | Wacker ← Statkraft (2.35 TWh, about 40% of the Holla site's power, 2022-2027) ← ANDRITZ (Svartisen turbine refurbishment, 2025) |
+| Air Liquide | Vattenfall (Hollandse Kust Zuid power purchase agreements, 2021 and 2022) ← Vestas (Nordlicht 1 turbines, 2025) ← ZF (gearbox repairs and replacement units, 2018) |
+| UMC, ChipMOS | Taiwan Power Company ← Mitsubishi Heavy Industries and CTCI (Tung Hsiao combined-cycle units, in operation since 2018 and expanded under a 2025 contract) |
+
+These are company-level paths, like every other path here. The Statkraft
+plant ANDRITZ is refurbishing is Svartisen, not Svean, which supplies
+Wacker. The Vestas turbines go to Nordlicht, not to the wind farm that
+powers Air Liquide's Dutch sites. And the Vattenfall agreements cover
+those Dutch sites, not Air Liquide's semiconductor-gas plants in Asia.
+
+### Read and rejected
+
+- **DuPont → Hemlock.** Hemlock's 2020 release covers its purchase of
+  DuPont's trichlorosilane business. It calls TCS Hemlock's "main raw
+  material" but never says DuPont sold Hemlock any. An acquisition is not
+  supply.
+- **Kinsus, Nan Ya PCB, Unimicron → ASE.** ASE's 2025 20-F names them as
+  "a limited number of suppliers" of IC substrates. That sentence is a
+  risk factor about the market's supply base, not a statement that ASE
+  buys from them.
+- **Taipower → KYEC.** KYEC's annual report models "Taipower's electricity
+  tariff" in a climate scenario. A scenario assumption does not name a
+  supplier, so KYEC still has none.
+- **CPC → Taipower, and QatarEnergy → CPC.** Taipower's pages saying CPC
+  supplies its gas could not be read: HTTP 403, an empty response, and
+  two timeouts on the sustainability-report PDF. The 27-year QatarEnergy
+  LNG agreement with CPC was read only in press reports. Both links
+  would give every Taiwanese company on the Taipower edge a third level;
+  they stay out until a party's own document is read.
+
+### What is still missing
+
+Among the 102 material producers:
+
+- **39 still have no documented supplier.** Most are equipment and
+  materials makers whose filings name customers, never suppliers: KLA,
+  Tokyo Electron, Kokusai, Canon, Nikon, Hitachi High-Tech, Ebara, Onto,
+  Nova, Shin-Etsu, GlobalWafers, SK Siltron, NSIG, JSR, TOK, Resonac,
+  Sumitomo Chemical, DuPont, Entegris and SK Materials. Also on the list:
+  the gas majors other than Air Liquide; the substrate makers (Ibiden,
+  Unimicron, Shinko, AT&S, Samsung Electro-Mechanics); the OSATs (Amkor,
+  SPIL, JCET, Powertech, KYEC); and IBM Research, Luxshare, Nexchip,
+  onsemi, Sony Semiconductor and Vanguard. The latest 10-Ks of Amkor,
+  onsemi, KLA, Onto, Entegris, DuPont, Air Products and Linde were
+  searched for named suppliers in this pass and name none.
+- **6 stop at the first step:** Applied Materials, ASML, GlobalFoundries,
+  Lam Research, SMIC and SUMCO. They stop behind Advanced Energy, Ichor,
+  UCT, ZEISS, TRUMPF, NSIG and Hemlock, none of which publishes its own
+  suppliers.
+- **9 stop at the second step:** AMEC, CEA-Leti, CXMT, HiSilicon, Hua
+  Hong, imec, Microchip, NAURA and YMTC.
+
+The most promising next documents are Chinese prospectuses, which name
+top-five suppliers with purchase shares. One is Xinhua's withdrawn STAR
+prospectus, which reportedly names NSIG as a customer of its
+electronic-grade polysilicon. Another is Fortune Precision's, for Tokyo
+Electron, Hitachi High-Tech and ASM. Taiwanese annual reports are a third
+source: their related-party notes name the group companies that supply
+wafers and parts.
+
 ## Profile audit: 2026-11-25
 
 All 447 public-network company records resolve to a profile with a name,
@@ -423,6 +545,6 @@ The separate vault evidence-note audit covers only 4 of 109 companies; that
 measures dedicated evidence notes, not availability of network relationship
 citations. The profile count must not be presented as fully researched dossiers.
 
-Current chain-depth coverage: 92 tracked companies reach a second
-level and 81 reach a third level in at least one direction. Profiles for all
+Current chain-depth coverage: 97 tracked companies reach a second
+level and 88 reach a third level in at least one direction. Profiles for all
 companies do not imply that every company has a documented three-level chain.

@@ -3,17 +3,17 @@
   "summary": {
     "tracked": 109,
     "level1": 109,
-    "level2": 92,
-    "level3": 81,
+    "level2": 97,
+    "level3": 88,
     "upstream": [
-      63,
-      48,
-      37
+      67,
+      59,
+      49
     ],
     "downstream": [
       89,
-      65,
-      62
+      67,
+      67
     ],
     "noDocumentedCounterparty": [],
     "note": "Exact shortest-distance coverage, walking each direction separately. Combined coverage means at least one direction reaches that level. Missing paths are research gaps in this dataset, not proof that no supplier exists. Historical, planned and design-enablement links remain qualified by their evidence; paths do not establish simultaneous shipments or a product bill of materials."
@@ -23,23 +23,35 @@
       "id": "system-airliquide",
       "vaultId": "airliquide",
       "name": "Air Liquide",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 2,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        1,
+        1,
+        1
       ],
       "downstreamLevels": [
         2,
-        14,
-        65
+        15,
+        71
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-airliquide",
+          "vattenfall-ab"
+        ],
+        [
+          "system-airliquide",
+          "vattenfall-ab",
+          "vestas-wind-systems-as"
+        ],
+        [
+          "system-airliquide",
+          "vattenfall-ab",
+          "vestas-wind-systems-as",
+          "zf-friedrichshafen-ag"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -58,11 +70,7 @@
           "samsung-electronics-company-limited"
         ]
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -79,8 +87,8 @@
       ],
       "downstreamLevels": [
         2,
-        14,
-        65
+        15,
+        71
       ],
       "upstreamPaths": [
         null,
@@ -121,7 +129,7 @@
       "levels": [
         2,
         13,
-        87
+        89
       ],
       "downstreamLevels": [
         1,
@@ -164,17 +172,17 @@
       "vaultId": "amazon",
       "name": "Amazon (AWS)",
       "suppliers": 3,
-      "customers": 3,
+      "customers": 4,
       "documented": true,
       "levels": [
         3,
         13,
-        87
+        88
       ],
       "downstreamLevels": [
-        3,
-        1,
-        13
+        4,
+        5,
+        64
       ],
       "upstreamPaths": [
         [
@@ -218,17 +226,17 @@
       "vaultId": "amd",
       "name": "AMD",
       "suppliers": 7,
-      "customers": 15,
+      "customers": 18,
       "documented": true,
       "levels": [
         7,
-        82,
-        35
+        83,
+        38
       ],
       "downstreamLevels": [
-        15,
-        5,
-        3
+        18,
+        8,
+        40
       ],
       "upstreamPaths": [
         [
@@ -260,8 +268,8 @@
         [
           "system-amd",
           "system-amazon",
-          "system-ansys",
-          "taiwan-semiconductor-manufacturing-company-limited"
+          "system-arm",
+          "system-mediatek"
         ]
       ],
       "missingUpstreamLevels": [],
@@ -324,8 +332,8 @@
       ],
       "downstreamLevels": [
         3,
-        3,
-        2
+        4,
+        3
       ],
       "upstreamPaths": [
         null,
@@ -339,14 +347,14 @@
         ],
         [
           "amkor-technology-incorporated",
-          "qualcomm-incorporated",
-          "samsung-electronics-company-limited"
+          "broadcom-limited",
+          "celestica-inc"
         ],
         [
           "amkor-technology-incorporated",
-          "qualcomm-incorporated",
-          "samsung-electronics-company-limited",
-          "system-amd"
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
         ]
       ],
       "missingUpstreamLevels": [
@@ -366,7 +374,7 @@
       "levels": [
         1,
         72,
-        23
+        25
       ],
       "downstreamLevels": [
         1,
@@ -418,8 +426,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         [
@@ -451,8 +459,8 @@
         [
           "system-ansys",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [],
@@ -468,7 +476,7 @@
       "levels": [
         187,
         139,
-        24
+        31
       ],
       "downstreamLevels": [
         0,
@@ -518,8 +526,8 @@
       ],
       "downstreamLevels": [
         3,
-        16,
-        64
+        18,
+        70
       ],
       "upstreamPaths": [
         [
@@ -556,23 +564,35 @@
       "id": "system-arm",
       "vaultId": "arm",
       "name": "Arm",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 4,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        1,
+        3,
+        12
       ],
       "downstreamLevels": [
         4,
         55,
-        9
+        10
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-arm",
+          "system-amazon"
+        ],
+        [
+          "system-arm",
+          "system-amazon",
+          "system-amd"
+        ],
+        [
+          "system-arm",
+          "system-amazon",
+          "system-amd",
+          "samsung-electronics-company-limited"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -591,11 +611,7 @@
           "qualcomm-incorporated"
         ]
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -603,17 +619,17 @@
       "vaultId": "ase",
       "name": "ASE",
       "suppliers": 11,
-      "customers": 3,
+      "customers": 4,
       "documented": true,
       "levels": [
         11,
-        79,
-        11
+        81,
+        13
       ],
       "downstreamLevels": [
-        3,
-        3,
-        2
+        4,
+        7,
+        3
       ],
       "upstreamPaths": [
         [
@@ -639,14 +655,14 @@
         ],
         [
           "advanced-semiconductor-engineering-technology-holding-co-ltd",
-          "qualcomm-incorporated",
-          "samsung-electronics-company-limited"
+          "broadcom-limited",
+          "celestica-inc"
         ],
         [
           "advanced-semiconductor-engineering-technology-holding-co-ltd",
-          "qualcomm-incorporated",
-          "samsung-electronics-company-limited",
-          "system-amd"
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
         ]
       ],
       "missingUpstreamLevels": [],
@@ -661,21 +677,30 @@
       "documented": true,
       "levels": [
         4,
-        0,
-        0
+        2,
+        70
       ],
       "downstreamLevels": [
         2,
-        16,
-        64
+        18,
+        69
       ],
       "upstreamPaths": [
         [
           "asm-international-n-v",
           "benchmark-electronics"
         ],
-        null,
-        null
+        [
+          "asm-international-n-v",
+          "celestica-inc",
+          "broadcom-limited"
+        ],
+        [
+          "asm-international-n-v",
+          "celestica-inc",
+          "broadcom-limited",
+          "advanced-semiconductor-engineering-technology-holding-co-ltd"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -694,10 +719,7 @@
           "semtech-corporation"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -714,8 +736,8 @@
       ],
       "downstreamLevels": [
         4,
-        17,
-        67
+        19,
+        73
       ],
       "upstreamPaths": [
         [
@@ -838,7 +860,7 @@
       "levels": [
         4,
         14,
-        70
+        72
       ],
       "downstreamLevels": [
         1,
@@ -881,17 +903,17 @@
       "vaultId": "broadcom",
       "name": "Broadcom",
       "suppliers": 7,
-      "customers": 1,
+      "customers": 2,
       "documented": true,
       "levels": [
         7,
         78,
-        29
+        33
       ],
       "downstreamLevels": [
+        2,
         1,
-        0,
-        0
+        2
       ],
       "upstreamPaths": [
         [
@@ -915,36 +937,54 @@
           "broadcom-limited",
           "apple-inc"
         ],
-        null,
-        null
+        [
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
+        ],
+        [
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v",
+          "intel-corporation"
+        ]
       ],
       "missingUpstreamLevels": [],
-      "missingDownstreamLevels": [
-        2,
-        3
-      ]
+      "missingDownstreamLevels": []
     },
     {
       "id": "system-cadence",
       "vaultId": "cadence",
       "name": "Cadence",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 2,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        1,
+        7,
+        82
       ],
       "downstreamLevels": [
         2,
-        39,
-        40
+        40,
+        46
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-cadence",
+          "system-amd"
+        ],
+        [
+          "system-cadence",
+          "system-amd",
+          "samsung-electronics-company-limited"
+        ],
+        [
+          "system-cadence",
+          "system-amd",
+          "samsung-electronics-company-limited",
+          "arteris-ip"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -958,16 +998,12 @@
         ],
         [
           "system-cadence",
-          "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "renesas-electronics-corporation",
+          "zf-friedrichshafen-ag",
+          "vestas-wind-systems-as"
         ]
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -1024,8 +1060,8 @@
       ],
       "downstreamLevels": [
         2,
-        14,
-        65
+        15,
+        71
       ],
       "upstreamPaths": [
         null,
@@ -1045,8 +1081,8 @@
         [
           "canon-inc",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -1156,8 +1192,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         null,
@@ -1177,8 +1213,8 @@
         [
           "system-dupont",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -1202,8 +1238,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         null,
@@ -1223,8 +1259,8 @@
         [
           "ebara-corporation",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -1288,8 +1324,8 @@
       ],
       "downstreamLevels": [
         4,
-        26,
-        60
+        27,
+        66
       ],
       "upstreamPaths": [
         null,
@@ -1330,12 +1366,12 @@
       "levels": [
         2,
         8,
-        85
+        86
       ],
       "downstreamLevels": [
         3,
-        29,
-        6
+        30,
+        8
       ],
       "upstreamPaths": [
         [
@@ -1361,14 +1397,14 @@
         ],
         [
           "hon-hai-precision-industry-company-limited-foxconn",
-          "system-nvidia",
-          "aivres-systems"
+          "broadcom-limited",
+          "celestica-inc"
         ],
         [
           "hon-hai-precision-industry-company-limited-foxconn",
-          "system-nvidia",
-          "pegatron-corporation",
-          "taiwan-semiconductor-manufacturing-company-limited"
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
         ]
       ],
       "missingUpstreamLevels": [],
@@ -1388,8 +1424,8 @@
       ],
       "downstreamLevels": [
         3,
-        19,
-        6
+        22,
+        9
       ],
       "upstreamPaths": [
         [
@@ -1437,7 +1473,7 @@
       "downstreamLevels": [
         2,
         10,
-        39
+        43
       ],
       "upstreamPaths": [
         null,
@@ -1478,7 +1514,7 @@
       "levels": [
         2,
         13,
-        87
+        89
       ],
       "downstreamLevels": [
         1,
@@ -1575,8 +1611,8 @@
       ],
       "downstreamLevels": [
         1,
-        4,
-        1
+        5,
+        2
       ],
       "upstreamPaths": [
         null,
@@ -1617,7 +1653,7 @@
       "levels": [
         5,
         79,
-        84
+        86
       ],
       "downstreamLevels": [
         0,
@@ -1710,8 +1746,8 @@
       ],
       "downstreamLevels": [
         3,
-        37,
-        8
+        41,
+        10
       ],
       "upstreamPaths": [
         null,
@@ -1797,7 +1833,7 @@
       "downstreamLevels": [
         1,
         7,
-        18
+        22
       ],
       "upstreamPaths": [
         [
@@ -1847,8 +1883,8 @@
       ],
       "downstreamLevels": [
         1,
-        1,
-        0
+        2,
+        1
       ],
       "upstreamPaths": [
         null,
@@ -1865,16 +1901,19 @@
           "broadcom-limited",
           "apple-inc"
         ],
-        null
+        [
+          "system-inari",
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
+        ]
       ],
       "missingUpstreamLevels": [
         1,
         2,
         3
       ],
-      "missingDownstreamLevels": [
-        3
-      ]
+      "missingDownstreamLevels": []
     },
     {
       "id": "infineon-technologies-ag",
@@ -1886,12 +1925,12 @@
       "levels": [
         1,
         72,
-        23
+        25
       ],
       "downstreamLevels": [
         3,
-        3,
-        1
+        4,
+        2
       ],
       "upstreamPaths": [
         [
@@ -1935,17 +1974,17 @@
       "vaultId": "intel",
       "name": "Intel",
       "suppliers": 66,
-      "customers": 4,
+      "customers": 5,
       "documented": true,
       "levels": [
         66,
-        78,
-        4
+        80,
+        11
       ],
       "downstreamLevels": [
-        4,
-        1,
-        0
+        5,
+        2,
+        1
       ],
       "upstreamPaths": [
         [
@@ -1959,9 +1998,9 @@
         ],
         [
           "intel-corporation",
-          "system-synopsys",
-          "system-microsoft",
-          "system-amd"
+          "asm-international-n-v",
+          "celestica-inc",
+          "broadcom-limited"
         ]
       ],
       "downstreamPaths": [
@@ -1974,12 +2013,15 @@
           "system-tower",
           "semtech-corporation"
         ],
-        null
+        [
+          "intel-corporation",
+          "celestica-inc",
+          "asm-international-n-v",
+          "taiwan-semiconductor-manufacturing-company-limited"
+        ]
       ],
       "missingUpstreamLevels": [],
-      "missingDownstreamLevels": [
-        3
-      ]
+      "missingDownstreamLevels": []
     },
     {
       "id": "jcet-group-company-limited",
@@ -2035,8 +2077,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         null,
@@ -2056,8 +2098,8 @@
         [
           "jsr-corporation",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -2076,8 +2118,8 @@
       "documented": true,
       "levels": [
         1,
-        0,
-        0
+        6,
+        76
       ],
       "downstreamLevels": [
         1,
@@ -2089,8 +2131,17 @@
           "kioxia-holdings-corporation",
           "silicon-motion-technology-corp"
         ],
-        null,
-        null
+        [
+          "kioxia-holdings-corporation",
+          "silicon-motion-technology-corp",
+          "taiwan-semiconductor-manufacturing-company-limited"
+        ],
+        [
+          "kioxia-holdings-corporation",
+          "silicon-motion-technology-corp",
+          "taiwan-semiconductor-manufacturing-company-limited",
+          "abb-ltd"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -2100,10 +2151,7 @@
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         2,
         3
@@ -2123,8 +2171,8 @@
       ],
       "downstreamLevels": [
         2,
-        16,
-        64
+        18,
+        70
       ],
       "upstreamPaths": [
         null,
@@ -2169,8 +2217,8 @@
       ],
       "downstreamLevels": [
         2,
-        16,
-        64
+        18,
+        70
       ],
       "upstreamPaths": [
         null,
@@ -2206,7 +2254,7 @@
       "vaultId": "kyec",
       "name": "KYEC",
       "suppliers": 0,
-      "customers": 1,
+      "customers": 2,
       "documented": true,
       "levels": [
         0,
@@ -2214,9 +2262,9 @@
         0
       ],
       "downstreamLevels": [
-        1,
-        15,
-        5
+        2,
+        21,
+        11
       ],
       "upstreamPaths": [
         null,
@@ -2261,8 +2309,8 @@
       ],
       "downstreamLevels": [
         3,
-        15,
-        64
+        17,
+        70
       ],
       "upstreamPaths": [
         [
@@ -2305,7 +2353,7 @@
       "levels": [
         2,
         13,
-        87
+        89
       ],
       "downstreamLevels": [
         0,
@@ -2355,8 +2403,8 @@
       ],
       "downstreamLevels": [
         2,
-        14,
-        65
+        15,
+        71
       ],
       "upstreamPaths": [
         null,
@@ -2437,12 +2485,12 @@
       "levels": [
         2,
         74,
-        32
+        33
       ],
       "downstreamLevels": [
         1,
-        2,
-        1
+        3,
+        5
       ],
       "upstreamPaths": [
         [
@@ -2490,8 +2538,8 @@
       "documented": true,
       "levels": [
         4,
-        75,
-        23
+        79,
+        27
       ],
       "downstreamLevels": [
         1,
@@ -2505,14 +2553,14 @@
         ],
         [
           "system-mediatek",
-          "taiwan-semiconductor-manufacturing-company-limited",
-          "abb-ltd"
+          "chipmos-technologies-inc",
+          "advantest-corporation"
         ],
         [
           "system-mediatek",
-          "taiwan-semiconductor-manufacturing-company-limited",
-          "applied-materials-inc",
-          "advanced-energy-industries"
+          "chipmos-technologies-inc",
+          "taiwan-power-company",
+          "mitsubishi-heavy-industries-ltd"
         ]
       ],
       "downstreamPaths": [
@@ -2539,7 +2587,7 @@
       "levels": [
         1,
         9,
-        86
+        87
       ],
       "downstreamLevels": [
         0,
@@ -2629,13 +2677,13 @@
       "documented": true,
       "levels": [
         7,
-        11,
-        70
+        21,
+        78
       ],
       "downstreamLevels": [
         3,
         33,
-        8
+        9
       ],
       "upstreamPaths": [
         [
@@ -2644,14 +2692,14 @@
         ],
         [
           "micron-technology-incorporated",
-          "renesas-electronics-corporation",
-          "andes-technology-corporation"
+          "chipmos-technologies-inc",
+          "advantest-corporation"
         ],
         [
           "micron-technology-incorporated",
-          "renesas-electronics-corporation",
-          "system-synopsys",
-          "system-microsoft"
+          "chipmos-technologies-inc",
+          "taiwan-power-company",
+          "mitsubishi-heavy-industries-ltd"
         ]
       ],
       "downstreamPaths": [
@@ -2684,12 +2732,12 @@
       "levels": [
         2,
         13,
-        87
+        89
       ],
       "downstreamLevels": [
         1,
         3,
-        41
+        43
       ],
       "upstreamPaths": [
         [
@@ -2737,8 +2785,8 @@
       "documented": true,
       "levels": [
         1,
-        0,
-        0
+        5,
+        2
       ],
       "downstreamLevels": [
         0,
@@ -2750,18 +2798,24 @@
           "system-nanya",
           "chipmos-technologies-inc"
         ],
-        null,
-        null
+        [
+          "system-nanya",
+          "chipmos-technologies-inc",
+          "advantest-corporation"
+        ],
+        [
+          "system-nanya",
+          "chipmos-technologies-inc",
+          "taiwan-power-company",
+          "mitsubishi-heavy-industries-ltd"
+        ]
       ],
       "downstreamPaths": [
         null,
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         1,
         2,
@@ -2865,8 +2919,8 @@
       ],
       "downstreamLevels": [
         1,
-        4,
-        1
+        5,
+        2
       ],
       "upstreamPaths": [
         null,
@@ -2911,8 +2965,8 @@
       ],
       "downstreamLevels": [
         1,
-        4,
-        1
+        5,
+        2
       ],
       "upstreamPaths": [
         null,
@@ -2957,8 +3011,8 @@
       ],
       "downstreamLevels": [
         7,
-        29,
-        60
+        30,
+        66
       ],
       "upstreamPaths": [
         null,
@@ -2998,13 +3052,13 @@
       "documented": true,
       "levels": [
         9,
-        86,
-        33
+        87,
+        40
       ],
       "downstreamLevels": [
         30,
-        8,
-        10
+        9,
+        13
       ],
       "upstreamPaths": [
         [
@@ -3019,8 +3073,8 @@
         [
           "system-nvidia",
           "micron-technology-incorporated",
-          "renesas-electronics-corporation",
-          "andes-technology-corporation"
+          "chipmos-technologies-inc",
+          "shinkawa-ltd"
         ]
       ],
       "downstreamPaths": [
@@ -3035,9 +3089,9 @@
         ],
         [
           "system-nvidia",
-          "pegatron-corporation",
-          "taiwan-semiconductor-manufacturing-company-limited",
-          "advanced-semiconductor-engineering-technology-holding-co-ltd"
+          "hon-hai-precision-industry-company-limited-foxconn",
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [],
@@ -3053,12 +3107,12 @@
       "levels": [
         3,
         72,
-        23
+        25
       ],
       "downstreamLevels": [
         10,
         3,
-        37
+        40
       ],
       "upstreamPaths": [
         [
@@ -3151,8 +3205,8 @@
       ],
       "downstreamLevels": [
         2,
-        14,
-        65
+        15,
+        71
       ],
       "upstreamPaths": [
         null,
@@ -3188,7 +3242,7 @@
       "vaultId": "pti",
       "name": "Powertech (PTI)",
       "suppliers": 0,
-      "customers": 2,
+      "customers": 3,
       "documented": true,
       "levels": [
         0,
@@ -3196,8 +3250,8 @@
         0
       ],
       "downstreamLevels": [
-        2,
         3,
+        5,
         33
       ],
       "upstreamPaths": [
@@ -3239,12 +3293,12 @@
       "levels": [
         8,
         87,
-        31
+        40
       ],
       "downstreamLevels": [
         4,
         2,
-        35
+        38
       ],
       "upstreamPaths": [
         [
@@ -3293,7 +3347,7 @@
       "levels": [
         2,
         9,
-        85
+        86
       ],
       "downstreamLevels": [
         1,
@@ -3383,13 +3437,13 @@
       "documented": true,
       "levels": [
         10,
-        71,
-        23
+        73,
+        28
       ],
       "downstreamLevels": [
         27,
-        3,
-        34
+        4,
+        38
       ],
       "upstreamPaths": [
         [
@@ -3398,14 +3452,14 @@
         ],
         [
           "renesas-electronics-corporation",
-          "system-synopsys",
-          "system-microsoft"
+          "system-arm",
+          "system-amazon"
         ],
         [
           "renesas-electronics-corporation",
-          "system-synopsys",
-          "system-microsoft",
-          "system-amd"
+          "system-arm",
+          "system-amazon",
+          "system-marvell"
         ]
       ],
       "downstreamPaths": [
@@ -3442,8 +3496,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         null,
@@ -3463,8 +3517,8 @@
         [
           "resonac-corporation",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -3484,12 +3538,12 @@
       "levels": [
         13,
         18,
-        73
+        76
       ],
       "downstreamLevels": [
         4,
-        37,
-        7
+        40,
+        9
       ],
       "upstreamPaths": [
         [
@@ -3582,8 +3636,8 @@
       ],
       "downstreamLevels": [
         2,
-        16,
-        64
+        18,
+        70
       ],
       "upstreamPaths": [
         null,
@@ -3628,8 +3682,8 @@
       ],
       "downstreamLevels": [
         1,
-        4,
-        1
+        5,
+        2
       ],
       "upstreamPaths": [
         null,
@@ -3664,23 +3718,35 @@
       "id": "system-siemens_eda",
       "vaultId": "siemens_eda",
       "name": "Siemens EDA",
-      "suppliers": 0,
+      "suppliers": 1,
       "customers": 1,
       "documented": true,
       "levels": [
-        0,
-        0,
-        0
+        1,
+        7,
+        82
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        71
       ],
       "upstreamPaths": [
-        null,
-        null,
-        null
+        [
+          "system-siemens_eda",
+          "system-amd"
+        ],
+        [
+          "system-siemens_eda",
+          "system-amd",
+          "samsung-electronics-company-limited"
+        ],
+        [
+          "system-siemens_eda",
+          "system-amd",
+          "samsung-electronics-company-limited",
+          "arteris-ip"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -3695,15 +3761,11 @@
         [
           "system-siemens_eda",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
-      "missingUpstreamLevels": [
-        1,
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -3715,21 +3777,30 @@
       "documented": true,
       "levels": [
         1,
-        0,
-        0
+        1,
+        1
       ],
       "downstreamLevels": [
         4,
-        14,
-        34
+        15,
+        38
       ],
       "upstreamPaths": [
         [
           "system-siltronic",
           "wacker-chemie-ag"
         ],
-        null,
-        null
+        [
+          "system-siltronic",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ],
+        [
+          "system-siltronic",
+          "wacker-chemie-ag",
+          "statkraft-as",
+          "andritz-ag"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -3748,10 +3819,7 @@
           "semtech-corporation"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -3763,21 +3831,30 @@
       "documented": true,
       "levels": [
         4,
-        0,
-        0
+        6,
+        75
       ],
       "downstreamLevels": [
         2,
         30,
-        7
+        8
       ],
       "upstreamPaths": [
         [
           "sk-hynix-incorporated",
           "formfactor-incorporated"
         ],
-        null,
-        null
+        [
+          "sk-hynix-incorporated",
+          "silicon-motion-technology-corp",
+          "taiwan-semiconductor-manufacturing-company-limited"
+        ],
+        [
+          "sk-hynix-incorporated",
+          "silicon-motion-technology-corp",
+          "taiwan-semiconductor-manufacturing-company-limited",
+          "abb-ltd"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -3796,10 +3873,7 @@
           "broadcom-limited"
         ]
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -3863,7 +3937,7 @@
       "downstreamLevels": [
         4,
         13,
-        35
+        38
       ],
       "upstreamPaths": [
         null,
@@ -3899,7 +3973,7 @@
       "vaultId": "smic",
       "name": "SMIC",
       "suppliers": 1,
-      "customers": 2,
+      "customers": 3,
       "documented": true,
       "levels": [
         1,
@@ -3907,9 +3981,9 @@
         0
       ],
       "downstreamLevels": [
-        2,
-        2,
-        0
+        3,
+        5,
+        2
       ],
       "upstreamPaths": [
         [
@@ -3929,15 +4003,18 @@
           "hisilicon-technologies-co-ltd",
           "huawei-technologies-co-ltd"
         ],
-        null
+        [
+          "semiconductor-manufacturing-international-corporation",
+          "silicon-motion-technology-corp",
+          "micron-technology-incorporated",
+          "qualcomm-incorporated"
+        ]
       ],
       "missingUpstreamLevels": [
         2,
         3
       ],
-      "missingDownstreamLevels": [
-        3
-      ]
+      "missingDownstreamLevels": []
     },
     {
       "id": "sony-corporation",
@@ -3984,7 +4061,7 @@
       "vaultId": "spil",
       "name": "SPIL",
       "suppliers": 0,
-      "customers": 5,
+      "customers": 6,
       "documented": true,
       "levels": [
         0,
@@ -3992,8 +4069,8 @@
         0
       ],
       "downstreamLevels": [
-        5,
-        29,
+        6,
+        36,
         52
       ],
       "upstreamPaths": [
@@ -4013,9 +4090,9 @@
         ],
         [
           "siliconware-precision-industries-co-ltd",
-          "intel-corporation",
-          "system-tower",
-          "semtech-corporation"
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
         ]
       ],
       "missingUpstreamLevels": [
@@ -4035,12 +4112,12 @@
       "levels": [
         5,
         1,
-        0
+        1
       ],
       "downstreamLevels": [
         11,
         4,
-        34
+        37
       ],
       "upstreamPaths": [
         [
@@ -4052,7 +4129,12 @@
           "system-siltronic",
           "wacker-chemie-ag"
         ],
-        null
+        [
+          "stmicroelectronics-n-v",
+          "system-siltronic",
+          "wacker-chemie-ag",
+          "statkraft-as"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -4071,9 +4153,7 @@
           "system-vw"
         ]
       ],
-      "missingUpstreamLevels": [
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": []
     },
     {
@@ -4090,8 +4170,8 @@
       ],
       "downstreamLevels": [
         2,
-        17,
-        66
+        18,
+        72
       ],
       "upstreamPaths": [
         [
@@ -4114,8 +4194,8 @@
         [
           "sumco-corporation",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -4174,7 +4254,7 @@
       "levels": [
         3,
         75,
-        90
+        92
       ],
       "downstreamLevels": [
         0,
@@ -4214,18 +4294,18 @@
       "id": "system-synopsys",
       "vaultId": "synopsys",
       "name": "Synopsys",
-      "suppliers": 1,
+      "suppliers": 2,
       "customers": 3,
       "documented": true,
       "levels": [
-        1,
         2,
-        13
+        8,
+        88
       ],
       "downstreamLevels": [
         3,
-        41,
-        38
+        43,
+        44
       ],
       "upstreamPaths": [
         [
@@ -4235,13 +4315,13 @@
         [
           "system-synopsys",
           "system-microsoft",
-          "system-amd"
+          "system-nvidia"
         ],
         [
           "system-synopsys",
           "system-microsoft",
-          "system-amd",
-          "samsung-electronics-company-limited"
+          "system-nvidia",
+          "coherent-corporation"
         ]
       ],
       "downstreamPaths": [
@@ -4278,8 +4358,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         null,
@@ -4299,8 +4379,8 @@
         [
           "system-tnsc",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -4320,7 +4400,7 @@
       "levels": [
         2,
         14,
-        81
+        82
       ],
       "downstreamLevels": [
         0,
@@ -4365,8 +4445,8 @@
       "documented": true,
       "levels": [
         3,
-        7,
-        2
+        8,
+        4
       ],
       "downstreamLevels": [
         1,
@@ -4418,8 +4498,8 @@
       ],
       "downstreamLevels": [
         1,
-        14,
-        66
+        15,
+        72
       ],
       "upstreamPaths": [
         null,
@@ -4439,8 +4519,8 @@
         [
           "tokyo-ohka-kogyo-co-ltd",
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ]
       ],
       "missingUpstreamLevels": [
@@ -4464,8 +4544,8 @@
       ],
       "downstreamLevels": [
         3,
-        15,
-        64
+        17,
+        70
       ],
       "upstreamPaths": [
         null,
@@ -4506,7 +4586,7 @@
       "levels": [
         3,
         69,
-        76
+        78
       ],
       "downstreamLevels": [
         1,
@@ -4554,7 +4634,7 @@
       "levels": [
         3,
         15,
-        70
+        72
       ],
       "downstreamLevels": [
         0,
@@ -4595,17 +4675,17 @@
       "vaultId": "tsmc",
       "name": "TSMC",
       "suppliers": 72,
-      "customers": 14,
+      "customers": 15,
       "documented": true,
       "levels": [
         72,
-        23,
-        10
+        25,
+        15
       ],
       "downstreamLevels": [
-        14,
-        66,
-        5
+        15,
+        72,
+        7
       ],
       "upstreamPaths": [
         [
@@ -4619,9 +4699,9 @@
         ],
         [
           "taiwan-semiconductor-manufacturing-company-limited",
-          "pegatron-corporation",
-          "system-nvidia",
-          "coherent-corporation"
+          "asm-international-n-v",
+          "celestica-inc",
+          "broadcom-limited"
         ]
       ],
       "downstreamPaths": [
@@ -4631,14 +4711,14 @@
         ],
         [
           "taiwan-semiconductor-manufacturing-company-limited",
-          "infineon-technologies-ag",
-          "rivian-automotive-inc"
+          "broadcom-limited",
+          "celestica-inc"
         ],
         [
           "taiwan-semiconductor-manufacturing-company-limited",
-          "intel-corporation",
-          "system-tower",
-          "semtech-corporation"
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
         ]
       ],
       "missingUpstreamLevels": [],
@@ -4648,18 +4728,18 @@
       "id": "united-microelectronics-corporation",
       "vaultId": "umc",
       "name": "UMC",
-      "suppliers": 7,
+      "suppliers": 8,
       "customers": 7,
       "documented": true,
       "levels": [
-        7,
-        2,
+        8,
+        4,
         5
       ],
       "downstreamLevels": [
         7,
-        18,
-        6
+        22,
+        9
       ],
       "upstreamPaths": [
         [
@@ -4712,8 +4792,8 @@
       ],
       "downstreamLevels": [
         3,
-        5,
-        4
+        7,
+        8
       ],
       "upstreamPaths": [
         null,
@@ -4753,8 +4833,8 @@
       "documented": true,
       "levels": [
         2,
-        0,
-        0
+        1,
+        3
       ],
       "downstreamLevels": [
         0,
@@ -4766,18 +4846,24 @@
           "system-unisoc",
           "arteris-ip"
         ],
-        null,
-        null
+        [
+          "system-unisoc",
+          "system-arm",
+          "system-amazon"
+        ],
+        [
+          "system-unisoc",
+          "system-arm",
+          "system-amazon",
+          "system-amd"
+        ]
       ],
       "downstreamPaths": [
         null,
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         1,
         2,
@@ -4798,8 +4884,8 @@
       ],
       "downstreamLevels": [
         2,
-        0,
-        0
+        1,
+        1
       ],
       "upstreamPaths": [
         null,
@@ -4811,18 +4897,24 @@
           "united-test-and-assembly-center-limited",
           "apple-inc"
         ],
-        null,
-        null
+        [
+          "united-test-and-assembly-center-limited",
+          "broadcom-limited",
+          "celestica-inc"
+        ],
+        [
+          "united-test-and-assembly-center-limited",
+          "broadcom-limited",
+          "celestica-inc",
+          "asm-international-n-v"
+        ]
       ],
       "missingUpstreamLevels": [
         1,
         2,
         3
       ],
-      "missingDownstreamLevels": [
-        2,
-        3
-      ]
+      "missingDownstreamLevels": []
     },
     {
       "id": "system-vis",
@@ -4925,8 +5017,8 @@
       "documented": true,
       "levels": [
         2,
-        0,
-        0
+        5,
+        2
       ],
       "downstreamLevels": [
         1,
@@ -4938,8 +5030,17 @@
           "winbond-electronics-corporation",
           "chipmos-technologies-inc"
         ],
-        null,
-        null
+        [
+          "winbond-electronics-corporation",
+          "chipmos-technologies-inc",
+          "advantest-corporation"
+        ],
+        [
+          "winbond-electronics-corporation",
+          "chipmos-technologies-inc",
+          "taiwan-power-company",
+          "mitsubishi-heavy-industries-ltd"
+        ]
       ],
       "downstreamPaths": [
         [
@@ -4949,10 +5050,7 @@
         null,
         null
       ],
-      "missingUpstreamLevels": [
-        2,
-        3
-      ],
+      "missingUpstreamLevels": [],
       "missingDownstreamLevels": [
         2,
         3
@@ -4968,12 +5066,12 @@
       "levels": [
         2,
         8,
-        85
+        86
       ],
       "downstreamLevels": [
         2,
         29,
-        7
+        8
       ],
       "upstreamPaths": [
         [
@@ -5022,7 +5120,7 @@
       "levels": [
         2,
         11,
-        88
+        92
       ],
       "downstreamLevels": [
         0,

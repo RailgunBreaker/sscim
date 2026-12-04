@@ -136,6 +136,9 @@ const LAYER_GROUP = {
   brand: 'Modules, assembly & brand',
   construction: 'Fab build & services',
   services: 'Fab build & services',
+  /* Utilities and the firms that build power plants: an input to the
+     chain, like construction, rather than a step of it. */
+  energy: 'Fab build & services',
 };
 
 export const chainGroup = (layer) => LAYER_GROUP[layer] ?? 'Fab build & services';

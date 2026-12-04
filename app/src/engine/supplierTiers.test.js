@@ -627,3 +627,63 @@ describe('the securities-filing coverage pass', () => {
     }
   });
 });
+
+describe('upstream depth pass, 2026-12-04', () => {
+  const rows = () => systemCompanyCoverage(index);
+  const row = (vaultId) => rows().find((r) => r.vaultId === vaultId);
+  const pair = (s, c) => PUBLIC_SUPPLIER_TIERS.edges.find((e) => e.supplier === s && e.customer === c);
+  const stake = Object.fromEntries(SNAPSHOT.companies.map((c) => [c.id, Math.max(0, ...Object.values(c.stakes || {}))]));
+
+  /* The point of the pass, as a floor: of the tracked companies with at
+     least a 2% share of some modeled production stage, this many have a
+     documented supplier at every one of the three upstream levels. A
+     floor rather than an exact count, so later passes can only raise it. */
+  it('gives most material producers a documented third upstream level', () => {
+    const material = rows().filter((r) => stake[r.vaultId] >= 0.02);
+    expect(material.length).toBe(102);
+    expect(material.filter((r) => r.levels.every((n) => n > 0)).length).toBeGreaterThanOrEqual(48);
+  });
+
+  /* Each of these chains used to stop one step behind the tracked company,
+     at a supplier with no documented supplier of its own. */
+  it('carries the chains that ran into undocumented suppliers to level three', () => {
+    for (const id of ['kioxia', 'skhynix', 'arm', 'cadence', 'siemens_eda', 'asmi', 'siltronic', 'nanya', 'winbond', 'airliquide']) {
+      expect(row(id).missingUpstreamLevels, id).toEqual([]);
+    }
+    const path = shortestSupplierPath(index, 'kioxia-holdings-corporation', 'taiwan-semiconductor-manufacturing-company-limited');
+    expect(path?.nodes).toEqual(['kioxia-holdings-corporation', 'silicon-motion-technology-corp', 'taiwan-semiconductor-manufacturing-company-limited']);
+  });
+
+  it('records electricity as a supply relationship under its own layer', () => {
+    for (const id of ['taiwan-power-company', 'statkraft-as', 'vattenfall-ab']) {
+      expect(index.companies[id].layer, id).toBe('energy');
+      expect(PUBLIC_SUPPLIER_TIERS.meta.layers.energy).toBeTruthy();
+    }
+    expect(chainGroup('energy')).toBe('Fab build & services');
+    expect(pair('taiwan-power-company', 'united-microelectronics-corporation').sources).toContain('umc-20f-2026');
+    expect(pair('statkraft-as', 'wacker-chemie-ag').details.join(' ')).toMatch(/40%/);
+  });
+
+  /* Read and rejected: an acquisition, a market-wide risk factor, a
+     scenario assumption, and two links read only in press reports. */
+  it('keeps out the candidates that were read and rejected', () => {
+    const names = (re) => Object.keys(PUBLIC_SUPPLIER_TIERS.companies).filter((id) => re.test(PUBLIC_SUPPLIER_TIERS.companies[id].name));
+    expect(pair('system-dupont', 'hemlock-semiconductor')).toBeFalsy();
+    expect(names(/\bCPC\b/)).toEqual([]);
+    expect(names(/QatarEnergy/)).toEqual([]);
+    expect(row('kyec').suppliers).toBe(0);
+    const ase = 'advanced-semiconductor-engineering-technology-holding-co-ltd';
+    for (const e of PUBLIC_SUPPLIER_TIERS.edges.filter((x) => x.customer === ase)) {
+      expect(e.sources.some((s) => s.startsWith('asx-20f-2026')), e.supplier).toBe(false);
+    }
+  });
+
+  it('dates every document in this pass and quotes it', () => {
+    const pass = Object.entries(PUBLIC_SUPPLIER_TIERS.sources).filter(([, s]) => s.retrieved === '2026-12-04');
+    expect(pass.length).toBe(17);
+    for (const [id, s] of pass) {
+      expect(s.seen, id).toBe('fetched');
+      expect(s.quote?.length, id).toBeGreaterThan(30);
+    }
+  });
+});

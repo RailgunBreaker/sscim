@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-11-25",
-    "count": 612
+    "generated": "2026-12-04",
+    "count": 639
   },
   "edges": [
     {
@@ -5069,15 +5069,19 @@
       "supplier": "silicon-motion-technology-corp",
       "customer": "kioxia-holdings-corporation",
       "products": [
-        "NAND flash controller chips"
+        "NAND flash controller chips",
+        "NAND flash controllers"
       ],
       "sources": [
-        "simo-20f-2025"
+        "simo-20f-2025",
+        "simo-20f-2026"
       ],
       "years": [
         2025
       ],
-      "details": []
+      "details": [
+        "A 10%-or-more revenue customer in 2024 and 2025."
+      ]
     },
     {
       "supplier": "advanced-energy-industries",
@@ -5349,15 +5353,19 @@
       "supplier": "silicon-motion-technology-corp",
       "customer": "micron-technology-incorporated",
       "products": [
-        "NAND flash controller chips"
+        "NAND flash controller chips",
+        "NAND flash controllers"
       ],
       "sources": [
-        "simo-20f-2025"
+        "simo-20f-2025",
+        "simo-20f-2026"
       ],
       "years": [
         2025
       ],
-      "details": []
+      "details": [
+        "A 10%-or-more revenue customer in each of 2023, 2024 and 2025."
+      ]
     },
     {
       "supplier": "system-airliquide",
@@ -6377,16 +6385,19 @@
       "supplier": "silicon-motion-technology-corp",
       "customer": "sk-hynix-incorporated",
       "products": [
-        "NAND flash controller chips"
+        "NAND flash controller chips",
+        "NAND flash controllers"
       ],
       "sources": [
-        "simo-20f-2025"
+        "simo-20f-2025",
+        "simo-20f-2026"
       ],
       "years": [
         2023
       ],
       "details": [
-        "Above 10% of revenue in 2023; not among the customers named for 2024 or 2025."
+        "Above 10% of revenue in 2023; not among the customers named for 2024 or 2025.",
+        "A 10%-or-more revenue customer in 2023 only; the 2024 and 2025 lists do not include it."
       ]
     },
     {
@@ -8927,26 +8938,33 @@
         "Silicon wafers"
       ],
       "sources": [
-        "umc-20f-2025"
+        "umc-20f-2025",
+        "umc-20f-2026"
       ],
       "years": [
         2025
       ],
-      "details": []
+      "details": [
+        "Among the four named suppliers of the majority of UMC's silicon wafers in fiscal 2025, under long-term supply contracts."
+      ]
     },
     {
       "supplier": "soitec-sa",
       "customer": "united-microelectronics-corporation",
       "products": [
-        "Engineered substrates"
+        "Engineered substrates",
+        "Silicon wafers"
       ],
       "sources": [
-        "umc-20f-2025"
+        "umc-20f-2025",
+        "umc-20f-2026"
       ],
       "years": [
         2025
       ],
-      "details": []
+      "details": [
+        "Among the four named suppliers of the majority of UMC's silicon wafers in fiscal 2025, under long-term supply contracts."
+      ]
     },
     {
       "supplier": "sumco-corporation",
@@ -8955,12 +8973,15 @@
         "Silicon wafers"
       ],
       "sources": [
-        "umc-20f-2025"
+        "umc-20f-2025",
+        "umc-20f-2026"
       ],
       "years": [
         2025
       ],
-      "details": []
+      "details": [
+        "Among the four named suppliers of the majority of UMC's silicon wafers in fiscal 2025, under long-term supply contracts."
+      ]
     },
     {
       "supplier": "system-entegris",
@@ -8985,12 +9006,15 @@
         "Silicon wafers"
       ],
       "sources": [
-        "umc-20f-2025"
+        "umc-20f-2025",
+        "umc-20f-2026"
       ],
       "years": [
         2025
       ],
-      "details": []
+      "details": [
+        "Among the four named suppliers of the majority of UMC's silicon wafers in fiscal 2025, under long-term supply contracts."
+      ]
     },
     {
       "supplier": "system-imec",
@@ -9242,6 +9266,435 @@
       ],
       "details": [
         "Announced in March 2024 as \"expected to deliver\" servers based on Blackwell. Delivery and current status are not established by the release."
+      ]
+    },
+    {
+      "supplier": "taiwan-semiconductor-manufacturing-company-limited",
+      "customer": "silicon-motion-technology-corp",
+      "products": [
+        "NAND flash controller wafer fabrication (6 to 55nm)"
+      ],
+      "sources": [
+        "simo-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "One of two named primary foundries that make most of Silicon Motion's semiconductors. The filing gives no split between TSMC and SMIC."
+      ]
+    },
+    {
+      "supplier": "semiconductor-manufacturing-international-corporation",
+      "customer": "silicon-motion-technology-corp",
+      "products": [
+        "NAND flash controller wafer fabrication (6 to 55nm)"
+      ],
+      "sources": [
+        "simo-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "One of two named primary foundries that make most of Silicon Motion's semiconductors. The filing gives no split between TSMC and SMIC."
+      ]
+    },
+    {
+      "supplier": "siliconware-precision-industries-co-ltd",
+      "customer": "silicon-motion-technology-corp",
+      "products": [
+        "Assembly and testing of controller ICs"
+      ],
+      "sources": [
+        "simo-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named among eight primary assembly-and-test subcontractors; no volume split is disclosed."
+      ]
+    },
+    {
+      "supplier": "system-pti",
+      "customer": "silicon-motion-technology-corp",
+      "products": [
+        "Assembly and testing of controller ICs"
+      ],
+      "sources": [
+        "simo-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named among eight primary assembly-and-test subcontractors; no volume split is disclosed."
+      ]
+    },
+    {
+      "supplier": "advanced-semiconductor-engineering-technology-holding-co-ltd",
+      "customer": "silicon-motion-technology-corp",
+      "products": [
+        "Assembly and testing of controller ICs"
+      ],
+      "sources": [
+        "simo-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named among eight primary assembly-and-test subcontractors; no volume split is disclosed."
+      ]
+    },
+    {
+      "supplier": "system-kyec",
+      "customer": "silicon-motion-technology-corp",
+      "products": [
+        "Assembly and testing of controller ICs"
+      ],
+      "sources": [
+        "simo-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named among eight primary assembly-and-test subcontractors; no volume split is disclosed."
+      ]
+    },
+    {
+      "supplier": "advantest-corporation",
+      "customer": "chipmos-technologies-inc",
+      "products": [
+        "Memory, logic and display-driver testers"
+      ],
+      "sources": [
+        "imos-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named tester manufacturer for both the memory/logic and the display-driver lines."
+      ]
+    },
+    {
+      "supplier": "shinkawa-ltd",
+      "customer": "chipmos-technologies-inc",
+      "products": [
+        "Wire bonders"
+      ],
+      "sources": [
+        "imos-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "One of two named principal wire-bonder suppliers."
+      ]
+    },
+    {
+      "supplier": "kulicke-and-soffa-industries-inc",
+      "customer": "chipmos-technologies-inc",
+      "products": [
+        "Wire bonders"
+      ],
+      "sources": [
+        "imos-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "One of two named principal wire-bonder suppliers."
+      ]
+    },
+    {
+      "supplier": "shibaura-mechatronics-corporation",
+      "customer": "chipmos-technologies-inc",
+      "products": [
+        "TCP-related assembly equipment"
+      ],
+      "sources": [
+        "imos-20f-2026"
+      ],
+      "years": [],
+      "details": [
+        "An undated purchase described in the business history; not evidence of current orders."
+      ]
+    },
+    {
+      "supplier": "taiwan-power-company",
+      "customer": "chipmos-technologies-inc",
+      "products": [
+        "Grid electricity"
+      ],
+      "sources": [
+        "imos-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named as ChipMOS's electricity supplier in a risk factor about outages. The filing also says rising Taiwan electricity rates raised assembly and test costs."
+      ]
+    },
+    {
+      "supplier": "taiwan-power-company",
+      "customer": "united-microelectronics-corporation",
+      "products": [
+        "Dual-loop grid electricity"
+      ],
+      "sources": [
+        "umc-20f-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named electricity supplier; UMC describes the volume only as \"substantial\"."
+      ]
+    },
+    {
+      "supplier": "mitsubishi-heavy-industries-ltd",
+      "customer": "taiwan-power-company",
+      "products": [
+        "Gas turbine combined-cycle power plants"
+      ],
+      "sources": [
+        "mhi-taipower-tunghsiao-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "The 2013 contract's units have run since 2018; the 2025 contract adds five units scheduled for 2030-2031."
+      ]
+    },
+    {
+      "supplier": "ctci-corporation",
+      "customer": "taiwan-power-company",
+      "products": [
+        "Engineering, procurement and construction of combined-cycle plants"
+      ],
+      "sources": [
+        "mhi-taipower-tunghsiao-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Joint turnkey contractor with Mitsubishi Power on both the 2013 and the 2025 Tung Hsiao contracts."
+      ]
+    },
+    {
+      "supplier": "system-amazon",
+      "customer": "system-arm",
+      "products": [
+        "Cloud compute for electronic design automation (Graviton2-based EC2)"
+      ],
+      "sources": [
+        "aws-arm-eda-2020"
+      ],
+      "years": [
+        2020
+      ],
+      "details": [
+        "Cloud service, not physical goods. Covers \"the vast majority\" of Arm's EDA workloads at the 2020 announcement; current share not disclosed."
+      ]
+    },
+    {
+      "supplier": "system-amd",
+      "customer": "system-synopsys",
+      "products": [
+        "AMD Versal Premium VP1902 adaptive SoC (FPGA)"
+      ],
+      "sources": [
+        "synopsys-hav-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "The FPGA at the core of HAPS-200 and ZeBu-200 hardware. Unit volumes are not disclosed."
+      ]
+    },
+    {
+      "supplier": "system-amd",
+      "customer": "system-cadence",
+      "products": [
+        "AMD Versal Premium VP1902 adaptive SoC (FPGA)"
+      ],
+      "sources": [
+        "cadence-protium-x3-datasheet"
+      ],
+      "years": [],
+      "details": [
+        "The FPGA in the Protium X3 prototyping system. The datasheet is undated, so no year is recorded."
+      ]
+    },
+    {
+      "supplier": "system-amd",
+      "customer": "system-siemens_eda",
+      "products": [
+        "AMD Versal Premium VP1902 adaptive SoC (FPGA)"
+      ],
+      "sources": [
+        "siemens-profpga-cs-2024"
+      ],
+      "years": [
+        2024
+      ],
+      "details": [
+        "The FPGA in the Veloce proFPGA CS prototyping system. Unit volumes are not disclosed."
+      ]
+    },
+    {
+      "supplier": "broadcom-limited",
+      "customer": "celestica-inc",
+      "products": [
+        "Tomahawk 5 Ethernet switch chips"
+      ],
+      "sources": [
+        "celestica-ds5000-2023",
+        "celestica-ds5000-page"
+      ],
+      "years": [
+        2023
+      ],
+      "details": [
+        "Switch silicon in a Celestica-designed product. Celestica's work for ASM International is contract manufacturing of other equipment, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "intel-corporation",
+      "customer": "celestica-inc",
+      "products": [
+        "Xeon D processors"
+      ],
+      "sources": [
+        "celestica-ds5000-page"
+      ],
+      "years": [],
+      "details": [
+        "Control-plane processor in the DS5000 switch; from an undated specification page."
+      ]
+    },
+    {
+      "supplier": "flex-limited",
+      "customer": "teradyne-inc",
+      "products": [
+        "Contract manufacturing and test of FLEX and J750 testers"
+      ],
+      "sources": [
+        "teradyne-10k-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named contract manufacturer for two semiconductor-test product families."
+      ]
+    },
+    {
+      "supplier": "plexus-corp",
+      "customer": "teradyne-inc",
+      "products": [
+        "Contract manufacturing and test of FLEX, Magnum and ETS testers"
+      ],
+      "sources": [
+        "teradyne-10k-2026"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "Named contract manufacturer for three semiconductor-test product families."
+      ]
+    },
+    {
+      "supplier": "statkraft-as",
+      "customer": "wacker-chemie-ag",
+      "products": [
+        "Hydropower for silicon-metal production at Holla, Norway"
+      ],
+      "sources": [
+        "wacker-statkraft-2022"
+      ],
+      "years": [
+        2022
+      ],
+      "details": [
+        "About 40% of the Holla site's electricity, 2.35 TWh over January 2022 to December 2027. One of the few edges here with a stated share."
+      ]
+    },
+    {
+      "supplier": "andritz-ag",
+      "customer": "statkraft-as",
+      "products": [
+        "Hydropower turbine refurbishment (Svartisen)"
+      ],
+      "sources": [
+        "andritz-statkraft-svartisen-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "An order for refurbishment, not yet delivered. Svartisen is not the plant named in the Wacker agreement (Svean is), so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "vattenfall-ab",
+      "customer": "system-airliquide",
+      "products": [
+        "Offshore wind electricity (Hollandse Kust Zuid) for Dutch production sites"
+      ],
+      "sources": [
+        "vattenfall-airliquide-2021",
+        "vattenfall-airliquide-2022"
+      ],
+      "years": [
+        2021,
+        2022
+      ],
+      "details": [
+        "Long-term power purchase agreements: 100 GWh a year from 2023 and a further ~500 GWh a year. Air Liquide's Dutch sites only, not its semiconductor gas plants in Asia."
+      ]
+    },
+    {
+      "supplier": "vestas-wind-systems-as",
+      "customer": "vattenfall-ab",
+      "products": [
+        "V236-15.0 MW offshore wind turbines (Nordlicht 1)"
+      ],
+      "sources": [
+        "vestas-nordlicht-2025"
+      ],
+      "years": [
+        2025
+      ],
+      "details": [
+        "A firm order, not yet installed. Nordlicht is not the wind farm that supplies Air Liquide, so a path through this edge is company-level."
+      ]
+    },
+    {
+      "supplier": "zf-friedrichshafen-ag",
+      "customer": "vestas-wind-systems-as",
+      "products": [
+        "Gearbox shop repairs and replacement units"
+      ],
+      "sources": [
+        "vestas-zf-gearbox-2018"
+      ],
+      "years": [
+        2018
+      ],
+      "details": [
+        "Preferred-supplier status from 2018. A partnership announcement, not a disclosed volume."
       ]
     }
   ]

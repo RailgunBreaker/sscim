@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Public multi-tier semiconductor supplier graph",
-    "generated": "2026-11-25",
+    "generated": "2026-12-04",
     "focal": [
       "apple-inc",
       "huawei-technologies-co-ltd"
@@ -36,7 +36,8 @@
       "assembly": "Final assembly (ODM/EMS)",
       "brand": "Brand / system owner",
       "construction": "Fab construction and facilities",
-      "services": "IT and business services"
+      "services": "IT and business services",
+      "energy": "Electricity, fuel and power-generation equipment"
     },
     "countries": {
       "us": "United States",
@@ -78,17 +79,17 @@
     "documentedLevels": {
       "tracked": 109,
       "level1": 109,
-      "level2": 92,
-      "level3": 81,
+      "level2": 97,
+      "level3": 88,
       "upstream": [
-        63,
-        48,
-        37
+        67,
+        59,
+        49
       ],
       "downstream": [
         89,
-        65,
-        62
+        67,
+        67
       ],
       "noDocumentedCounterparty": [],
       "note": "Exact shortest-distance coverage, walking each direction separately. Combined coverage means at least one direction reaches that level. Missing paths are research gaps in this dataset, not proof that no supplier exists. Historical, planned and design-enablement links remain qualified by their evidence; paths do not establish simultaneous shipments or a product bill of materials."
@@ -3404,6 +3405,66 @@
       "country": "us",
       "layer": "services",
       "role": "Authorized reseller of end-of-life and obsolete semiconductors."
+    },
+    "taiwan-power-company": {
+      "name": "Taiwan Power Company",
+      "country": "tw",
+      "layer": "energy",
+      "role": "Taiwan's state-owned electric utility; supplies grid electricity to the island's fabs and assembly plants."
+    },
+    "mitsubishi-heavy-industries-ltd": {
+      "name": "Mitsubishi Heavy Industries, Ltd.",
+      "country": "jp",
+      "layer": "energy",
+      "role": "Builds gas turbines and combined-cycle power plants under the Mitsubishi Power brand."
+    },
+    "ctci-corporation": {
+      "name": "CTCI Corporation",
+      "country": "tw",
+      "layer": "construction",
+      "role": "Taiwanese engineering, procurement and construction contractor for power and process plants."
+    },
+    "statkraft-as": {
+      "name": "Statkraft AS",
+      "country": "no",
+      "layer": "energy",
+      "role": "Norway's state-owned power producer, largely hydropower."
+    },
+    "andritz-ag": {
+      "name": "ANDRITZ AG",
+      "country": "at",
+      "layer": "energy",
+      "role": "Industrial technology group; its hydro division builds and refurbishes hydropower turbines."
+    },
+    "vattenfall-ab": {
+      "name": "Vattenfall AB",
+      "country": "se",
+      "layer": "energy",
+      "role": "Swedish state-owned power producer; operator and part-owner of the Hollandse Kust Zuid offshore wind farm."
+    },
+    "vestas-wind-systems-as": {
+      "name": "Vestas Wind Systems A/S",
+      "country": "dk",
+      "layer": "energy",
+      "role": "Wind turbine manufacturer."
+    },
+    "kulicke-and-soffa-industries-inc": {
+      "name": "Kulicke & Soffa Industries, Inc.",
+      "country": "us",
+      "layer": "equipment",
+      "role": "Wire bonders and other assembly equipment for semiconductor packaging."
+    },
+    "shinkawa-ltd": {
+      "name": "Shinkawa Ltd.",
+      "country": "jp",
+      "layer": "equipment",
+      "role": "Wire bonders and die bonders for semiconductor assembly."
+    },
+    "plexus-corp": {
+      "name": "Plexus Corp.",
+      "country": "us",
+      "layer": "assembly",
+      "role": "Contract manufacturer that builds and tests equipment for industrial and semiconductor-test customers."
     }
   }
 }
