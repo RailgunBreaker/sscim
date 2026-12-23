@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { C } from '../theme.js';
 import { RANGES, seriesFor, windowChange, extent, project } from '../utils/quoteSeries.js';
-import { formatPrice, quoteStatus } from '../utils/quoteFormat.js';
+import { formatPrice, relativeTime } from '../utils/quoteFormat.js';
 import useElementWidth from '../ui/useElementWidth.js';
 
 /* ====================================================================
@@ -23,9 +23,7 @@ import useElementWidth from '../ui/useElementWidth.js';
    2. Gaps are gaps. Null closes are dropped rather than interpolated,
       so the line never runs through prices that did not happen.
 
-   3. It says when it is from. A chart is the easiest place to imply
-      liveness, so the caption carries the same market state and age the
-      quote line does rather than letting a smooth line speak for it.
+   3. The caption dates the series itself. The quote can refresh separately.
    ==================================================================== */
 
 const H = 120;
@@ -58,7 +56,7 @@ export default function StockChart({ quote, history, compact = false }) {
 
   const change = windowChange(points, baseline);
   const dirColor = !change || change.dir === 'flat' ? C.dim : change.dir === 'up' ? C.green : C.red;
-  const status = quoteStatus(quote);
+  const age = points.length ? relativeTime(new Date(points.at(-1).t).toISOString()) : null;
   const shown = hover ?? (points.length ? points[points.length - 1] : null);
   const rangeLabel = RANGES.find((r) => r.id === rangeId)?.label;
 
@@ -178,9 +176,7 @@ export default function StockChart({ quote, history, compact = false }) {
             })}
           </span>
         )}
-        {!hover && status.when && (
-          <span> · {status.label.toLowerCase()}{status.age ? `, ${status.age}` : ''}</span>
-        )}
+        {!hover && age && <span> · last chart point {age}</span>}
         {hover && <span> · move along the line to read any point</span>}
       </div>
     </div>

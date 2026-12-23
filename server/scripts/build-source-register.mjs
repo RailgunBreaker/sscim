@@ -40,6 +40,11 @@ import { chicago, agencyAuthor, DATASETS, PUBLISHERS, publishersFor } from '../s
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, '..', '..', 'docs', 'reference', 'SOURCE-REGISTER.md');
 const today = new Date().toISOString().slice(0, 10);
+// Rebuilding the bibliography does not revisit the cited documents. Preserve
+// recorded dates, and leave an unknown retrieval date unstated.
+const previous = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
+const accessDates = new Map(Array.from(previous.matchAll(/(https?:\/\/\S+|^\| .+?Facility and site listings)\. Accessed (\d{4}-\d{2}-\d{2})/gm),
+  ([, key, date]) => [key, date]));
 
 const rows = (sql, ...a) => db.prepare(sql).all(...a);
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
@@ -54,6 +59,19 @@ const longDate = (iso) => {
    events.source, so a reviewed event can be joined back to the candidate that
    still holds the article's real title, publisher and date. */
 const candidateByUrl = new Map();
+// Follow-up sources have their own publication dates. Keep the original
+// candidate and review date intact when an article moves or disappears.
+const followups = {
+  'https://tickerstar.substack.com/p/tickerstar-semiconductor-daily-in-b5c': {
+    site: 'TickerStar', title: 'TickerStar Semiconductor Daily, August 7, 2026', published: '2026-08-07',
+  },
+  'https://www.sony-semicon.com/en/info/2026/2026072901.html': {
+    site: 'Sony Semiconductor Solutions', title: 'Status of the earthquakes occurred on July 28 in the Kumamoto region', published: '2026-07-29',
+  },
+  'https://www.icicidirect.com/research/equity/trending-news/samsung-raises-chip-prices-up-to-15-threatening-phone-price-hikes': {
+    site: 'ICICI Direct', title: 'Samsung raises chip prices up to 15%, threatening phone price hikes', published: '2026-08-20',
+  },
+};
 for (const c of rows("SELECT raw_json, source_feed, date_iso FROM event_candidates WHERE status = 'approved'")) {
   let raw;
   try { raw = JSON.parse(c.raw_json); } catch { continue; }
@@ -125,7 +143,7 @@ function secEntries(event) {
       register: `accession no. ${d.accession}`,
       date: longDate(d.filingDate),
       url: d.url,
-      accessed: today,
+      accessed: accessDates.get(d.url) || d.resolvedAt,
     }),
   }));
 }
@@ -144,7 +162,7 @@ function resolvedEntries(event) {
       register: d.citation ? d.citation.replace(/\bFR\b/, 'Fed. Reg.') : null,
       date: longDate(d.publicationDate),
       url: d.url,
-      accessed: today,
+      accessed: accessDates.get(d.url) || d.resolvedAt,
     }),
   }));
 }
@@ -162,7 +180,7 @@ function citationFor(event) {
   const src = String(event.source || '');
 
   const url = (src.match(/https?:\/\/[^\s)]+/) || [])[0];
-  const meta = url && candidateByUrl.get(url);
+  const meta = url && (followups[url] || candidateByUrl.get(url));
   if (meta && meta.title) {
     return {
       klass: 'full',
@@ -171,7 +189,7 @@ function citationFor(event) {
         title: meta.title,
         date: longDate(meta.published || meta.dateISO || event.date_iso),
         url,
-        accessed: today,
+        accessed: accessDates.get(url) || (followups[url] && '2026-12-23'),
       }),
     };
   }
@@ -184,7 +202,7 @@ function citationFor(event) {
         container: 'Federal Register',
         date: longDate(meta.dateISO || event.date_iso),
         url,
-        accessed: today,
+        accessed: accessDates.get(url),
       }),
     };
   }
@@ -196,7 +214,7 @@ function citationFor(event) {
         description: `Event page ${url.split('/').pop()}${meta.magnitude ? `, M${meta.magnitude}` : ''}${meta.place ? `, ${meta.place}` : ''}`,
         date: longDate(meta.dateISO || event.date_iso),
         url,
-        accessed: today,
+        accessed: accessDates.get(url),
       }),
     };
   }
@@ -461,7 +479,9 @@ push('');
 push('| Corporate author | Sites cited |');
 push('| --- | --- |');
 for (const p of [...facilityByPublisher.values()].sort((a, b) => a.publisher.localeCompare(b.publisher))) {
-  push(`| ${esc(p.publisher)}. Facility and site listings. Accessed ${today}. | ${p.sites} |`);
+  const label = `| ${esc(p.publisher)}. Facility and site listings`;
+  const date = accessDates.get(label);
+  push(`${label}.${date ? ` Accessed ${date}.` : ''} | ${p.sites} |`);
 }
 push('');
 

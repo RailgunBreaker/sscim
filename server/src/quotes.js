@@ -23,15 +23,16 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKi
    failing: without it every request would retry a broken handshake. */
 export const STALE_AFTER_MS = 15 * 60 * 1000;
 const MIN_REFRESH_INTERVAL_MS = 60 * 1000;
+const fetchMarketData = (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(12_000) });
 
 let lastAttempt = 0;
 let inFlight = null;
 
 async function yahooSession() {
-  const r = await fetch('https://fc.yahoo.com', { headers: UA, redirect: 'manual' }).catch((e) => e);
+  const r = await fetchMarketData('https://fc.yahoo.com', { headers: UA, redirect: 'manual' }).catch((e) => e);
   const cookie = (r.headers?.get?.('set-cookie') || '').split(';')[0];
   if (!cookie) throw new Error('No Yahoo session cookie');
-  const cr = await fetch('https://query1.finance.yahoo.com/v1/test/getcrumb', { headers: { ...UA, cookie } });
+  const cr = await fetchMarketData('https://query1.finance.yahoo.com/v1/test/getcrumb', { headers: { ...UA, cookie } });
   const crumb = (await cr.text()).trim();
   if (!cr.ok || !crumb || crumb.includes('{')) throw new Error(`No crumb (HTTP ${cr.status})`);
   return { cookie, crumb };
@@ -39,7 +40,7 @@ async function yahooSession() {
 
 async function fetchBatch(symbols, { cookie, crumb }) {
   const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbols.join(','))}&crumb=${encodeURIComponent(crumb)}`;
-  const r = await fetch(url, { headers: { ...UA, cookie } });
+  const r = await fetchMarketData(url, { headers: { ...UA, cookie } });
   if (!r.ok) throw new Error(`Quote request failed: HTTP ${r.status}`);
   const j = await r.json();
   return j.quoteResponse?.result ?? [];
@@ -131,7 +132,7 @@ const HISTORY_RANGES = {
 
 async function fetchSeries(symbol, { range, interval }) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`;
-  const r = await fetch(url, { headers: UA });
+  const r = await fetchMarketData(url, { headers: UA });
   if (!r.ok) throw new Error(`chart ${symbol} ${range}: HTTP ${r.status}`);
   const result = (await r.json())?.chart?.result?.[0];
   if (!result) throw new Error(`chart ${symbol} ${range}: no result`);
@@ -144,7 +145,7 @@ async function fetchSeries(symbol, { range, interval }) {
        and are dropped rather than interpolated, because a drawn line
        through invented points is a claim about prices that did not
        happen. */
-    if (v == null || !Number.isFinite(v)) continue;
+    if (!Number.isFinite(ts[i]) || !Number.isFinite(v) || v <= 0) continue;
     points.push([ts[i], Math.round(v * 100) / 100]);
   }
   return { points, prevClose: result.meta?.chartPreviousClose ?? null, currency: result.meta?.currency ?? null };
@@ -164,7 +165,10 @@ export async function refreshQuoteHistory({ onProgress } = {}) {
     for (const [name, spec] of Object.entries(HISTORY_RANGES)) {
       try {
         const { points, prevClose, currency } = await fetchSeries(symbol, spec);
-        if (!points.length) { failed.push(`${symbol}/${name}: empty`); continue; }
+        if (new Set(points.map(([time]) => time)).size < 2) {
+          failed.push(`${symbol}/${name}: insufficient history`);
+          continue;
+        }
         upsert.run({
           company_id: companyId, range: name, points: JSON.stringify(points),
           prev_close: prevClose, currency, as_of: asOf,

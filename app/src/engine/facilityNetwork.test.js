@@ -33,6 +33,16 @@ describe('buildFacilityNetwork', () => {
   ]);
   const net = buildFacilityNetwork({ layer, CUSTOMERS: { sup: [['cust', 0.4]] }, dependence });
 
+  it('distinguishes cap exclusions, zero operating weight and missing reachability', () => {
+    const testLayer = buildFacilityLayer([...layer.FACILITIES,
+      site('building', { status: 'construction' }), site('no_reach', { stages: ['other'] }),
+    ]);
+    const report = buildFacilityNetwork({
+      layer: testLayer, CUSTOMERS: { sup: [['cust', 0.4]] }, dependence, maxLinksPerPair: 1,
+    });
+    expect(report.stats.unlinked).toEqual({ noCompanyEdge: 1, zeroWeight: 1, capped: 1, noEligiblePair: 1 });
+  });
+
   it('links supplier sites to customer sites only where both the company edge and stage reachability exist', () => {
     expect(net.links.every((l) => l.fromCompany === 'sup' && l.toCompany === 'cust')).toBe(true);
     expect(net.links.map((l) => l.from).sort()).toEqual(['sup_big', 'sup_small']);

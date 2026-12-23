@@ -61,7 +61,7 @@ const today = new Date().toISOString().slice(0, 10);
    fallen behind the committed one. */
 const SNAPSHOT_DATE = (() => {
   try {
-    const row = db.prepare("SELECT value FROM meta WHERE key = 'snapshotDate'").get();
+    const row = db.prepare("SELECT value FROM meta WHERE key = 'snapshot_date'").get();
     if (row?.value) return row.value;
   } catch { /* older databases have no meta table */ }
   try {
@@ -156,9 +156,9 @@ this project does not claim otherwise.
 
 | Class | Count | Share | What the record carries |
 | --- | ---: | ---: | --- |
-| **Full** | ${eventClasses.full.length} | ${pct(eventClasses.full.length, events.length)} | A resolvable URL, plus the feed or publisher that supplied it |
+| **URL recorded** | ${eventClasses.full.length} | ${pct(eventClasses.full.length, events.length)} | The event source field includes a URL. Availability and claim support require separate checks. |
 | **Legal** | ${eventClasses.legal.length} | ${pct(eventClasses.legal.length, events.length)} | An exact *Federal Register* volume and page — complete by Chicago's convention for government material |
-| **Short** | ${eventClasses.short.length} | ${pct(eventClasses.short.length, events.length)} | Issuing body, document type and date only. Hand-curated historical records for which no published document was found |
+| **Short** | ${eventClasses.short.length} | ${pct(eventClasses.short.length, events.length)} | Text citation. Additional SEC and Federal Register links appear separately on event profiles and in the source register. |
 | **Uncited** | ${eventClasses.none.length} | ${pct(eventClasses.none.length, events.length)} | No source recorded |
 
 See the [source register](SOURCE-REGISTER.md) for each entry, and for why a

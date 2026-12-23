@@ -1,6 +1,6 @@
 # Source register
 
-*Generated from the vault by `server/scripts/build-source-register.mjs`. Last generated: 2026-12-04.*
+*Generated from the vault by `server/scripts/build-source-register.mjs`. Last generated: 2026-12-23.*
 
 Every source behind every event, facility and evidence note in
 `server/data/sscim.db`, in Chicago bibliography style, alphabetised within
@@ -136,7 +136,6 @@ alphabetised. The bracketed date is the event the source supports.
 - Taiwan MND daily activity reports; shipping-insurance market data. June 30, 2026. *(short entry)* [event: 2026-06-30]
 - Taiwan supply-chain press; component-order checks (unconfirmed by TSMC IR). July 2, 2026. *(short entry)* [event: 2026-07-02]
 - Taiwan Water Resources Agency; TSMC / UMC statements. April 6, 2021. *(short entry)* [event: 2021-04-06]
-- tech-insider.org. "DDR4 spot price hits record $42.45 as memory capacity shifts to HBM." August 7, 2026. https://tech-insider.org/dram-ram-price-crisis-2026/. Accessed 2026-12-04. [event: 2026-08-07]
 - Toshiba board disclosures; consortium statements. September 20, 2017. *(short entry)* [event: 2017-09-20]
 - Toyota production announcement (Aug 19, 2021). *(short entry)* [event: 2021-08-19]
 - TSMC statements (Aug 3-6, 2018); quarterly disclosure. *(short entry)* [event: 2018-08-03]
@@ -253,6 +252,7 @@ alphabetised. The bracketed date is the event the source supports.
 - https://www.sidley.com/en/insights/newsupdates/2026/11/new-export-controls-on-advanced-chips-close-remote-compute-access-loopholes-five-key-takeaways - AI source review; not human-reviewed. November 19, 2026. *(short entry)* [event: 2026-11-19]
 - https://www.taiwannews.com.tw/news/6478978 - AI source review; not human-reviewed. November 20, 2026. *(short entry)* [event: 2026-11-20]
 - https://www.techtimes.com/articles/330982/20261118/beijing-calls-us-chip-export-rule-economic-coercion-malaysia-tells-data-centers-comply.htm - AI source review; not human-reviewed. November 18, 2026. *(short entry)* [event: 2026-11-18]
+- ICICI Direct. "Samsung raises chip prices up to 15%, threatening phone price hikes." August 20, 2026. https://www.icicidirect.com/research/equity/trending-news/samsung-raises-chip-prices-up-to-15-threatening-phone-price-hikes. Accessed 2026-12-23. [event: 2026-08-19]
 - indiatimes.com. "Sony halts Kumamoto chip plant operations after Japan earthquake." July 29, 2026. https://economictimes.indiatimes.com/news/international/business/sony-halts-kumamoto-chip-plant-operations-after-japan-earthquake/articleshow/132698188.cms. Accessed 2026-12-04. [event: 2026-07-29]
 - indiatimes.com. "Thailand's Siam Silica Framework bets on chips to anchor ASEAN's supply chain future." July 29, 2026. http://ciosea.economictimes.indiatimes.com/news/business-analytics/thailands-siam-silica-framework-bets-on-chips-to-anchor-aseans-supply-chain-future/132701417. Accessed 2026-12-04. [event: 2026-07-29]
 - mitrade.com. "Samsung rushes early equipment sign-off for its second Texas chip fab." August 20, 2026. https://www.mitrade.com/insights/news/live-news/article-3-2017654-20260820. Accessed 2026-12-04. [event: 2026-08-20]
@@ -266,10 +266,10 @@ alphabetised. The bracketed date is the event the source supports.
 - Reuters. Reuters reporting on the unissued licence; ASML commentary. November 1, 2019. *(short entry)* [event: 2019-11-01]
 - Reuters. Reuters supplier reporting; TECHCET gas-market analysis. February 24, 2022. *(short entry)* [event: 2022-02-24]
 - Reuters. Reuters/Bloomberg reporting on the agreement (no text released). January 27, 2023. *(short entry)* [event: 2023-01-27]
+- Sony Semiconductor Solutions. "Status of the earthquakes occurred on July 28 in the Kumamoto region." July 29, 2026. https://www.sony-semicon.com/en/info/2026/2026072901.html. Accessed 2026-12-23. [event: 2026-07-29]
 - technori.com. "Samsung, SK Hynix Eye $950B US Chip Deals." July 29, 2026. https://technori.com/news/samsung-sk-hynix-eye-950b-us-chip-deals/. Accessed 2026-12-04. [event: 2026-07-29]
-- theedgemalaysia.com. "Japan earthquake rocks chip and auto manufacturing supply chain in Kyushu." July 29, 2026. https://theedgemalaysia.com/node/812435. Accessed 2026-12-04. [event: 2026-07-29]
 - thefinancialdistrict.com.ph. "Samsung Lands $200 Billion Broadcom Chip Manufacturing Deal." July 29, 2026. https://www.thefinancialdistrict.com.ph/post/samsung-lands-200-billion-broadcom-chip-manufacturing-deal. Accessed 2026-12-04. [event: 2026-07-29]
-- ts2.tech. "Samsung raises foundry prices 10-15% on 4nm, 5nm and 8nm as TSMC capacity tightens." August 19, 2026. https://ts2.tech/en/tsmc-stock-stalls-as-samsungs-15-price-hikes-expose-an-ai-foundry-bottleneck/. Accessed 2026-12-04. [event: 2026-08-19]
+- TickerStar. "TickerStar Semiconductor Daily, August 7, 2026." August 7, 2026. https://tickerstar.substack.com/p/tickerstar-semiconductor-daily-in-b5c. Accessed 2026-12-23. [event: 2026-08-07]
 - yahoo.com. "A $10 billion Reason Why Micron Stock In Focus." August 20, 2026. https://finance.yahoo.com/markets/stocks/articles/10-billion-reason-why-micron-141402858.html. Accessed 2026-12-04. [event: 2026-08-20]
 
 ### Research and analyst houses
@@ -600,7 +600,6 @@ the vault, because a note exists precisely to carry one.
 | B | `company:cxmt` | SemiAnalysis, 'China's CXMT Is Set to Challenge DRAM Incumbents' (2025-2026). |
 | B | `company:nvidia` | Silicon Analysts, 'NVIDIA AI GPU Market Share 2024-2026'. |
 | B | `company:tsmc` | TrendForce press release 20260312-12965 (4Q25 Global Top 10 Foundries). |
-| B | `customer:apple->foxconn` | CRN Asia (Jan 2026); Hon Hai FY2025/Q1 2026 results. |
 | B | `customer:skhynix->nvidia` | TrendForce, 'NVIDIA Reportedly Drives 27% of SK hynix Revenue in 1H25' (2025-08-18). |
 | C | `customer:tsmc->nvidia` | CNBC, 'Nvidia set to supplant Apple as TSMC's top customer' (2026-01-26); TSMC FY2025 customer disclosures. |
 | B | `owners:foxconn` | Focus Taiwan / TWSE disclosure (2025-12-02). |

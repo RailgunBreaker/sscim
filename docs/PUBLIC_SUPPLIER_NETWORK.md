@@ -841,6 +841,6 @@ The separate vault evidence-note audit covers only 4 of 109 companies; that
 measures dedicated evidence notes, not availability of network relationship
 citations. The profile count must not be presented as fully researched dossiers.
 
-Current chain-depth coverage: 97 tracked companies reach a second
-level and 88 reach a third level in at least one direction. Profiles for all
+Current chain-depth coverage: 100 tracked companies reach a second
+level and 97 reach a third level in at least one direction. Profiles for all
 companies do not imply that every company has a documented three-level chain.

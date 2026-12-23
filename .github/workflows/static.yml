@@ -67,6 +67,18 @@ jobs:
         working-directory: server
         run: node scripts/fetch-quotes.mjs || echo "::warning::Quote refresh failed — deploying with committed quotes."
 
+      - name: Test vault response caching
+        working-directory: server
+        run: node --test test/*.test.mjs
+
+      # Each build starts from the committed history. Refresh on manual and
+      # push builds too, so a release cannot undo the daily chart refresh.
+      - name: Refresh price charts (best-effort)
+        working-directory: server
+        timeout-minutes: 10
+        continue-on-error: true
+        run: node scripts/fetch-quote-history.mjs
+
       - name: Export vault snapshot from database
         working-directory: app
         run: npm run snapshot

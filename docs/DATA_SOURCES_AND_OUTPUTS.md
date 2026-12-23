@@ -25,16 +25,16 @@ Every meaningful statement is traceable to exactly one of three things: **a sour
 | Company footprint | 109 companies, within-stage stakes | B / C | Source-informed share estimates and filings. **Not** capacity data; no utilization. |
 | Facility geography | 275 sites, 24 countries, all 109 companies | C + D | Named plants with operator, coordinates, what they make, and the stages they feed. Site identity and rough location are Tier C (public company site listings); the `scale` 1–5 significance ordinal is Tier D and is **the only field the impact math uses**. Coordinates are site/city approximations good to a few km. Coverage is a **curated sample, not a census** — an empty hazard radius means no site *in this sample*. Eight of the 24 countries are **host-only**: they carry no stage share, contribute nothing to any score, and exist so that real plants (Infineon Villach, ST Catania, onsemi Rožnov, Micron Sanand, IBM Bromont) can be mapped at all. Before they were added, the country list was a scoring list being used as a geography list, and the map implied the industry stopped at sixteen borders. |
 | Site-to-site network | ~890 modeled links | — | **Derived, not input.** Composed from the company `customers` edges and the stage flow graph — see below. No dataset here records which plant ships to which plant. |
-| Customer relationships | 243 supplier→customer edges | C + B | Disclosed customer concentration plus trade-press estimates, top customers only. This is *supplier-revenue share*, which is **not** buyer input-dependence — the two directions are different quantities and are modeled separately. |
+| Customer relationships | 242 supplier→customer edges | C + B | Disclosed customer concentration plus trade-press estimates, top customers only. This is *supplier-revenue share*, which is **not** buyer input-dependence — the two directions are different quantities and are modeled separately. |
 | Public supplier tiers | 528 registered firms, 739 named relationships, 184 documents | C | **Separate dataset, separate lens, no engine input.** Every edge cites a public document naming *both* parties. Carries no weights and feeds no score. See below. |
 | Ownership | 75 shareholder rows | C | 13F filings, annual reports, exchange disclosures. Ages quickly; the most compliance-sensitive dataset here. |
 | Company control | 109 of 109 companies | C / B / D | **Who can actually direct the company**, which is a different question from who holds the most shares. Reference only; feeds no score. See below. |
 | Policy instruments | 7 | C + D | Rule texts are Tier C; the severity score and the 0.4 additional-instrument discount are Tier D judgments. |
-| Historical events | 147 code-defined (6 illustrative, 141 sourced over ten years, Aug 2016 → Jul 2026) plus reviewed pipeline events | B / C | Dated, cited, human-reviewed before publication. Ages derive from an authoritative `dateISO`, never hand-maintained. Coverage is uneven by year and thickens toward the present — see the density caveat below. |
+| Historical events | 192 records, including 147 curated events | B / C | Provenance distinguishes curated, human-reviewed, automatic and AI-reviewed records. Ages derive from an authoritative `dateISO`, never hand-maintained. Coverage is uneven by year and thickens toward the present — see the density caveat below. |
 | Event classifications | one per event id | D | Direction, channel, and whether it counts toward the score. Hand-curated in `event-assumptions.js`; **never inferred from headline text at runtime**. |
 | Stage judgments | substitutability, market sensitivity | D | Analyst scores 0–10 against a written rubric. |
 | Model priors | transmission, half-life, weights, specificity floor, tolerance | D | Explicit assumptions in `app/src/engine/priors.js`. Not fitted parameters. |
-| Candidate feeds | USGS, Federal Register, news | — | **Discovery only.** A candidate is not an event and never reaches the model unreviewed. |
+| Candidate feeds | USGS, Federal Register, news | — | **Discovery only.** Automatic approval is opt-in and recorded separately. |
 | Market quotes | 92 of 109 listed companies | — | Yahoo Finance. **Display metadata only — never an engine input.** |
 
 ### The public supplier-tier dataset, and why it is kept apart
@@ -151,10 +151,10 @@ tracking scope, source count and disclosure years. Named counterparties open
 profiles. Public legal-entity relationships stay separate even where more than
 one legal entity maps to a system company.
 
-All **109 system companies now have a documented connection**; 97 reach a
-second documented level and 88 reach a third in at least one direction.
-Upstream coverage is 63 / 48 / 36 at levels 1 / 2 / 3; downstream is
-89 / 64 / 61. The directional totals overlap and must not be added.
+All **109 system companies now have a documented connection**; 100 reach a
+second documented level and 97 reach a third in at least one direction.
+Upstream coverage is 75 / 68 / 64 at levels 1 / 2 / 3; downstream is
+91 / 70 / 68. The directional totals overlap and must not be added.
 `meta.documentedLevels` and `supplier-tiers/data/coverage.json` are generated
 from the same calculation used by the browser. Missing depths remain a research
 backlog, documented in [Public supplier network](PUBLIC_SUPPLIER_NETWORK.md).

@@ -55,8 +55,8 @@ fitted to nothing.
   documented network and its own plants. Tracking and modeled scores remain
   limited to the 109 system companies; outside firms provide context and
   explicitly mark unknown control fields. All 109 now have at least one
-  documented connection; 12 still lack a second level in either direction and
-  21 lack a third. Upstream, 49 reach a third supplier level.
+  documented connection; 9 still lack a second level in either direction and
+  12 lack a third. Upstream, 64 reach a third supplier level.
   Modeled relationships and public disclosures stay separate. See the
   [public supplier network guide](docs/PUBLIC_SUPPLIER_NETWORK.md).
 - **Geographic view** — every plant on a world map with the modeled links
@@ -210,7 +210,7 @@ this dataset — no figure has been checked against an independent measurement.
 
 `.github/workflows/` builds and deploys to GitHub Pages on every push to `main`,
 plus a daily rebuild so bundled stock quotes stay fresh. The workflow installs
-both packages, refreshes quotes best-effort, exports the snapshot, runs the data
+both packages, refreshes quotes and daily chart history best-effort, exports the snapshot, runs the data
 audit and the unit tests, and only then builds and uploads.
 
 The Express backend does not run on Pages. If you host it elsewhere, set the

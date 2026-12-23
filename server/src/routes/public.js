@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { db } from '../db.js';
+import { createBundleReader } from '../bundle-cache.js';
 import {
   getStages, getFlowEdges, getTierLabels, getCountries, getCompanies,
   getCustomers, getOwners, getPolicies, getEvents, getScenarios, getDataNotes,
@@ -41,7 +43,8 @@ publicRouter.get('/briefings/:date', (req, res) => {
 });
 
 /* Single-fetch bundle — what the dashboard actually loads on startup. */
+const readBundle = createBundleReader(db, buildBundle);
 publicRouter.get('/bundle', (req, res) => {
   if (quotesAreStale()) refreshQuotesInBackground();
-  res.json(buildBundle());
+  res.type('application/json; charset=utf-8').send(readBundle());
 });

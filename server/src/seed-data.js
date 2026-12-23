@@ -298,7 +298,7 @@ export const CUSTOMERS = {
   intel: [["foxconn", 0.15]],
   nvidia: [["microsoft", 0.2], ["meta", 0.12], ["amazon", 0.1], ["google", 0.08], ["foxconn", 0.15]],
   amd: [["foxconn", 0.2]],
-  apple: [["foxconn", 0.38]],
+  // Apple names Foxconn as a supplier. No disclosed revenue weight for this pair.
   qualcomm: [["foxconn", 0.2]],
   mediatek: [["foxconn", 0.25]],
   hisilicon: [["foxconn", 0.1]],

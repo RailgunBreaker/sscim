@@ -1,5 +1,13 @@
 import { db } from './db.js';
 import { getMetaBundle } from './meta.js';
+import register from './resolved-citations.json' with { type: 'json' };
+import filings from './resolved-citations-sec.json' with { type: 'json' };
+
+// Publish only the locators already resolved for the source register.
+function eventReferences(id) {
+  return [register[id], filings[id]].flat().filter((doc) => doc?.url)
+    .map((doc) => ({ url: doc.url, label: doc.citation || doc.documentNumber || doc.accession }));
+}
 
 /* Reads the whole vault out of SQLite in the wire format the dashboard
    consumes. Shared by the live API (routes/public.js) and the static-snapshot
@@ -56,7 +64,7 @@ export function getEvents() {
   return db.prepare('SELECT * FROM events').all().map((e) => ({
     id: e.id, date: e.date, daysAgo: e.days_ago, sev: e.sev, type: e.type, conf: e.conf,
     title: e.title, summary: e.summary, first: e.first, second: e.second, watch: e.watch,
-    detail: e.detail, source: e.source,
+    detail: e.detail, source: e.source, references: eventReferences(e.id),
     /* Provenance is published, not implied. 'automatic' means triage
        approved this record unattended; the interface says so rather than
        letting the source string's "human-reviewed" stand for every row.
