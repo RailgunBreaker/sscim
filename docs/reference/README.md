@@ -29,7 +29,7 @@ it does **not** know.
 | [Facilities](FACILITIES.md) | The 275 named plants, what is sourced inside a record and what is judgement | 2026-08-22 |
 | [Market and display data](MARKET-AND-DISPLAY-DATA.md) | Quotes, basemap tiles and logos — everything that is shown but never computed with | 2026-08-22 |
 | [Source register](SOURCE-REGISTER.md) | **Every source cited, in Chicago bibliography style, alphabetised within issuing body** — generated from the vault, including the literature behind every method the engine runs | 2026-08-23 |
-| [Supply-chain structure](SUPPLY-CHAIN-STRUCTURE.md) | The 24 stages, 34 flow edges, 243 customer relationships and the derived site network | 2026-08-22 |
+| [Supply-chain structure](SUPPLY-CHAIN-STRUCTURE.md) | The 24 stages, 34 flow edges, 242 customer relationships and the derived site network | 2026-08-22 |
 
 ## On citation completeness
 

@@ -18,6 +18,23 @@ import FacilityDetail from './FacilityDetail.jsx';
 import TrackButton from './TrackButton.jsx';
 import CompanyProfile from './CompanyProfile.jsx';
 
+function EventSource({ event }) {
+  return <>
+    {event.source.split(/(https?:\/\/[^\s)]+)/g).map((part, i) => {
+      if (i % 2 === 0) return part;
+      try {
+        const url = new URL(part);
+        return <a key={i} href={url.href} target="_blank" rel="noreferrer" style={{ color: C.copper }}>{url.hostname.replace(/^www\./, '')} ↗</a>;
+      } catch { return part; }
+    })}
+    {event.references?.map(({ url, label }) => /^https:\/\//.test(url) && (
+      <a key={url} href={url} target="_blank" rel="noreferrer" style={{ display: 'block', color: C.copper }}>
+        {label || 'Source document'} ↗
+      </a>
+    ))}
+  </>;
+}
+
 /* Section labels in the details panel: one quiet style, so a long profile
    can be scanned by its headings. */
 export const SectionLabel = ({ children, style }) => (
@@ -103,9 +120,7 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
           <Fact k="Date">{e.date}{e.daysAgo != null ? <span style={{ color: C.faint }}>{` · ${e.daysAgo === 0 ? 'today' : `${e.daysAgo} day${e.daysAgo === 1 ? '' : 's'} ago`}`}</span> : null}</Fact>
           <Fact k="Severity">{e.sev}/10</Fact>
           <Fact k="Scoring">{assumption.operational ? <span style={{ color: C.copper }}>Scored · own-field index {ownIndex.toFixed(2)}</span> : <span style={{ color: C.faint }}>Shown, not scored</span>}</Fact>
-          {e.source && <Fact k="Source">{/^https?:\/\//.test(e.source.split(' ')[0])
-            ? <><a href={e.source.split(' ')[0]} target="_blank" rel="noreferrer" style={{ color: C.copper }}>{(() => { try { return new URL(e.source.split(' ')[0]).hostname.replace(/^www\./, ''); } catch { return 'source'; } })()} ↗</a><span style={{ color: C.faint }}>{e.source.slice(e.source.split(' ')[0].length)}</span></>
-            : e.source}</Fact>}
+          {e.source && <Fact k="Source"><EventSource event={e} /></Fact>}
         </dl>
 
         {e.detail && (<><SectionLabel>Background</SectionLabel>

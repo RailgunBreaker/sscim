@@ -83,13 +83,13 @@ export function reconcileBundle(live, snapshot) {
     if (dropped) out.facilities = kept;
   }
 
-  return { bundle: out, filled, dropped, stale: filled.length > 0 };
+  return { bundle: out, filled, dropped, stale: filled.length > 0 || dropped > 0 };
 }
 
 /* One line for the freshness readout. Returns null when there is nothing to
    say, so the caller can render nothing rather than an empty warning. */
 export function staleLiveMessage({ filled, dropped }) {
-  if (!filled?.length) return null;
+  if (!filled?.length) return dropped ? `Omitted ${dropped} facility record(s) with an unknown company or country.` : null;
   const sections = filled.join(', ');
   return `The live vault is older than this build and served no ${sections}. `
     + `Showing the bundled snapshot for ${filled.length === 1 ? 'that section' : 'those sections'}`

@@ -86,9 +86,17 @@ export function buildFacilityNetwork({
   const meetingStages = Array.isArray(stageIds) ? stageIds : [];
   const byCompany = layer?.FACILITIES_BY_COMPANY || {};
   const links = [];
+  const operators = new Set();
+  const eligible = new Set();
   let considered = 0;
 
   Object.entries(CUSTOMERS).forEach(([supplierId, customerList]) => {
+    for (const [customerId, share] of customerList) {
+      if (share > 0) {
+        operators.add(supplierId);
+        operators.add(customerId);
+      }
+    }
     const supplierSites = (byCompany[supplierId] || []).filter((f) => siteWeight(f) > 0);
     if (!supplierSites.length) return;
 
@@ -162,6 +170,8 @@ export function buildFacilityNetwork({
             * best;
           if (!(weight > MIN_LINK_WEIGHT)) return;
 
+          eligible.add(s.id);
+          eligible.add(c.id);
           pairLinks.push({
             from: s.id, to: c.id,
             fromCompany: supplierId, toCompany: customerId,
@@ -203,6 +213,16 @@ export function buildFacilityNetwork({
     e.inbound.sort((a, b) => b.weight - a.weight);
   });
 
+  // Count a cap exclusion only when the site actually had a qualifying pair.
+  const unlinked = { noCompanyEdge: 0, zeroWeight: 0, capped: 0, noEligiblePair: 0 };
+  for (const site of layer?.FACILITIES || []) {
+    if (byFacility[site.id]) continue;
+    if (!operators.has(site.company)) unlinked.noCompanyEdge++;
+    else if (!(siteWeight(site) > 0)) unlinked.zeroWeight++;
+    else if (eligible.has(site.id)) unlinked.capped++;
+    else unlinked.noEligiblePair++;
+  }
+
   return {
     links,
     displayLinks: display,
@@ -210,6 +230,7 @@ export function buildFacilityNetwork({
     /* Reported, never silent: a truncated view that looks complete is the
        failure mode this whole codebase is written against. */
     stats: {
+      unlinked,
       considered,
       built: links.length,
       shown: display.length,

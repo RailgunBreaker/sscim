@@ -22,7 +22,7 @@
    session, and slicing the daily series to one day would draw a chart
    with one point in it. */
 export const RANGES = [
-  { id: '1D', source: 'intraday', days: null, label: 'Today' },
+  { id: '1D', source: 'intraday', days: null, label: 'Last session' },
   { id: '1M', source: 'daily', days: 30, label: '1 month' },
   { id: '3M', source: 'daily', days: 91, label: '3 months' },
   { id: '6M', source: 'daily', days: 182, label: '6 months' },
@@ -61,12 +61,12 @@ export function seriesFor(history, rangeId, now = Date.now()) {
 
   let points = raw;
   if (range.days != null) {
-    const cutoff = now - range.days * 86400 * 1000;
+    // End the window at the last observation. A stale one-month view must
+    // never silently expand to a year's worth of prices.
+    const cutoff = Math.min(now, raw.at(-1).t) - range.days * 86400 * 1000;
     const windowed = raw.filter((p) => p.t >= cutoff);
-    /* A window that lands between trading sessions can come back empty
-       or with a single point; falling back to the whole series beats
-       drawing nothing, and the caller is told what it actually got. */
-    points = windowed.length >= 2 ? windowed : raw;
+    if (windowed.length < 2) return { points: windowed, baseline: null, range, empty: true };
+    points = windowed;
   }
 
   const prevClose = history?.[range.source]?.prevClose;

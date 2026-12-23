@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { buildEngine } from '../engine/index.js';
 import { buildVaultData } from './buildVaultData.js';
 import { reconcileBundle, staleLiveMessage } from './reconcileBundle.js';
+import { fetchVaultJson, validateLiveBundle, validQuotes } from './vaultRequest.js';
 import { buildFacilityNetwork } from '../engine/facilityNetwork.js';
 import snapshot from './vault-snapshot.json';
 
@@ -47,6 +48,9 @@ function buildVaultState(rawBundle, source) {
     CUSTOMERS: data.CUSTOMERS, POLICIES: data.POLICIES, EVENTS: data.EVENTS, OWNERS: data.OWNERS,
     datasetAsOf: bundle.meta?.snapshotDate,
   });
+  if (source === 'live' && (!engine.graphValid || engine.diagnostics.hasErrors)) {
+    throw new Error('Live vault failed model validation');
+  }
   /* The site-to-site network is composed here rather than inside buildEngine
      because it needs both halves: the facility layer (data) and the engine's
      own propagation. buildEngine's input signature stays unchanged, and the
@@ -76,41 +80,37 @@ export function VaultProvider({ children }) {
   const [state, setState] = useState({ status: 'loading', data: null, source: null, error: null });
 
   useEffect(() => {
-    let cancelled = false;
-    fetch(`${API_BASE}/api/bundle`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`Vault API returned ${r.status}`);
-        return r.json();
-      })
+    const controller = new AbortController();
+    fetchVaultJson(`${API_BASE}/api/bundle`, controller.signal)
       .then((bundle) => {
-        if (cancelled) return;
+        if (controller.signal.aborted) return;
+        validateLiveBundle(bundle);
         setState(buildVaultState(bundle, 'live'));
       })
       .catch((err) => {
-        if (cancelled) return;
-        console.warn('SSCIM: vault API unreachable, falling back to static snapshot.', err);
+        if (controller.signal.aborted) return;
+        console.warn('SSCIM: vault API unavailable or invalid, falling back to static snapshot.', err);
         setState(buildVaultState(snapshot, 'static'));
       });
-    return () => { cancelled = true; };
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
     if (state.source !== 'live') return undefined; // static deploy: quotes are as of the last build
-    let cancelled = false;
+    const controller = new AbortController();
     const poll = () => {
-      fetch(`${API_BASE}/api/quotes`)
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`quotes ${r.status}`))))
+      fetchVaultJson(`${API_BASE}/api/quotes`, controller.signal)
         .then((payload) => {
-          if (cancelled || !payload?.quotes) return;
+          if (controller.signal.aborted || !validQuotes(payload?.quotes)) return;
           setState((prev) => (prev.data
-            ? { ...prev, data: { ...prev.data, QUOTES: payload.quotes, QUOTES_AS_OF: payload.asOf, QUOTES_STALE: payload.stale } }
+            ? { ...prev, data: { ...prev.data, QUOTES: { ...prev.data.QUOTES, ...payload.quotes }, QUOTES_AS_OF: payload.asOf, QUOTES_STALE: payload.stale } }
             : prev));
         })
         .catch(() => { /* keep the quotes already on screen */ });
     };
     const timer = setInterval(poll, QUOTE_POLL_MS);
     poll();
-    return () => { cancelled = true; clearInterval(timer); };
+    return () => { controller.abort(); clearInterval(timer); };
   }, [state.source]);
 
   const value = useMemo(() => state, [state]);

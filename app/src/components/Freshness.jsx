@@ -16,7 +16,7 @@ const DAY = 86400000;
 function ageLabel(iso) {
   if (!iso) return null;
   const days = Math.floor((Date.now() - Date.parse(iso)) / DAY);
-  if (!Number.isFinite(days) || days < 0) return 'today';
+  if (!Number.isFinite(days) || days < 0) return null;
   if (days === 0) return 'today';
   if (days === 1) return 'yesterday';
   if (days < 30) return `${days}d ago`;
@@ -26,13 +26,13 @@ function ageLabel(iso) {
 export default function Freshness() {
   const { data, source } = useVault();
   const meta = data?.META ?? {};
-  const stamp = meta.lastRunAt || meta.generatedAt;
+  const stamp = meta.snapshotDate;
   const age = ageLabel(stamp);
   const days = stamp ? Math.floor((Date.now() - Date.parse(stamp)) / DAY) : 0;
 
   // Amber past a week: the index decays with a 12-day half-life, so week-plus
   // stale data is materially different from current, not just slightly older.
-  const color = days > 7 ? C.amber : C.faint;
+  const color = !age || days > 7 ? C.amber : C.faint;
   const live = source === 'live';
 
   /* The header states the dataset date beside this, so repeating it here
@@ -42,12 +42,10 @@ export default function Freshness() {
   return (
     <span
       style={{ fontSize: 12, color, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 5 }}
-      title={live
-        ? `Live from the vault API. Snapshot date ${meta.snapshotDate ?? 'unknown'}.`
-        : `Latest available dataset. Data as of the last pipeline run${stamp ? ` (${new Date(stamp).toLocaleString()})` : ''}; dataset date ${meta.snapshotDate ?? 'unknown'}.`}
+      title={`${live ? 'Vault API' : 'Static snapshot'}. Dataset date ${stamp ?? 'unknown'}. News checked through ${meta.newsCheckedThrough ?? 'unknown'}. Last pipeline run ${meta.lastRunAt ?? 'unknown'}.`}
     >
-      <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: '50%', background: live ? C.green : color, flexShrink: 0 }} />
-      {live ? 'Live' : age ? `Updated ${age}` : 'Static snapshot'}
+      <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: '50%', background: live && age && days <= 7 ? C.green : color, flexShrink: 0 }} />
+      {live ? 'API' : 'Snapshot'}{age ? ` · ${age}` : ''}
     </span>
   );
 }

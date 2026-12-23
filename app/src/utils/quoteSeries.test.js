@@ -67,6 +67,12 @@ describe('which baseline a range is measured against', () => {
 });
 
 describe('windowing', () => {
+  it('measures a stale one-month range from the last observation', () => {
+    const daily = dailyFrom(Array.from({ length: 200 }, (_, i) => i + 1), 300);
+    const { points, baseline } = seriesFor({ daily }, '1M', NOW);
+    expect(points).toHaveLength(31);
+    expect(baseline).toBe(170);
+  });
   it('keeps only the points inside the range', () => {
     const closes = Array.from({ length: 200 }, (_, i) => 100 + i);
     const history = { daily: dailyFrom(closes, 199) };
@@ -76,9 +82,7 @@ describe('windowing', () => {
     expect(m).toBeLessThanOrEqual(31);
   });
 
-  it('falls back to the whole series rather than drawing nothing', () => {
-    /* A window landing between sessions would otherwise come back with
-       one point or none. */
+  it('keeps a short archived series within the requested range', () => {
     const history = { daily: dailyFrom([10, 11, 12], 300) };
     const { points, empty } = seriesFor(history, '1M', NOW);
     expect(points.length).toBe(3);

@@ -323,16 +323,8 @@ function main() {
     }
     const unlinked = facilities.filter((f) => !network.linksByFacility[f.id]);
     if (unlinked.length) {
-      /* Separate the two reasons, because only one of them is about the site.
-         A site whose operator has no edge at all in the customers sample can
-         never be linked no matter how the network is built; the rest fell
-         outside a per-company-pair cap. */
-      const noCompanyEdge = unlinked.filter((f) => {
-        const asSupplier = Array.isArray(bundle.customers[f.company]) && bundle.customers[f.company].length;
-        const asCustomer = Object.values(bundle.customers).some((list) => list.some(([cid]) => cid === f.company));
-        return !asSupplier && !asCustomer;
-      });
-      warn(`${unlinked.length}/${facilities.length} site(s) have no modeled link: ${noCompanyEdge.length} whose operator has no edge at all in the customers sample, ${unlinked.length - noCompanyEdge.length} that fell outside the per-company-pair cap`);
+      const { noCompanyEdge, zeroWeight, capped, noEligiblePair } = network.stats.unlinked;
+      warn(`${unlinked.length}/${facilities.length} site(s) have no modeled link: ${noCompanyEdge} without a company edge, ${zeroWeight} with zero operating weight, ${capped} excluded by the per-company-pair cap, ${noEligiblePair} without an eligible stage pair`);
     }
   }
 

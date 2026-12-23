@@ -81,28 +81,13 @@ async function launch() {
   }
 }
 
-/* THE VAULT API IS UNREACHABLE FROM HERE, AND THAT IS THE POINT.
-
-   The dashboard fetches the vault API and falls back to the bundled static
-   snapshot when it cannot reach it. This suite drives the artifact that
-   will actually be deployed, so it inherits that artifact's
-   VITE_API_BASE_URL — and the API is unreachable from the smoke in two
-   different ways depending on where it runs:
-
-     locally, with no VITE_API_BASE_URL, the app targets localhost:8787,
-     nothing is listening, and the browser reports ERR_CONNECTION_REFUSED;
-
-     in CI, where VITE_API_BASE_URL points at the real backend, the request
-     leaves for a public host that does not allow-list this run's ephemeral
-     127.0.0.1:<random-port> origin — and never should — so the browser
-     reports a CORS block instead.
-
-   Both are the same fact: no vault API is reachable from the test harness.
-   That is exactly the path the Pages deploy takes whenever the backend is
-   down, so it is the right path to smoke — but only if the fallback is
-   VERIFIED rather than assumed, which is what the STATIC SNAPSHOT
-   assertion below does. Silencing the error without that assertion would
-   mean a fetch failure plus a broken fallback rendered as a pass. */
+/* Exercise the same fallback even when a developer has the API running.
+   Intercept only the startup request. Verify the static label below. */
+async function offlineContext(browser, options) {
+  const context = await browser.newContext(options);
+  await context.route('**/api/bundle', (route) => route.fulfill({ status: 502, body: 'Bad Gateway' }));
+  return context;
+}
 const RESOURCE_FAILURE = /Failed to load resource|net::ERR|ERR_CONNECTION/i;
 const CORS_BLOCK = /blocked by CORS policy|Access-Control-Allow-Origin|Cross-Origin Request Blocked/i;
 
@@ -178,7 +163,7 @@ async function main() {
   try {
     for (const vp of VIEWPORTS) {
       console.log(`\n── ${vp.name} ─────────────────────────────`);
-      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const context = await offlineContext(browser, { viewport: { width: vp.width, height: vp.height } });
       const page = await context.newPage();
       page.on('console', (m) => {
         if (m.type() !== 'error') return;
@@ -297,7 +282,7 @@ async function main() {
 
     /* ---- deep checks, one viewport ---- */
     console.log('\n── deep checks (1920x1080) ─────────────');
-    const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+    const context = await offlineContext(browser, { viewport: { width: 1920, height: 1080 } });
     const page = await context.newPage();
     page.on('pageerror', (e) => consoleErrors.push(`deep: ${e.message}`));
     await openDashboard(page, base);
@@ -441,7 +426,7 @@ async function main() {
 
     /* ---- the Layer-1 workspaces, the company profile, history review ---- */
     console.log('\n── workspaces, company profile, history review ────────');
-    const vctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+    const vctx = await offlineContext(browser, { viewport: { width: 1600, height: 1000 } });
     const vp = await vctx.newPage();
     vp.on('pageerror', (e) => consoleErrors.push(`views: ${e.message}`));
     await openDashboard(vp, base);
@@ -693,7 +678,7 @@ async function main() {
 
     /* ---- accessibility: keyboard reach and announced state ---- */
     console.log('\n── accessibility ──────────────────────');
-    const actx = await browser.newContext({ viewport: { width: 1366, height: 936 } });
+    const actx = await offlineContext(browser, { viewport: { width: 1366, height: 936 } });
     const ap = await actx.newPage();
     ap.on('pageerror', (e) => consoleErrors.push(`a11y: ${e.message}`));
     await openDashboard(ap, base);
@@ -777,7 +762,7 @@ async function main() {
 
     /* ---- landing page: every language, real buttons, honest figures ---- */
     console.log('\n── landing page ────────────────────────');
-    const lctx = await browser.newContext({ viewport: { width: 1366, height: 936 } });
+    const lctx = await offlineContext(browser, { viewport: { width: 1366, height: 936 } });
     const lp = await lctx.newPage();
     lp.on('pageerror', (e) => consoleErrors.push(`landing: ${e.message}`));
     await lp.goto(`${base}/index.html`, { waitUntil: 'load' });

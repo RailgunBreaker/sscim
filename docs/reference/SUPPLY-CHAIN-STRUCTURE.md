@@ -14,7 +14,7 @@ model counts that rather than presenting it as evidence — see the
 *Last updated: 2026-08-22. Part of the [reference library](README.md).*
 
 The graph everything else is computed over: **24 stages**, **34 directed
-edges**, **243 company-to-company relationships**, and a derived **site network
+edges**, **242 company-to-company relationships**, and a derived **site network
 of ~890 links**.
 
 ## Stages — the 24 steps
@@ -43,7 +43,7 @@ every build. A cycle, a dangling edge or a duplicate surfaces as an explicit
 diagnostic rather than silently propagating arbitrary values — a topological
 order has to exist for propagation to be defined at all.
 
-## Customer relationships — 243 edges
+## Customer relationships — 242 edges
 
 Disclosed customer concentration plus trade-press estimates, **top customers
 only**. Tier C where a filing states it, B where the press estimates it.
@@ -56,6 +56,8 @@ dependent on ASML for EUV, where the real dependence is closer to complete.
 Coverage is deliberately partial: 80 of 80 suppliers disclose under 100% of
 customer revenue, because the sample lists top customers only. The audit
 reports the exact figure per supplier on every run.
+
+The public [Apple supplier list](https://s203.q4cdn.com/367071867/files/doc_downloads/2024/04/Apple-Supplier-List.pdf) names Foxconn as a supplier. The former Apple-to-Foxconn weight of 38% lacked evidence for that direction or share. Only the unweighted public relationship is retained.
 
 ## The derived site network — ~890 links
 

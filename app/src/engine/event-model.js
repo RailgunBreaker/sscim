@@ -90,7 +90,7 @@ export const EVENT_MODEL = Object.freeze({
   /* ---- 2026 ---- */
   p260807_man0807: E(
     { memory_fab: 0.80, hbm: 0.30, systems: 0.45, m_consumer: 0.50 },
-    'The record describes commodity-DRAM wafer starts being moved onto HBM, so the memory-fab stage carries most of the footprint. HBM is named as the destination of those wafer starts rather than as a disrupted stage, hence the low exposure. System builders and consumer devices are the price-taking side the record names explicitly.',
+    'The model assumes that shifting wafer allocation from commodity DRAM to HBM puts most pressure on memory fabrication. It assigns lower exposure to HBM and models system builders and consumer devices as buyers facing higher prices.',
     { kind: 'market_exponential' },
     'An allocation and pricing move with no capacity destroyed: it unwinds on a contracting and qualification timescale, not a repair one.',
   

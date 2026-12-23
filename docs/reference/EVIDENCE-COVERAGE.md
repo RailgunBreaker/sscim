@@ -1,6 +1,6 @@
 # Evidence coverage
 
-*Generated from the vault by `server/scripts/build-evidence-coverage.mjs`. Last generated: 2026-12-04.*
+*Generated from the vault by `server/scripts/build-evidence-coverage.mjs`. Last generated: 2026-12-23.*
 *Model version: `sscim-model-v7.1-exposure-robustness` · snapshot date: 2026-12-04 · canonical specification: [MODEL_V7_SPEC.md](../MODEL_V7_SPEC.md).*
 
 How much of this dataset carries a source, counted from
@@ -30,9 +30,9 @@ this project does not claim otherwise.
 
 | Class | Count | Share | What the record carries |
 | --- | ---: | ---: | --- |
-| **Full** | 45 | 23% | A resolvable URL, plus the feed or publisher that supplied it |
+| **URL recorded** | 45 | 23% | The event source field includes a URL. Availability and claim support require separate checks. |
 | **Legal** | 2 | 1% | An exact *Federal Register* volume and page — complete by Chicago's convention for government material |
-| **Short** | 145 | 76% | Issuing body, document type and date only. Hand-curated historical records for which no published document was found |
+| **Short** | 145 | 76% | Text citation. Additional SEC and Federal Register links appear separately on event profiles and in the source register. |
 | **Uncited** | 0 | 0% | No source recorded |
 
 See the [source register](SOURCE-REGISTER.md) for each entry, and for why a
@@ -84,13 +84,13 @@ uncatalogued judgement, and it is counted here rather than left implicit.
 | Companies | 4 | 105 | 4% |
 | Stages | 4 | 20 | 17% |
 
-Notes by declared evidence tier: **B** 9 · **C** 4 · **A** 1.
+Notes by declared evidence tier: **B** 8 · **C** 4 · **A** 1.
 
 ## Relationships
 
 | | Count | Sourcing |
 | --- | ---: | --- |
-| Company-to-company supply relationships | 243 | Revenue shares are analyst estimates from public disclosure; the supplier lists are sampled, not exhaustive |
+| Company-to-company supply relationships | 242 | Revenue shares are analyst estimates from public disclosure; the supplier lists are sampled, not exhaustive |
 | Ownership stakes | 75 | From public filings |
 | Facility-to-facility links | *derived* | **Composed, never observed.** No record anywhere in this dataset states which plant ships to which plant. Every one is a modeled stage-mediated relationship |
 
