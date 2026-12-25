@@ -63,8 +63,8 @@ output surface** instead:
 | | |
 | --- | --- |
 | Model | `sscim-model-v7.1-exposure-robustness` |
-| Dataset | `2026-12-04` |
-| Output digest | `sha256:9dfef92124a405e176d16dcd359411a2b566373cf6e33e137caf88176d0ab49c` |
+| Dataset | `2026-12-25` |
+| Output digest | `sha256:ea36908f23583e9415cf3c993a5e8cf079d5b58cd47e15cc47d43e807a492258` |
 <!-- END GENERATED: model-digest -->
 
 Recompute it with `npm run digest`. It covers the declared parameter values,
