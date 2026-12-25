@@ -9,6 +9,7 @@ import Chip from './Chip.jsx';
 import TrackButton from './TrackButton.jsx';
 import { useInteraction } from '../interaction/InteractionContext.jsx';
 import { Button } from '../ui/primitives.jsx';
+import FinancialStatements from './FinancialStatements.jsx';
 import CompanyChainSpread from './CompanyChainSpread.jsx';
 import CompanyFacilities from './CompanyFacilities.jsx';
 import SpreadTree from './SpreadTree.jsx';
@@ -234,6 +235,8 @@ export default function CompanyProfile({
             document.getElementById('company-network')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}>{label}</Button>)}
       </div>
+
+      <FinancialStatements id={publicCompanyId || company.id} />
 
       {/* ---- control ---- */}
       <Head>Who actually controls it</Head>

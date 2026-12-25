@@ -280,6 +280,58 @@ async function main() {
       await context.close();
     }
 
+    // Touch devices, including a rotation across the desktop breakpoint.
+    for (const [width, height] of [[820, 1180], [390, 844]]) {
+      const touch = await offlineContext(browser, { viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+      const tablet = await touch.newPage();
+      tablet.on('pageerror', e => consoleErrors.push(`${width} touch: ${e.message}`));
+      await tablet.addInitScript(() => {
+        new MutationObserver(() => {
+          if (document.querySelector('.sscim-map')) window.mountedMap = true;
+        }).observe(document, { childList: true, subtree: true });
+      });
+      await openDashboard(tablet, base);
+      check(!await tablet.evaluate(() => window.mountedMap), width + ' avoids starting Leaflet behind Flow');
+      await tablet.getByRole('tab', { name: 'Map', exact: true }).tap();
+      await tablet.getByRole('button', { name: 'Earthquake', exact: true }).tap();
+      await tablet.getByRole('button', { name: /Fukushima · Renesas.*2022-03-16/ }).tap();
+      const panel = tablet.locator('.hazard-panel');
+      await panel.waitFor();
+      const fits = () => tablet.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+      check(await fits(), width + ' earthquake controls fit');
+      check(await tablet.locator('.shaking-contour').count() === 4 && /50% available/.test(await panel.innerText()),
+        width + ' plots ShakeMap and reports Naka capacity');
+      await panel.getByRole('button', { name: /Apply hazard impact/ }).tap();
+      await tablet.getByRole('button', { name: 'Clear hazard', exact: true }).waitFor();
+      if (width === 820) {
+        await tablet.setViewportSize({ width: height, height: width });
+        await tablet.locator('.app-frame').waitFor();
+        check(await fits() && await tablet.locator('.shaking-contour').count() === 4, 'tablet landscape retains screen');
+        await tablet.setViewportSize({ width, height });
+        await tablet.locator('[aria-label="Panel"]').waitFor();
+      }
+      await panel.getByRole('button', { name: 'Day 10' }).tap();
+      check(await panel.getByRole('button', { name: /Apply hazard impact/ }).isDisabled(),
+        width + ' no assessed loss at full recovery');
+      await tablet.getByLabel('History collection').selectOption('all');
+      await tablet.getByLabel('Search earthquakes').fill('2011-03-11 tohoku');
+      await tablet.getByRole('button', { name: /Tohoku · Toshiba/ }).tap();
+      check(/80 days/.test(await panel.innerText()), width + ' historical megathrust uses the operator report');
+      await tablet.getByRole('button', { name: 'Custom scenario' }).tap();
+      await tablet.getByLabel('Magnitude Mw').fill('5.1');
+      await tablet.getByRole('button', { name: 'Screen sites' }).tap();
+      check(/Mw 5.1/.test(await panel.innerText()) && !await tablet.getByRole('button', { name: 'Clear hazard', exact: true }).count(),
+        width + ' editing the screen drops the old shock');
+      await openDashboard(tablet, base, '#sel=company:tsmc');
+      const financial = tablet.locator('.financials').first();
+      await financial.waitFor();
+      await financial.locator('summary').tap();
+      await financial.locator('select').selectOption({ index: 4 });
+      check(await fits() && /TWD/.test(await financial.innerText()) && /Free cash flow/.test(await financial.innerText()),
+        width + ' TSMC quarterly financials fit');
+      await touch.close();
+    }
+
     /* ---- deep checks, one viewport ---- */
     console.log('\n── deep checks (1920x1080) ─────────────');
     const context = await offlineContext(browser, { viewport: { width: 1920, height: 1080 } });

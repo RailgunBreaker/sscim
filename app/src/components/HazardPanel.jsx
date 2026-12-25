@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { CapacityControl, ShakingSummary } from './Earthquake.jsx';
 import { C } from '../theme.js';
 import { useVault } from '../data/VaultContext.jsx';
 import { useInteraction } from '../interaction/InteractionContext.jsx';
@@ -31,12 +32,11 @@ import { pct, fmtSigned } from '../interaction/lensEncoding.js';
    full-severity shock, so 4.99% and 100% were the two available answers.)
    ==================================================================== */
 
-export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onClear, onApplyHazard }) {
+export default function HazardPanel({ footprint, onQuakeChange, severity, setSeverity, radiusKm, onRadiusChange, onClear, onApplyHazard }) {
   const { data, engine } = useVault();
   const { COMPANY_BY_ID, COUNTRY_NAMES, FACILITY_LAYER, FACILITY_NETWORK } = data;
   const { STAGE_BY_ID } = engine;
   const { setSel } = useInteraction();
-  const [severity, setSeverity] = useState(6);
 
   const sources = useMemo(() => footprintToDraftSources(footprint), [footprint]);
   const hits = footprint?.hits || [];
@@ -71,12 +71,14 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
     <li key={s.stageId} style={{
       display: 'flex', alignItems: 'center', gap: 8, padding: '3px 7px', borderRadius: 6,
       border: `1px solid ${material ? C.line : 'transparent'}`,
-      background: material ? C.panel : 'transparent', opacity: material ? 1 : 0.55,
+      background: material ? C.panel : 'transparent', opacity: material ? 1 : 0.8,
     }}>
       <span style={{ flex: 1, fontSize: 12, color: C.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
         {STAGE_BY_ID[s.stageId]?.name || s.stageId}
       </span>
-      <span className="mono" style={{ fontSize: 12, color: material ? C.copper : C.faint }}>{pct(s.exposure)}</span>
+      <span className="mono" style={{ fontSize: 12, color: material ? C.copper : C.faint }}>
+        {s.exposure < 0.0005 ? '<0.1%' : (s.exposure * 100).toFixed(1) + '%'}
+      </span>
       <span className="mono" style={{ fontSize: 12, color: C.faint, width: 62, textAlign: 'right' }}>
         {s.sites.length} site{s.sites.length === 1 ? '' : 's'}
       </span>
@@ -87,46 +89,55 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
   const minor = footprint?.minorStages || [];
 
   return (
-    <div style={{ marginTop: 10, border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel2, padding: '9px 11px' }}>
+    <div className="hazard-panel" style={{ marginTop: 10, border: `1px solid ${C.line}`, borderRadius: 8, background: C.panel2, padding: '9px 11px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <span className="mono" style={{ fontSize: 12, color: C.amber }}>⌖ HAZARD FOOTPRINT</span>
         <span className="mono" style={{ fontSize: 12, color: C.dim }}>
-          {footprint.center.lat.toFixed(2)}°, {footprint.center.lng.toFixed(2)}°
+          {footprint.center.lat.toFixed(4)}°, {footprint.center.lng.toFixed(4)}°
         </span>
-        <label className="mono" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: C.dim }}>
+        {!footprint.earthquake && <label className="mono" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: C.dim }}>
           RADIUS
           <input type="range" min="25" max="800" step="25" value={radiusKm}
             onChange={(e) => onRadiusChange(Number(e.target.value))}
             aria-label="Hazard radius in kilometres" style={{ width: 110, accentColor: C.amber }} />
           <b style={{ color: C.amber }}>{radiusKm} km</b>
-        </label>
+        </label>}
         <button type="button" onClick={onClear}
           style={{ marginLeft: 'auto', fontSize: 12, padding: '3px 9px', borderRadius: 6, fontFamily: 'inherit', cursor: 'pointer', background: 'transparent', color: C.dim, border: `1px solid ${C.line}` }}>
           Clear
         </button>
       </div>
 
+      {footprint.earthquake && <ShakingSummary footprint={footprint} onChange={onQuakeChange} />}
       {!hits.length ? (
         <div className="mono" style={{ fontSize: 12, color: C.faint, marginTop: 8, lineHeight: 1.6 }}>
-          No modeled site within {radiusKm} km. That means none is in this curated sample — not that none exists.
-          Widen the radius, or move the epicentre onto a cluster.
+          {footprint.earthquake?.map ? 'No sampled site reached MMI IV.' : `No modeled site within ${+radiusKm.toFixed(1)} km.`} That means none is in this curated sample — not that none exists.
+          {footprint.earthquake ? 'Check the event parameters and local reports.' : 'Widen the radius or move the epicentre.'}
         </div>
       ) : (
         <>
           <div className="mono" style={{ fontSize: 12, color: C.dim, marginTop: 7, lineHeight: 1.6 }}>
-            <b style={{ color: C.text }}>{hits.length}</b> modeled site{hits.length === 1 ? '' : 's'} inside the radius ·{' '}
+            <b style={{ color: C.text }}>{hits.length}</b> modeled site{hits.length === 1 ? '' : 's'} in the screen ·{' '}
             {footprint.countries.map((c) => `${flagEmoji(c)} ${COUNTRY_NAMES[c] || c}`).join(', ')} ·{' '}
             <b style={{ color: C.text }}>{footprint.companies.length}</b> operator{footprint.companies.length === 1 ? '' : 's'}
           </div>
 
           {/* --- the plants themselves --- */}
-          <ul style={{ listStyle: 'none', margin: '7px 0 0', padding: 0, maxHeight: 150, overflowY: 'auto', display: 'grid', gap: 3 }}>
-            {hits.map(({ facility, distanceKm }) => (
+          <ul style={{ listStyle: 'none', margin: '7px 0 0', padding: 0, maxHeight: footprint.earthquake ? 370 : 150, overflowY: 'auto', display: 'grid', gap: 3 }}>
+            {hits.map(({ facility, distanceKm, band, mmi, sigma, capacity }) => (
               <li key={facility.id} style={{ border: `1px solid ${C.line}`, borderRadius: 6, padding: '4px 8px', background: C.panel }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
-                  <span style={{ flex: 1, fontSize: 12, color: C.text }}>{facility.name}</span>
+                  <button type="button" onClick={() => setSel({ type: 'facility', id: facility.id })}
+                    style={{ flex: 1, textAlign: 'left', color: C.text, fontWeight: 600, fontSize: 13, background: 'transparent',
+                      border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                    {facility.name}
+                  </button>
                   <span className="mono" style={{ fontSize: 12, color: C.faint }}>{Math.round(distanceKm)} km</span>
                 </div>
+                {band && <div className="mono" style={{ fontSize: 12, color: band.color }}>
+                  MMI {band.label} · estimate {mmi.toFixed(2)}{sigma != null && ` · σ ${sigma.toFixed(2)}`}
+                </div>}
+                {capacity && <CapacityControl hit={{ facility, capacity }} earthquake={footprint.earthquake} onChange={onQuakeChange} />}
                 <div style={{ fontSize: 12, color: C.dim, lineHeight: 1.5, marginTop: 1 }}>{facility.output}</div>
                 <div className="mono" style={{ fontSize: 12, color: C.faint, marginTop: 2 }}>
                   <button type="button" onClick={() => setSel({ type: 'company', id: facility.company })}
@@ -141,22 +152,21 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
 
           {/* --- stage exposure --- */}
           <div className="mono" style={{ fontSize: 12, color: C.faint, margin: '9px 0 4px' }}>
-            SHARE OF EACH STAGE&apos;S MODELED SITES INSIDE THE RADIUS
+            {footprint.earthquake ? 'MODELED STAGE LOSS FROM ASSESSED SITES' : "SHARE OF EACH STAGE'S MODELED SITES INSIDE THE RADIUS"}
           </div>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 2 }}>
             {material.map((s) => stageRow(s, true))}
             {minor.map((s) => stageRow(s, false))}
           </ul>
           <div className="mono" style={{ fontSize: 12, color: C.faint, marginTop: 4, lineHeight: 1.6 }}>
-            Each stage is shocked in proportion to the share shown — a modeled facility footprint, not a capacity share and
-            not physical damage.{minor.length > 0 && ` Dimmed rows sit below the ${pct(DISPLAY_EXPOSURE_THRESHOLD)} display threshold; they are still scored, just small.`}
+            {footprint.earthquake ? (sources.length ? 'Unavailable fraction × site weight, divided by all modeled site weight for the stage. These weights do not measure wafer volume.' : 'No assessed losses. Choose a capacity assumption at a site to test an interruption.') : 'Each stage is shocked in proportion to its modeled footprint.'}{minor.length > 0 && ` Dimmed rows sit below the ${pct(DISPLAY_EXPOSURE_THRESHOLD)} display threshold; they are still scored, just small.`}
           </div>
 
           {/* --- what the radius cuts in the site network --- */}
           {severedPartners.length > 0 && (
             <>
               <div className="mono" style={{ fontSize: 12, color: C.faint, margin: '9px 0 4px' }}>
-                MODELED LINKS SEVERED ({severed.length}) · SITES OUTSIDE THE RADIUS ON THE OTHER END
+                MODELED LINKS TO CHECK ({severed.length}) · SITES OUTSIDE THE RADIUS ON THE OTHER END
               </div>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 2, maxHeight: 108, overflowY: 'auto' }}>
                 {severedPartners.slice(0, 10).map(({ facility, weight }) => (
@@ -181,7 +191,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 9, flexWrap: 'wrap' }}>
             <label className="mono" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: C.dim }}>
               SEVERITY <b style={{ color: C.amber, fontSize: 12 }}>{severity}</b>
-              <input type="range" min="1" max="10" value={severity} onChange={(e) => setSeverity(Number(e.target.value))}
+              <input type="range" min="1" max="10" value={severity} onChange={(e) => { setSeverity(Number(e.target.value)); onApplyHazard?.(null); }}
                 aria-label="Hazard severity" style={{ width: 90, accentColor: C.amber }} />
             </label>
             <button type="button" onClick={applyHazard} disabled={!sources.length || !onApplyHazard}
@@ -193,8 +203,7 @@ export default function HazardPanel({ footprint, radiusKm, onRadiusChange, onCle
               Apply hazard impact ({sources.length} stage{sources.length === 1 ? '' : 's'})
             </button>
             <span className="mono" style={{ fontSize: 12, color: C.faint, flex: '1 1 200px', lineHeight: 1.6 }}>
-              Runs through the same propagation engine as every recorded event. Severity is yours to set: this panel
-              says what is exposed, never how hard it was hit.
+              Severity sets the assumed operational shock on a 1–10 scale, independent of magnitude. Apply to simulate downstream effects.
             </span>
           </div>
         </>

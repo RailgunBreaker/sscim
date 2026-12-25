@@ -9,12 +9,14 @@ import { mapEncoding, fmtSigned, pct } from '../interaction/lensEncoding.js';
 import { riskLabel } from '../utils/colors.js';
 import { buildTooltipEl, buildCountryPopupEl, buildFacilityPopupEl } from '../utils/tooltip.js';
 import { introForCountry, flagEmoji } from '../data/glossary.js';
+import { quakeLabel } from '../engine/earthquake.js';
 import { hazardFootprint, facilityImpact, siteWeight } from '../engine/facilities.js';
 import { facilityConnectivity } from '../engine/facilityNetwork.js';
 import { facilityIconHtml, clusterIconHtml, facilityLegendItems, IDLE_COLOR, FACILITY_KIND_LABEL as KIND_LABEL } from '../utils/facilityIcon.js';
  import { clusterFacilities, clusterLabel, clusterRadiusKm } from '../engine/facilityCluster.js';
 import { useWatchlist } from '../interaction/WatchlistContext.jsx';
 import CountryList from './CountryList.jsx';
+import { EarthquakeForm } from './Earthquake.jsx';
 import HazardPanel, { facilityImpactLine } from './HazardPanel.jsx';
 import Icon from '../ui/Icon.jsx';
 import { textWidth } from '../ui/useElementWidth.js';
@@ -107,7 +109,7 @@ function legendFor(lens, legend) {
    in a URL so that it is findable, and overridable via VITE_CARTO_KEY. */
 export const CARTO_BASEMAP_KEY = 'cb1_2vhf_1_f6c57da41931c07c5a4f8628';
 
-export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countries = true, shell = false }) {
+export default function OsmMap({ model, hl, lensOverride, screen, severity, setSeverity, onScreenChange, onApplyHazard, countries = true, shell = false }) {
   const { data, engine } = useVault();
   const { COUNTRY_NAMES, COUNTRY_POS, COMPANIES, COMPANY_BY_ID, FACILITY_LAYER, FACILITY_NETWORK } = data;
   const { COUNTRY_LINKS, STAGE_BY_ID } = engine;
@@ -184,14 +186,15 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
   const [sitesOn, setSitesOn] = useState(true);
   const [linksOn, setLinksOn] = useState(false);
   const [hazardMode, setHazardMode] = useState(false);
-  const [hazard, setHazard] = useState(null);        // { lat, lng } epicentre
-  const [radiusKm, setRadiusKm] = useState(200);
+  const [quakeOpen, setQuakeOpen] = useState(Boolean(screen?.earthquake));
   const hazardModeRef = useRef(hazardMode); hazardModeRef.current = hazardMode;
-
-  const footprint = useMemo(
-    () => (hazard ? hazardFootprint({ ...hazard, radiusKm }, FACILITY_LAYER) : null),
-    [hazard, radiusKm, FACILITY_LAYER],
-  );
+  const footprint = useMemo(() => screen ? hazardFootprint(screen, FACILITY_LAYER) : null,
+    [screen, FACILITY_LAYER]);
+  const runQuake = ({ lat, lng, ...earthquake }) => {
+    onScreenChange({ lat, lng, earthquake });
+    setHazardMode(false);
+    setSitesOn(true);
+  };
   const insideIds = useMemo(
     () => new Set((footprint?.hits || []).map((h) => h.facility.id)),
     [footprint],
@@ -260,7 +263,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
       }).addTo(map);
       osm.on('tileload', () => { loaded = true; setTileStatus('ok'); });
     });
-    setTimeout(() => { if (!loaded) setTileStatus('failed'); }, 6000);
+    const tileTimer = setTimeout(() => { if (!loaded) setTileStatus('failed'); }, 6000);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     layerRef.current = L.layerGroup().addTo(map);
     // Added after the country group, so plant markers draw above it: once you
@@ -284,12 +287,17 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
     // mode from a ref so this handler is bound once and never restaged.
     map.on('click', (ev) => {
       if (!hazardModeRef.current) return;
-      setHazard({ lat: ev.latlng.lat, lng: ev.latlng.lng });
+      const lat = +ev.latlng.lat.toFixed(5), lng = +ev.latlng.wrap().lng.toFixed(5);
+      if (typeof hazardModeRef.current === 'object') {
+        if (Math.abs(lat) <= 85) runQuake({ ...hazardModeRef.current, lat, lng });
+        return;
+      }
+      onScreenChange({ lat, lng, radiusKm: 200 });
       setHazardMode(false);
     });
 
     mapRef.current = map;
-    return () => { map.remove(); mapRef.current = null; };
+    return () => { clearTimeout(tileTimer); map.remove(); mapRef.current = null; };
   }, []);
 
   // The crosshair cursor is the only signal that the next click means
@@ -693,25 +701,40 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
     });
   }, [linksOn, sitesVisible, FACILITY_NETWORK, FACILITY_LAYER, sel.type, sel.id, STAGE_BY_ID, COMPANY_BY_ID]);
 
-  /* ---- hazard ring ------------------------------------------------------
-     The radius is a SCREENING circle, not a damage model: it says which
-     modeled plants are close enough that a human should look, which is
-     exactly what the USGS ingest filter does upstream (server/src/ingest/
-     usgs.mjs FAB_CLUSTERS). Nothing here models shaking intensity. */
+  const previousGeometry = useRef(null);
   useEffect(() => {
     const g = hazardLayerRef.current;
     if (!g) return;
+    const { center, bands, radiusKm, earthquake } = footprint || {};
+    const geometry = JSON.stringify([center, radiusKm, earthquake?.mw, earthquake?.depth, earthquake?.record?.id]);
+    if (previousGeometry.current === geometry) return;
+    previousGeometry.current = geometry;
     g.clearLayers();
-    if (!hazard) return;
-    L.circle([hazard.lat, hazard.lng], {
-      radius: radiusKm * 1000,
-      color: C.amber, weight: 1.6, dashArray: '5 6', fillColor: C.amber, fillOpacity: 0.06,
-      interactive: false,
+    if (!footprint) return;
+    const point = [center.lat, center.lng];
+    if (earthquake?.map) {
+      for (const line of earthquake.map.lines) {
+        const band = bands.find(b => b.min === line.properties.value);
+        L.geoJSON(line, { interactive: false, style: { weight: 2, color: band.color, className: 'shaking-contour' } }).addTo(g);
+      }
+    }
+    const rings = earthquake?.map ? [] : bands || [{ radiusKm, color: C.amber }];
+    for (const ring of [...rings].reverse()) {
+      L.circle(point, {
+        radius: ring.radiusKm * 1000, color: ring.color, weight: 2,
+        dashArray: ring.capped || !bands ? '5 6' : undefined, fillOpacity: 0.09,
+        interactive: false, className: 'hazard-ring',
+      }).addTo(g);
+    }
+    L.circleMarker(point, {
+      radius: 5, color: C.amber, weight: 2, fillOpacity: 0.9, interactive: false,
     }).addTo(g);
-    L.circleMarker([hazard.lat, hazard.lng], {
-      radius: 4, color: C.amber, weight: 2, fillColor: C.amber, fillOpacity: 0.9, interactive: false,
-    }).addTo(g);
-  }, [hazard, radiusKm]);
+    if (earthquake) {
+      autoViewRef.current = false;
+      mapRef.current.fitBounds(L.latLng(point).toBounds(Math.max(10, radiusKm) * 2000),
+        { padding: [20, 20], maxZoom: 11, animate: false });
+    }
+  }, [footprint]);
 
   const { legend } = mapEncoding({ lens, model, engine, data, selected: sel });
   const lg = legendFor(lens, legend);
@@ -728,6 +751,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
   });
   const resize = (h) => { setMapHeight(h); setTimeout(() => { const m = mapRef.current; if (m && typeof m.invalidateSize === 'function') m.invalidateSize(); }, 0); };
   const status = hazardMode ? null
+    : footprint?.earthquake ? `${quakeLabel(footprint.earthquake)} · ${footprint.hits.length} sites in screen`
     : sitesVisible ? `${FACILITY_LAYER.FACILITIES.length} plants${
       groupedCount ? ` · ${groupedCount} group${groupedCount === 1 ? '' : 's'} within ~${Math.round(clusterRadiusKm(24, zoom))} km — click one to open it` : ''
     }${linksOn
@@ -738,7 +762,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
 
   return (
     <div style={{ padding: 14 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+      <div className="map-tools" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
         {/* In the desktop frame this row is the card's header: the map's
             name, then what it is shaded by. */}
         {shell ? (
@@ -765,13 +789,18 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
             className="ui-button" style={toggle(linksOn, C.copperDim)}>
             <Icon name="link" size={14} />Links
           </button>
-          <button type="button" onClick={() => { setHazardMode((v) => !v); }} aria-pressed={hazardMode}
+          <button type="button" onClick={() => { setQuakeOpen(false); setHazardMode((v) => v !== true); }} aria-pressed={hazardMode === true}
             title="Click the map to place a hazard epicentre and see which plants fall inside the radius"
-            className="ui-button" style={toggle(hazardMode, C.amber)}>
+            className="ui-button" style={toggle(hazardMode === true, C.amber)}>
             <Icon name="target" size={14} />Hazard
           </button>
         </div>
 
+        <button type="button" className="ui-button" aria-pressed={quakeOpen}
+          style={{ ...toggle(quakeOpen, C.amber), border: '1px solid ' + C.amber }}
+          onClick={() => { setHazardMode(false); setQuakeOpen(v => !v); }}>
+          Earthquake
+        </button>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ fontSize: 12, color: C.faint }}>Map height</span>
           <div role="radiogroup" aria-label="Map height" style={{ display: 'inline-flex', gap: 2, padding: 3, background: C.panel2, border: `1px solid ${C.line}`, borderRadius: 10 }}>
@@ -789,6 +818,8 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
         </div>
       </div>
 
+      {quakeOpen && <EarthquakeForm screen={screen} onRun={runQuake}
+        onPick={setHazardMode} onClose={() => { setQuakeOpen(false); setHazardMode(false); }} />}
       <div className={`map-shell${full ? ' full' : ''}`} style={{ position: 'relative' }}>
         <div ref={divRef} className="sscim-map" style={{ height: mapHeight, borderRadius: 12, border: `1px solid ${C.line}`, transition: 'height .2s ease' }} />
 
@@ -802,7 +833,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
         {hazardMode && (
           <div className="map-float" role="status" style={{ top: 10, left: '50%', transform: 'translateX(-50%)', padding: '7px 12px', fontSize: 13, color: C.amber, borderColor: C.amber, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
             <Icon name="target" size={15} />
-            Click the map to drop an epicentre
+            Tap the map to place the epicentre
             <button type="button" onClick={() => setHazardMode(false)} className="ui-button" aria-label="Cancel placing a hazard"
               style={{ display: 'inline-flex', background: 'transparent', border: 'none', color: C.amber, cursor: 'pointer', padding: 2, borderRadius: 6 }}>
               <Icon name="x" size={14} />
@@ -823,8 +854,8 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
         </button>
         {/* The colour scale stays on the map, because it is needed to read
             the map at all. */}
-        <div className="map-float" style={{ left: 10, bottom: 10, padding: '6px 10px', display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 12, color: C.dim, maxWidth: 'calc(100% - 200px)' }}>
-          {lg.items.map(([label, col]) => (
+        <div className="map-float" style={{ left: 10, bottom: 10, padding: '6px 10px', display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 12, color: C.dim, maxWidth: 'calc(100% - 95px)' }}>
+          {(footprint?.bands ? footprint.bands.map(b => ['MMI ' + b.label, b.color]) : lg.items).map(([label, col]) => (
             <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: col, display: 'inline-block' }} />{label}
             </span>
@@ -836,7 +867,7 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
           </div>
         )}
       </div>
-      <p style={{ margin: '8px 2px 0', fontSize: 12, color: C.faint, lineHeight: 1.55 }}>{lg.note}</p>
+      <p style={{ margin: '8px 2px 0', fontSize: 12, color: C.faint, lineHeight: 1.55 }}>{footprint?.earthquake?.map ? 'USGS ShakeMap contours show estimated MMI. ' : footprint?.bands && 'Rings show estimated shaking. A dashed edge marks the distance limit. '}{lg.note}</p>
 
       {/* THE WALL OF SMALL PRINT, NOW OPT-IN. Three lines of 8.5-9.5px text
           sat permanently under every map: a shouted shape-key heading, seven
@@ -875,8 +906,10 @@ export default function OsmMap({ model, hl, lensOverride, onApplyHazard, countri
       )}
 
       {footprint && (
-        <HazardPanel footprint={footprint} radiusKm={radiusKm} onApplyHazard={onApplyHazard}
-          onRadiusChange={setRadiusKm} onClear={() => { setHazard(null); setHazardMode(false); onApplyHazard?.(null); }} />
+        <HazardPanel footprint={footprint} severity={severity} setSeverity={setSeverity} radiusKm={footprint.radiusKm} onApplyHazard={onApplyHazard}
+          onQuakeChange={patch => onScreenChange({ ...screen, earthquake: { ...screen.earthquake, ...patch } })}
+          onRadiusChange={radiusKm => onScreenChange({ ...screen, radiusKm })}
+          onClear={() => { onScreenChange(null); setHazardMode(false); setQuakeOpen(false); }} />
       )}
       {countries && <CountryList model={model} />}
     </div>
