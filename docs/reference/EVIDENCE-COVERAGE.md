@@ -26,11 +26,11 @@ A passing data audit means the records are *well-formed and internally
 consistent*. It is a structural audit. It is not factual validation, and
 this project does not claim otherwise.
 
-## Events — 201 records
+## Events — 202 records
 
 | Class | Count | Share | What the record carries |
 | --- | ---: | ---: | --- |
-| **URL recorded** | 54 | 27% | The event source field includes a URL. Availability and claim support require separate checks. |
+| **URL recorded** | 55 | 27% | The event source field includes a URL. Availability and claim support require separate checks. |
 | **Legal** | 2 | 1% | An exact *Federal Register* volume and page — complete by Chicago's convention for government material |
 | **Short** | 145 | 72% | Text citation. Additional SEC and Federal Register links appear separately on event profiles and in the source register. |
 | **Uncited** | 0 | 0% | No source recorded |
@@ -47,7 +47,7 @@ Provenance is recorded per event, not implied by the source string.
 | **human** | 19 | A person approved it through the admin surface |
 | **automatic** | 1 | Automatic triage approved it unattended. The source line says so; no reviewer identity is invented |
 | **curated** | 147 | Hand-authored in the seed data, never in the review queue |
-| **ai** | 34 | AI source review of news announcements; not human-reviewed |
+| **ai** | 35 | AI source review of news announcements; not human-reviewed |
 | **legacy** | 0 | Predates the provenance column; how it was approved is not recorded |
 
 Automatic approval is **opt-in and off by default**

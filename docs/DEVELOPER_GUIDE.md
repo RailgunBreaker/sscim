@@ -295,7 +295,7 @@ not been published.
 ### December 25, 2026 source review
 
 The [December report](UPDATE_2026-12-25.md#december-source-review) links the
-nine primary sources. The window includes December 4 because the Arizona fab
+ten primary sources. The window includes December 4 because the Arizona fab
 groundbreaking and SIA sales figures appeared after that day's JST review.
 The latest selected publication is December 22.
 
@@ -311,10 +311,15 @@ npm run recovery
 npm run docs:generate
 ```
 
+For an existing December 25 database missing S. 6088, append
+`--supplement` to the same import command. On the same date the importer
+skips existing IDs. Regenerate the source register, snapshot and digest.
+The [company stress test](EXPORT_CONTROLS.md) runs separately from propagation.
+
 Copy the date, base index and Part B assumption envelope from
 `validation-results.json` into the synthetic recovery report and run
-`npm run verify`. With or without the nine new records, the December 25
-baseline rounds to 5.363259. The audit counts 201 records, 194 incidents
+`npm run verify`. With or without the ten new records, the December 25
+baseline rounds to 5.363259. The audit counts 202 records, 195 incidents
 and 75 scored incidents.
 
 ## Reviewing candidates

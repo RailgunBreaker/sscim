@@ -36,7 +36,8 @@ The [December report](UPDATE_2026-12-25.md) covers the work since the
 528 company profiles to supplier evidence and links 343 profiles to issuer
 financials. The map lets readers screen 275 facilities against historical
 shaking and explore temporary capacity assumptions. The news review brought
-the feed to 201 records. The baseline model remains at v7.1.
+the feed to 202 records. The [S. 6088 scenarios](EXPORT_CONTROLS.md) use
+annual sales disclosures for ten issuers. The baseline model remains at v7.1.
 
 ### Live-first release — delivered, current as of 22 August 2026
 

@@ -54,7 +54,10 @@ const since = arg('since') || previous;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(since) || since > previous) {
   throw new Error('--since must be a YYYY-MM-DD date no later than the last checked date');
 }
-if (asOf <= previous) {
+// A same-day supplement can only add missing IDs. Never rewrite an existing
+// record when overlapping the day's earlier review.
+const supplement = argv.includes('--supplement') && asOf === previous;
+if (asOf < previous || (asOf === previous && !supplement)) {
   console.error(`as-of ${asOf} is not after the last checked date ${previous}; nothing to do.`);
   process.exit(1);
 }
@@ -63,7 +66,7 @@ try {
   const insert = db.prepare(`INSERT INTO events
     (id, date, date_iso, days_ago, sev, type, conf, title, summary, first, second, watch, detail, source,
      stages_json, countries_json, timeline_json, provenance, reviewed_by)
-    VALUES (@id, @displayDate, @date, @age, 1, 'Industry News', 'High', @title, @summary,
+    VALUES (@id, @displayDate, @date, @age, 1, @type, 'High', @title, @summary,
       'No quantified disruption impact assigned.', 'No downstream impact quantified.',
       'Subsequent company disclosures on actual output and capacity.',
       @detail, @source, @stages, @countries, '[]', 'ai', 'Codex source review')
@@ -73,6 +76,8 @@ try {
 
   const before = db.prepare('SELECT COUNT(*) AS n FROM events').get().n;
 
+  const exists = db.prepare('SELECT 1 FROM events WHERE id=?');
+  let skipped = 0;
   db.transaction(() => {
     for (const r of records) {
       if (r.date <= since || r.date > asOf) {
@@ -84,8 +89,10 @@ try {
       for (const c of r.countries) {
         if (!db.prepare('SELECT 1 FROM countries WHERE id=?').get(c)) throw new Error(`Unknown country ${c} in ${r.id}`);
       }
+      if (supplement && exists.get(r.id)) { skipped++; continue; }
       insert.run({
         ...r,
+        type: r.type === 'Export Control' ? r.type : 'Industry News',
         displayDate: new Date(`${r.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
         age: Math.round((Date.parse(asOf) - Date.parse(r.date)) / 86400000),
         stages: JSON.stringify(r.stages), countries: JSON.stringify(r.countries),
@@ -103,7 +110,7 @@ try {
   db.pragma('wal_checkpoint(TRUNCATE)');
 
   const after = db.prepare('SELECT COUNT(*) AS n FROM events').get().n;
-  console.log(`Applied ${records.length} news records (${after - before} new, ${records.length - (after - before)} updated).`);
+  console.log(`Applied ${records.length - skipped} news records (${after - before} new, ${records.length - skipped - (after - before)} updated, ${skipped} skipped).`);
   console.log(`Snapshot date ${previous} -> ${asOf}; every event's age recomputed.`);
   console.log('All records are display-only: severity 1, no quantified impact, so none of them moves the index by itself.');
 } finally {

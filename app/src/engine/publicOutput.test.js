@@ -132,11 +132,11 @@ describe('event provenance is truthful in the published bundle', () => {
     const news = events.filter((e) => e.provenance === 'ai');
     /* Five catch-up passes: 7 records through 2026-10-14, 10 through
        2026-11-23, 2 through 2026-11-25, 6 through 2026-12-04 and
-       9 through 2026-12-25. The count is asserted exactly, and raising it
+       10 through 2026-12-25. The count is asserted exactly, and raising it
        is meant to be a deliberate act when a pass is applied — an
        AI-sourced record appearing without anyone noticing is precisely
        what this test exists to prevent. */
-    expect(news.length).toBe(34);
+    expect(news.length).toBe(35);
     news.forEach((e) => {
       expect(e.source, e.id).toMatch(/AI source review; not human-reviewed/);
       expect(e.reviewedBy, e.id).toBe('Codex source review');

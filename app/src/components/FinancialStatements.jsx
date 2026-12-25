@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import { ProfileStress, BillExposure } from './ExportControls.jsx';
 import { C } from '../theme.js';
 
 const sections = [
@@ -69,6 +70,7 @@ export function StatementView({ symbol, record }) {
       </div>
       {row.derivedEBITDA && <div>EBITDA calculated as EBIT + {row.derivedEBITDA}.</div>}
       {record.market && <div>Quote PBR · {record.market.date} · {amount(record.market.pb, 'PbRatio')}</div>}
+      <ProfileStress key={period} symbol={symbol} row={row} record={record} />
       <details>
         <summary style={{ color: C.copper, cursor: 'pointer', padding: '8px 0' }}>Statement lines in {row.currency} and ratios</summary>
         {sections.map(([label, entries]) => (
@@ -95,7 +97,7 @@ export function StatementView({ symbol, record }) {
   );
 }
 
-export default function FinancialStatements({ id }) {
+export default function FinancialStatements({ id, openCompany }) {
   const [data, setData] = useState(null);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -103,6 +105,7 @@ export default function FinancialStatements({ id }) {
     loadStatements().then(d => { if (active) setData(d); }, () => { if (active) setData(false); });
     return () => { active = false; };
   }, [retry]);
+  if (openCompany && data) return <BillExposure data={data} openCompany={openCompany} />;
   const symbol = data?.byId?.[id];
   const record = data?.issuers?.[symbol];
   if (record) return <StatementView key={symbol} symbol={symbol} record={record} />;

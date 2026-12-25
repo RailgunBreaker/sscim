@@ -2,6 +2,8 @@
 
 Open a company profile and choose an annual or quarterly reporting period. The summary shows operating revenue, EBITDA and price to book (PBR). Expand **Statement lines** for unscaled amounts, cash flows, balance sheet items, earnings and valuation ratios.
 
+The [S. 6088 stress test](EXPORT_CONTROLS.md) uses the selected period. Ten issuer periods have a filing-based sales breakdown. Other periods start with a manual input of zero, leaving actual exposure unknown.
+
 ## Coverage on 24 December 2026
 
 The downloadable snapshot in `app/public/financials.json` contains 1,355 annual and 1,262 quarterly records for 340 distinct tickers. It links to 343 of SSCIM’s 528 supplier-network profiles. That includes all 94 nonempty ticker mappings among the 109 modeled companies. Some profiles share a listed group. The remaining 185 profiles have no verified mapping in this release. That count includes private firms, acquired entities and companies still needing research.

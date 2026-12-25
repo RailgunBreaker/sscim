@@ -248,6 +248,20 @@ async function main() {
         const countText = await page.locator('[role="tabpanel"] [aria-live="polite"]').first().innerText().catch(() => '');
         check(/matching event/i.test(countText), 'events feed reports a match count', countText.split('\n')[0]);
         await shot(page, 'events-layout-1366x936');
+        const bill = page.locator('.ev-row').filter({ hasText: 'S. 6088' }).first();
+        await bill.click();
+        const scenarios = page.getByRole('region', { name: 'S. 6088 financial scenarios' });
+        await scenarios.waitFor();
+        check(/196.8M/.test(await scenarios.innerText()), 'S. 6088 uses NVIDIA geographic sales');
+        await scenarios.getByLabel('Affected sales replaced').first().press('End');
+        check(/Sales lost 0 /.test(await scenarios.innerText()), 'full replacement removes the loss');
+        await scenarios.getByText(/^Equipment · controls/).click();
+        await scenarios.getByText(/^Cloud · indirect/).click();
+        check(await scenarios.getByRole('button').count() === 10, 'ten issuers in the export controls review');
+        await scenarios.getByRole('button', { name: /NVIDIA/ }).click();
+        const profileTest = page.getByText('S. 6088 · Export control stress test').first();
+        await profileTest.click();
+        check(/196.8M/.test(await page.locator('.financials').first().innerText()), 'issuer profile shows independent 1% scenario');
       }
 
       /* ---- Facility Playground ---- */
@@ -325,7 +339,7 @@ async function main() {
       await openDashboard(tablet, base, '#sel=company:tsmc');
       const financial = tablet.locator('.financials').first();
       await financial.waitFor();
-      await financial.locator('summary').tap();
+      await financial.getByText(/^Statement lines in/).tap();
       await financial.locator('select').selectOption({ index: 4 });
       check(await fits() && /TWD/.test(await financial.innerText()) && /Free cash flow/.test(await financial.innerText()),
         width + ' TSMC quarterly financials fit');

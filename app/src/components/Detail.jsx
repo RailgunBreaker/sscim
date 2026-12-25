@@ -16,6 +16,8 @@ import SpreadTree from './SpreadTree.jsx';
 import EventSites from './EventSites.jsx';
 import FacilityDetail from './FacilityDetail.jsx';
 import TrackButton from './TrackButton.jsx';
+import FinancialStatements from './FinancialStatements.jsx';
+import { BILL_EVENT } from '../data/exportControls.js';
 import CompanyProfile from './CompanyProfile.jsx';
 
 function EventSource({ event }) {
@@ -111,7 +113,9 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
         {!assumption.operational && (
           <div style={{ display: 'flex', gap: 10, fontSize: 13, color: C.amber, background: "rgba(223,168,61,.07)", border: "1px solid rgba(223,168,61,.35)", borderRadius: 10, padding: "10px 12px", marginBottom: 12, lineHeight: 1.55 }}>
             <span aria-hidden="true" style={{ flexShrink: 0, fontWeight: 700 }}>!</span>
-            <span>Excluded from the operational impact score — {assumption.reason}</span>
+            <span>Excluded from the operational impact score — {e.id === BILL_EVENT
+              ? 'passage alone does not establish lost supply. The financial scenarios below are hypothetical.'
+              : assumption.reason}</span>
           </div>
         )}
 
@@ -123,6 +127,9 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
           {e.source && <Fact k="Source"><EventSource event={e} /></Fact>}
         </dl>
 
+        {e.id === BILL_EVENT ? (
+          <FinancialStatements openCompany={id => setSel({ type: 'company', id })} />
+        ) : <>
         {e.detail && (<><SectionLabel>Background</SectionLabel>
         <p style={{ margin: 0, fontSize: 13, color: C.dim, lineHeight: 1.65 }}>{e.detail}</p></>)}
         {e.timeline?.length > 0 && (<><SectionLabel>Timeline</SectionLabel>
@@ -212,7 +219,8 @@ export default function Detail({ sel, setSel, model, scenario, onResetScenario, 
           <Field k="Second-order" v={e.second} />
           <Field k="What to watch next" v={e.watch} copper />
         </div>
-        <SectionLabel>Affects</SectionLabel>
+        </>}
+        <SectionLabel>{e.id === BILL_EVENT ? 'Policy scope' : 'Affects'}</SectionLabel>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {e.stages.map((id) => <Chip key={id} label={STAGE_BY_ID[id]?.name} onClick={() => setSel({ type: "stage", id })} />)}
           {e.countries.map((id) => <Chip key={id} label={COUNTRY_NAMES[id]} onClick={() => setSel({ type: "country", id })} outline />)}

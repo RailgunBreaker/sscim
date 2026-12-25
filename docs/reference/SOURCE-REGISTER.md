@@ -16,8 +16,8 @@ reviewed. Four classes, counted rather than blurred together:
 | **Resolved** | 43 | Looked up against the *Federal Register* or SEC EDGAR and tied to the document by an exact identifier: real title, issuer, locator, date and permanent URL |
 | **Full** | 20 | Title, publisher, date and URL — captured automatically at review and assembled into a complete entry |
 | **Legal** | 0 | Issuing body and an exact *Federal Register* volume and page. Complete by Chicago's convention for government material |
-| **Short** | 141 | Issuing body, document type and date only. Hand-curated historical records for which no published document was found |
-| Total | 204 | across 201 event(s); every event carries a source |
+| **Short** | 142 | Issuing body, document type and date only. Hand-curated historical records for which no published document was found |
+| Total | 205 | across 202 event(s); every event carries a source |
 
 **No entry is padded out.** A short entry stays short rather than acquiring
 an invented title, author or page number to look like the others. Inventing
@@ -74,7 +74,7 @@ they surface is a candidate until a person approves it.
 
 ## 2. Event sources
 
-The 204 sources behind the dated events, grouped by issuing body and
+The 205 sources behind the dated events, grouped by issuing body and
 alphabetised. The bracketed date is the event the source supports.
 
 ### Company disclosures, filings and announcements
@@ -103,6 +103,7 @@ alphabetised. The bracketed date is the event the source supports.
 - DOJ indictment (Nov 1, 2018). *(short entry)* [event: 2018-11-01]
 - Executive Office of the President, PCAST (Jan 2017). *(short entry)* [event: 2017-01-06]
 - GlobalFoundries announcement; AMD foundry transition disclosures. August 27, 2018. *(short entry)* [event: 2018-08-27]
+- https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026 - AI source review; not human-reviewed. December 21, 2026. *(short entry)* [event: 2026-12-21]
 - https://www.bis.gov/media/documents/faq-12.1.2026.pdf - AI source review; not human-reviewed. December 1, 2026. *(short entry)* [event: 2026-12-01]
 - https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports - AI source review; not human-reviewed. December 9, 2026. *(short entry)* [event: 2026-12-09]
 - https://www.semiconductors.org/?p=32008 - AI source review; not human-reviewed. November 19, 2026. *(short entry)* [event: 2026-11-19]
