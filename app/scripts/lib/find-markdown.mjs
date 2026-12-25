@@ -11,7 +11,7 @@ import { tagsFor } from '../../src/docs/docTags.js';
 export const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const repoDir = path.resolve(appDir, '..');
 
-const IGNORED = new Set(['.git', 'node_modules', 'dist-app', '.vite', 'coverage']);
+const IGNORED = new Set(['.git', 'artifacts', 'node_modules', 'dist-app', '.vite', 'coverage']);
 
 /* Reading order for the documents a first-time reader should meet first;
    everything else follows alphabetically. */
