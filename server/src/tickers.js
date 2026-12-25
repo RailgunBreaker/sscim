@@ -28,13 +28,13 @@ export const COMPANY_TICKERS = {
   asmi: 'ASM.AS',
   asml: 'ASML',
   ats: 'ATS.VI',
-  biren: null,             // private
+  biren: '6082.HK',
   bosch: null,             // private (Robert Bosch Stiftung)
   broadcom: 'AVGO',
   cadence: 'CDNS',
   cambricon: '688256.SS',
   canon: '7751.T',
-  cxmt: null,              // private
+  cxmt: '688825.SS',
   denso: '6902.T',
   dupont: 'DD',
   ebara: '6361.T',

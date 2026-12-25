@@ -1,7 +1,7 @@
 # Evidence coverage
 
-*Generated from the vault by `server/scripts/build-evidence-coverage.mjs`. Last generated: 2026-12-23.*
-*Model version: `sscim-model-v7.1-exposure-robustness` · snapshot date: 2026-12-04 · canonical specification: [MODEL_V7_SPEC.md](../MODEL_V7_SPEC.md).*
+*Generated from the vault by `server/scripts/build-evidence-coverage.mjs`. Last generated: 2026-12-25.*
+*Model version: `sscim-model-v7.1-exposure-robustness` · snapshot date: 2026-12-25 · canonical specification: [MODEL_V7_SPEC.md](../MODEL_V7_SPEC.md).*
 
 How much of this dataset carries a source, counted from
 `server/data/sscim.db` rather than asserted. The companion
@@ -26,13 +26,13 @@ A passing data audit means the records are *well-formed and internally
 consistent*. It is a structural audit. It is not factual validation, and
 this project does not claim otherwise.
 
-## Events — 192 records
+## Events — 201 records
 
 | Class | Count | Share | What the record carries |
 | --- | ---: | ---: | --- |
-| **URL recorded** | 45 | 23% | The event source field includes a URL. Availability and claim support require separate checks. |
+| **URL recorded** | 54 | 27% | The event source field includes a URL. Availability and claim support require separate checks. |
 | **Legal** | 2 | 1% | An exact *Federal Register* volume and page — complete by Chicago's convention for government material |
-| **Short** | 145 | 76% | Text citation. Additional SEC and Federal Register links appear separately on event profiles and in the source register. |
+| **Short** | 145 | 72% | Text citation. Additional SEC and Federal Register links appear separately on event profiles and in the source register. |
 | **Uncited** | 0 | 0% | No source recorded |
 
 See the [source register](SOURCE-REGISTER.md) for each entry, and for why a
@@ -47,7 +47,7 @@ Provenance is recorded per event, not implied by the source string.
 | **human** | 19 | A person approved it through the admin surface |
 | **automatic** | 1 | Automatic triage approved it unattended. The source line says so; no reviewer identity is invented |
 | **curated** | 147 | Hand-authored in the seed data, never in the review queue |
-| **ai** | 25 | AI source review of news announcements; not human-reviewed |
+| **ai** | 34 | AI source review of news announcements; not human-reviewed |
 | **legacy** | 0 | Predates the provenance column; how it was approved is not recorded |
 
 Automatic approval is **opt-in and off by default**

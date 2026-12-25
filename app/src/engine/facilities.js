@@ -32,12 +32,10 @@
        SAMPLE, not of world capacity, and is labelled that way everywhere.
      · Coverage is a curated sample. An empty radius means "no site in
        this sample", never "no site".
-     · A site inside a radius is a site that MIGHT be affected. Nothing
-       here models shaking intensity, building standards or fab
-       hardening. No hazard-specific distance attenuation is applied,
-       because the snapshot carries no hazard data that would support
-       one. A radius is a screening tool, not a damage estimate.
+     · A site inside a radius is a site that MIGHT be affected. Earthquake screens use an optional
+     intensity weighting. No screen estimates physical damage.
    ==================================================================== */
+import { BANDS, capacityAt, earthquakeBands, quakeLabel, shaking } from './earthquake.js';
 import { BASE_PARAMS } from './registry.js';
 
 export const EARTH_RADIUS_KM = 6371;
@@ -168,17 +166,45 @@ export function facilitiesWithin(FACILITIES, { lat, lng, radiusKm }) {
    in [0,1] by construction. This is the number that says whether this is
    "a plant went down" or "a third of this step's modeled footprint is in
    one valley". It is not capacity share and it is not physical damage. */
-export function hazardFootprint({ lat, lng, radiusKm }, layer) {
+export function hazardFootprint({ lat, lng, radiusKm, earthquake }, layer) {
+  const method = earthquake?.method ?? 'radial';
+  const grid = method === 'grid';
+  const bands = !earthquake || method === 'distance' ? null
+    : grid ? BANDS : earthquakeBands({ ...earthquake, lat, lng });
+  if (earthquake) radiusKm = grid ? 20020 : bands ? bands.at(-1)?.radiusKm ?? 0 : 300;
   const params = layer?.params ?? BASE_PARAMS;
-  const hits = facilitiesWithin(layer?.FACILITIES, { lat, lng, radiusKm });
+  let hits = facilitiesWithin(layer?.FACILITIES, { lat, lng, radiusKm });
+  if (earthquake) {
+    if (grid) {
+      hits = hits.filter(hit => {
+        const { facility } = hit;
+        const point = earthquake.map.samples[facility.id];
+        if (!point || point.lat !== facility.lat || point.lng !== facility.lng || point.mmi < 4) return false;
+        hit.mmi = point.mmi;
+        hit.band = bands.find(b => hit.mmi >= b.min);
+        return true;
+      });
+      // Used only for fitting the viewport. The sampled grid defines membership.
+      radiusKm = Math.ceil(hits.at(-1)?.distanceKm || 0);
+    }
+    for (const hit of hits) {
+      if (bands && !grid) {
+        hit.band = bands.find(b => hit.distanceKm <= b.radiusKm);
+        Object.assign(hit, shaking(earthquake, hit.distanceKm));
+      }
+      hit.capacity = siteWeight(hit.facility, params) > 0
+        ? capacityAt(earthquake, hit.facility, hit.band) : { pct: null, basis: 'No active output' };
+    }
+  }
   const stageWeightInside = {};
   const countries = new Set();
   const companies = new Set();
 
-  hits.forEach(({ facility }) => {
+  hits.forEach(({ facility, capacity }) => {
     countries.add(facility.country);
     companies.add(facility.company);
-    const w = siteWeight(facility, params);
+    if (capacity && capacity.pct == null) return;
+    const w = siteWeight(facility, params) * (capacity ? 1 - capacity.pct / 100 : 1);
     (facility.stages || []).forEach((sid) => {
       stageWeightInside[sid] = (stageWeightInside[sid] ?? 0) + w;
     });
@@ -192,7 +218,7 @@ export function hazardFootprint({ lat, lng, radiusKm }, layer) {
         exposure: total ? inside / total : 0,
         insideWeight: inside,
         totalWeight: total,
-        sites: hits.filter((h) => (h.facility.stages || []).includes(stageId)).map((h) => h.facility.id),
+        sites: hits.filter((h) => (!h.capacity || (h.capacity.pct != null && h.capacity.pct < 100)) && (h.facility.stages || []).includes(stageId)).map((h) => h.facility.id),
       };
     })
     // A zero-weight stage (every site inside is idle or under construction)
@@ -202,6 +228,7 @@ export function hazardFootprint({ lat, lng, radiusKm }, layer) {
 
   return {
     center: { lat, lng },
+    ...(earthquake ? { bands, earthquake } : {}),
     radiusKm,
     hits,
     stages,
@@ -241,8 +268,11 @@ export function footprintToHazardScenario(footprint, { severity = 6 } = {}) {
 
   return {
     id: 'hazard',
-    name: `Hazard at ${footprint.center.lat.toFixed(1)}°, ${footprint.center.lng.toFixed(1)}°`,
-    desc: `Simulated severity-${sev} hazard within ${footprint.radiusKm} km of ${footprint.center.lat.toFixed(2)}°, ${footprint.center.lng.toFixed(2)}°, `
+    name: `${footprint.earthquake ? `${quakeLabel(footprint.earthquake)} · day ${footprint.earthquake.day ?? 7}` : 'Hazard'} at ${footprint.center.lat.toFixed(1)}°, ${footprint.center.lng.toFixed(1)}°`,
+    desc: footprint.earthquake
+      ? `Simulated day ${footprint.earthquake.day ?? 7} · ${quakeLabel(footprint.earthquake)} ${footprint.earthquake.record?.place || ''} · ${sites} screened sites. `
+        + `Stage loss from assessed sites only, by model weight (${top}). Severity ${sev}/10. Unknown capacity is excluded. This is a scenario on the current inventory.`
+      : `Simulated severity-${sev} hazard within ${+footprint.radiusKm.toFixed(2)} km of ${footprint.center.lat.toFixed(2)}°, ${footprint.center.lng.toFixed(2)}°, `
       + `covering ${sites} modeled site${sites === 1 ? '' : 's'}. Each of the ${stages.length} touched stage${stages.length === 1 ? '' : 's'} is shocked `
       + `in proportion to its modeled facility footprint inside the radius (largest: ${top}); ${material} `
       + `exceed${material === 1 ? 's' : ''} the ${Math.round(DISPLAY_EXPOSURE_THRESHOLD * 100)}% display threshold. `
@@ -260,7 +290,7 @@ export function footprintToHazardScenario(footprint, { severity = 6 } = {}) {
          persistence with no recorded restart schedule. */
       model: {
         exposure,
-        exposureBasis: 'Derived continuously from the modeled facility footprint inside the hazard radius — the share of each stage’s modeled site weight that sits inside.',
+        exposureBasis: footprint.earthquake ? 'Sum of assessed site weights times unavailable fractions, divided by total modeled stage weight.' : 'Derived continuously from the modeled facility footprint inside the hazard radius — the share of each stage’s modeled site weight that sits inside.',
         profile: { kind: 'acute_exponential' },
         profileBasis: 'A hypothesised hazard as of the evaluation date, with no recorded staged restart, so the acute exponential profile applies.',
       },

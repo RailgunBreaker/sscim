@@ -1,6 +1,6 @@
 # Source register
 
-*Generated from the vault by `server/scripts/build-source-register.mjs`. Last generated: 2026-12-23.*
+*Generated from the vault by `server/scripts/build-source-register.mjs`. Last generated: 2026-12-25.*
 
 Every source behind every event, facility and evidence note in
 `server/data/sscim.db`, in Chicago bibliography style, alphabetised within
@@ -16,8 +16,8 @@ reviewed. Four classes, counted rather than blurred together:
 | **Resolved** | 43 | Looked up against the *Federal Register* or SEC EDGAR and tied to the document by an exact identifier: real title, issuer, locator, date and permanent URL |
 | **Full** | 20 | Title, publisher, date and URL — captured automatically at review and assembled into a complete entry |
 | **Legal** | 0 | Issuing body and an exact *Federal Register* volume and page. Complete by Chicago's convention for government material |
-| **Short** | 132 | Issuing body, document type and date only. Hand-curated historical records for which no published document was found |
-| Total | 195 | across 192 event(s); every event carries a source |
+| **Short** | 141 | Issuing body, document type and date only. Hand-curated historical records for which no published document was found |
+| Total | 204 | across 201 event(s); every event carries a source |
 
 **No entry is padded out.** A short entry stays short rather than acquiring
 an invented title, author or page number to look like the others. Inventing
@@ -74,7 +74,7 @@ they surface is a candidate until a person approves it.
 
 ## 2. Event sources
 
-The 195 sources behind the dated events, grouped by issuing body and
+The 204 sources behind the dated events, grouped by issuing body and
 alphabetised. The bracketed date is the event the source supports.
 
 ### Company disclosures, filings and announcements
@@ -104,7 +104,9 @@ alphabetised. The bracketed date is the event the source supports.
 - Executive Office of the President, PCAST (Jan 2017). *(short entry)* [event: 2017-01-06]
 - GlobalFoundries announcement; AMD foundry transition disclosures. August 27, 2018. *(short entry)* [event: 2018-08-27]
 - https://www.bis.gov/media/documents/faq-12.1.2026.pdf - AI source review; not human-reviewed. December 1, 2026. *(short entry)* [event: 2026-12-01]
+- https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports - AI source review; not human-reviewed. December 9, 2026. *(short entry)* [event: 2026-12-09]
 - https://www.semiconductors.org/?p=32008 - AI source review; not human-reviewed. November 19, 2026. *(short entry)* [event: 2026-11-19]
+- https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/ - AI source review; not human-reviewed. December 4, 2026. *(short entry)* [event: 2026-12-04]
 - https://www.semiconductors.org/sia-applauds-congressional-passage-of-bipartisan-permitting-reform-legislation/ - AI source review; not human-reviewed. December 2, 2026. *(short entry)* [event: 2026-12-02]
 - https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027 - AI source review; not human-reviewed. December 1, 2026. *(short entry)* [event: 2026-12-01]
 - Intel announcement (Jan 21, 2022). *(short entry)* [event: 2022-01-21]
@@ -234,21 +236,28 @@ alphabetised. The bracketed date is the event the source supports.
 - electronicsweekly.com. "TSMC Fab 20 running 20k 2nm wpm." July 29, 2026. https://www.electronicsweekly.com/?p=903469. Accessed 2026-12-04. [event: 2026-07-29]
 - https://cryptobriefing.com/alibaba-tencent-baidu-byd-us-chip-applications/ - AI source review; not human-reviewed. November 18, 2026. *(short entry)* [event: 2026-11-18]
 - https://finance.biggo.com/news/93a8feda-f6ea-40e1-b9b4-f8aa3528fc17 - AI source review; not human-reviewed. November 20, 2026. *(short entry)* [event: 2026-11-20]
+- https://gf.com/news-and-events/news/globalfoundries-and-u-s-department-of-commerce-finalize-300-million-rd-award-to-advance-american-silicon-photonics-leadership/ - AI source review; not human-reviewed. December 9, 2026. *(short entry)* [event: 2026-12-09]
 - https://gf.com/news-and-events/news/globalfoundries-reaches-agreement-to-establish-us-based-supply-of-silicon-interposers-for-advanced-ai-packaging/ - AI source review; not human-reviewed. October 8, 2026. *(short entry)* [event: 2026-10-08]
 - https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction - AI source review; not human-reviewed. December 1, 2026. *(short entry)* [event: 2026-12-01]
 - https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf - AI source review; not human-reviewed. October 15, 2026. *(short entry)* [event: 2026-10-15]
 - https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx - AI source review; not human-reviewed. September 30, 2026. *(short entry)* [event: 2026-09-30]
+- https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx - AI source review; not human-reviewed. December 17, 2026. *(short entry)* [event: 2026-12-17]
 - https://longbridge.com/en/news/305894260 - AI source review; not human-reviewed. November 17, 2026. *(short entry)* [event: 2026-11-17]
+- https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory - AI source review; not human-reviewed. December 22, 2026. *(short entry)* [event: 2026-12-22]
 - https://news.samsung.com/global/samsung-electronics-announces-earnings-guidance-for-third-quarter-2026 - AI source review; not human-reviewed. October 8, 2026. *(short entry)* [event: 2026-10-08]
 - https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs - AI source review; not human-reviewed. November 30, 2026. *(short entry)* [event: 2026-11-30]
 - https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director - AI source review; not human-reviewed. November 23, 2026. *(short entry)* [event: 2026-11-23]
 - https://pr.tsmc.com/english/news/3340 - AI source review; not human-reviewed. September 10, 2026. *(short entry)* [event: 2026-09-10]
 - https://pr.tsmc.com/english/news/3343 - AI source review; not human-reviewed. October 8, 2026. *(short entry)* [event: 2026-10-08]
+- https://pr.tsmc.com/english/news/3358 - AI source review; not human-reviewed. December 4, 2026. *(short entry)* [event: 2026-12-04]
+- https://pr.tsmc.com/english/news/3361 - AI source review; not human-reviewed. December 10, 2026. *(short entry)* [event: 2026-12-10]
 - https://trendspider.com/blog/nvidia-nvda-q3-fy2027-earnings-beat-jensen-huang-exit/ - AI source review; not human-reviewed. November 12, 2026. *(short entry)* [event: 2026-11-12]
 - https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip - AI source review; not human-reviewed. December 1, 2026. *(short entry)* [event: 2026-12-01]
 - https://www.analog.com/en/newsroom/press-releases/2026/11-24-26-adi-reports-record-4th-qtr-and-fiscal-2026-financial-results.html - AI source review; not human-reviewed. November 24, 2026. *(short entry)* [event: 2026-11-24]
 - https://www.guru3d.com/story/dram-and-nand-contract-prices-forecast-to-rise-as-much-as-in-q4-2026/ - AI source review; not human-reviewed. October 20, 2026. *(short entry)* [event: 2026-10-20]
+- https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts - AI source review; not human-reviewed. December 14, 2026. *(short entry)* [event: 2026-12-14]
 - https://www.nxp.com/company/about-nxp/newsroom/NW-VSMC-V4 - AI source review; not human-reviewed. September 28, 2026. *(short entry)* [event: 2026-09-28]
+- https://www.renesas.com/en/about/newsroom/renesas-and-sharp-enter-agreement-renesas-acquire-sharp-s-kameyama-plant-no-2-and-begin-exploring - AI source review; not human-reviewed. December 15, 2026. *(short entry)* [event: 2026-12-15]
 - https://www.sidley.com/en/insights/newsupdates/2026/11/new-export-controls-on-advanced-chips-close-remote-compute-access-loopholes-five-key-takeaways - AI source review; not human-reviewed. November 19, 2026. *(short entry)* [event: 2026-11-19]
 - https://www.taiwannews.com.tw/news/6478978 - AI source review; not human-reviewed. November 20, 2026. *(short entry)* [event: 2026-11-20]
 - https://www.techtimes.com/articles/330982/20261118/beijing-calls-us-chip-export-rule-economic-coercion-malaysia-tells-data-centers-comply.htm - AI source review; not human-reviewed. November 18, 2026. *(short entry)* [event: 2026-11-18]

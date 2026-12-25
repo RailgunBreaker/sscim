@@ -71,7 +71,7 @@ export function LensControl() {
   );
 }
 
-export default function LensBar({ scenarioName }) {
+export default function LensBar({ scenarioName, onWorkspace }) {
   const { data, engine } = useVault();
   const { state, setLens, clear, back, lensAvailable, setViewMode } = useInteraction();
   const { lens, selected, history, scenarioActive, viewMode } = state;
@@ -100,7 +100,7 @@ export default function LensBar({ scenarioName }) {
         label="Workspace"
         options={WORKSPACES.map((w) => ({ value: w.value, label: w.label, icon: w.icon, title: w.title }))}
         value={workspace}
-        onChange={(v) => setViewMode(v)}
+        onChange={(v) => { setViewMode(v); onWorkspace?.(); }}
       />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: space.sm, minWidth: 0 }}>

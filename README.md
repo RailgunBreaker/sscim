@@ -5,9 +5,9 @@
 
 # SSCIM — Semiconductor Supply Chain Intelligence Map
 
-Restored to the September 4 research structure on October 14, 2026, with a
-selected news catch-up through that date. The custom evidence collector is
-retired for this checkout. See [restore notes](docs/RESTORE_2026-10-14.md).
+[**December 25, 2026 update**](docs/UPDATE_2026-12-25.md) · Company profiles,
+financial statements, earthquake screening, tablet improvements and the
+refreshed chain index. [Previous update](docs/RESTORE_2026-10-14.md).
 
 An explainable research tool for tracing how a semiconductor disruption moves
 through a modeled supply chain. Pick a plant, an event, a stage or a country,
@@ -36,6 +36,14 @@ fitted to nothing.
 ---
 
 ## What it does
+
+- **Earthquake screening** — choose Map → Earthquake to search USGS history,
+  inspect semiconductor operator reports or screen a custom epicentre.
+  Compare site capacity by day and test recovery scenarios. See the
+  [research and worked example](docs/EARTHQUAKE_SCREENING.md).
+- **Issuer financials** — annual and quarterly statements in company
+  profiles, with period-end price-to-book where available. See
+  [collection, coverage and limitations](docs/FINANCIALS.md).
 
 - **Facility Playground** — pick one of 275 named plants and trace the modeled
   network around it: suppliers left, customers right, one hop or three or
@@ -156,6 +164,9 @@ npm run dev              # http://localhost:8787 — also serves a status consol
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the vault API |
+| `npm run earthquakes` | Refresh worldwide USGS M5+ earthquake history and the operator report index |
+| `npm run shakemaps` | Refresh USGS intensity data at current facilities for the documented cases |
+| `npm run financials` | Refresh the static company statement dataset from Yahoo Finance |
 | `npm run pipeline` | Ingest → draft → triage → queue (add `--dry-run` to preview) |
 | `npm run review` | Review the candidate queue from the terminal |
 | `npm run sources` | Regenerate the source register and the evidence-coverage report |

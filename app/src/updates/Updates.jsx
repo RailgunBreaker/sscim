@@ -157,6 +157,7 @@ export default function Updates() {
                     </div>
                     <h2>{rel.title}</h2>
                     <p className="relled">{rel.lede}</p>
+                    {rel.report && <p><a href={rel.report}>Read the full update →</a></p>}
 
                     {shown.length ? (
                       <ul className="changes">

@@ -26,10 +26,17 @@ interface already supports it.
 
 ## Release history
 
-A dated, public version of this history — with the limits of each capability
-stated alongside it — is published at [updates.html](../updates.html). Both are
-generated from the same entries in `app/src/data/releases.js`, so the page and
-this document cannot drift apart.
+The [public updates page](../updates.html) presents the entries in
+`app/src/data/releases.js`. The reports below give the supporting detail.
+
+### December 25, 2026 · Company profiles and earthquake screening
+
+The [December report](UPDATE_2026-12-25.md) covers the work since the
+[October 14 restore](RESTORE_2026-10-14.md). The dashboard now connects
+528 company profiles to supplier evidence and links 343 profiles to issuer
+financials. The map lets readers screen 275 facilities against historical
+shaking and explore temporary capacity assumptions. The news review brought
+the feed to 201 records. The baseline model remains at v7.1.
 
 ### Live-first release — delivered, current as of 22 August 2026
 

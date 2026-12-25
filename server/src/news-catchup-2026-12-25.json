@@ -1,0 +1,83 @@
+[
+  {
+    "id": "n261204_tsmc_arizona_5",
+    "date": "2026-12-04",
+    "title": "TSMC breaks ground on its fifth Arizona fab",
+    "summary": "TSMC held the groundbreaking in Phoenix and dedicated its expanded South Campus. The fifth fab is a construction milestone. The announcement does not count it as operating capacity.",
+    "source": "https://pr.tsmc.com/english/news/3358",
+    "stages": ["adv_fab"],
+    "countries": ["us", "tw"]
+  },
+  {
+    "id": "n261204_sia_october_sales",
+    "date": "2026-12-04",
+    "title": "SIA reports $182.7 billion in October chip sales",
+    "summary": "The Semiconductor Industry Association reported a 5.9% increase from September in worldwide chip sales. The WSTS series uses a three-month moving average. It measures sales value across the industry.",
+    "source": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+    "stages": ["logic_ai", "analog", "memory_fab"],
+    "countries": []
+  },
+  {
+    "id": "n261209_semi_equipment",
+    "date": "2026-12-09",
+    "title": "SEMI raises its 2026 wafer fab equipment forecast",
+    "summary": "SEMI now expects wafer fab equipment sales of $156.7 billion in 2026, up from its $143.9 billion midyear forecast. Its estimate for all manufacturing equipment, including test and packaging, is $182 billion.",
+    "source": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports",
+    "stages": ["litho", "depo", "etch", "metro", "adv_pkg", "osat"],
+    "countries": []
+  },
+  {
+    "id": "n261209_gf_photonics",
+    "date": "2026-12-09",
+    "title": "GlobalFoundries finalizes $300 million US photonics research award",
+    "summary": "The agreement with the US Department of Commerce funds a photonics technology center. GlobalFoundries plans to develop silicon photonics and packaging methods for integrating optical connections with processors.",
+    "source": "https://gf.com/news-and-events/news/globalfoundries-and-u-s-department-of-commerce-finalize-300-million-rd-award-to-advance-american-silicon-photonics-leadership/",
+    "stages": ["research", "adv_pkg"],
+    "countries": ["us"]
+  },
+  {
+    "id": "n261210_tsmc_november",
+    "date": "2026-12-10",
+    "title": "TSMC reports NT$561.91 billion in November revenue",
+    "summary": "TSMC reported consolidated revenue down 4.3% from October and up 63.5% from November 2025. The monthly disclosure gives no breakdown of wafer output by fab.",
+    "source": "https://pr.tsmc.com/english/news/3361",
+    "stages": ["adv_fab", "mature_fab"],
+    "countries": ["tw"]
+  },
+  {
+    "id": "n261214_imec_high_na",
+    "date": "2026-12-14",
+    "title": "Imec, Samsung and ASML print curved metal patterns at 18 nm pitch",
+    "summary": "The research partners used a single high-NA EUV exposure to print curved interconnect layouts and reported electrically functional test lines at 18 nm pitch. The tests concern line structures and do not establish full-chip production yield.",
+    "source": "https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts",
+    "stages": ["research", "litho", "adv_fab"],
+    "countries": ["be", "kr", "nl"]
+  },
+  {
+    "id": "n261215_renesas_kameyama",
+    "date": "2026-12-15",
+    "title": "Renesas agrees to buy Sharp’s Kameyama Plant No. 2 for power chips",
+    "summary": "Renesas plans to convert an LCD panel site in Japan to semiconductor manufacturing. The transfer is scheduled for April 9, 2027. Cleanroom upgrades, equipment installation and certification must follow before volume production can begin.",
+    "source": "https://www.renesas.com/en/about/newsroom/renesas-and-sharp-enter-agreement-renesas-acquire-sharp-s-kameyama-plant-no-2-and-begin-exploring",
+    "stages": ["mature_fab", "analog"],
+    "countries": ["jp"]
+  },
+  {
+    "id": "n261217_micron_fq127",
+    "date": "2026-12-17",
+    "title": "Micron reports $63.61 billion in fiscal first-quarter revenue",
+    "summary": "Micron reported $63.61 billion in revenue for the quarter ended December 3, up from $54.23 billion in the prior quarter. It also described US manufacturing investments, including an advanced packaging facility in Marcy, New York.",
+    "source": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+    "stages": ["memory_fab", "adv_pkg"],
+    "countries": ["us"]
+  },
+  {
+    "id": "n261222_samsung_socamm2",
+    "date": "2026-12-22",
+    "title": "Samsung details its LPDDR5X SOCAMM2 module for AI servers",
+    "summary": "Samsung described how its compact server module uses low-power memory developed for mobile devices. The design targets server power consumption and board space. The company did not provide shipment volumes in the interview.",
+    "source": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory",
+    "stages": ["memory_fab", "systems", "m_ai"],
+    "countries": ["kr"]
+  }
+]

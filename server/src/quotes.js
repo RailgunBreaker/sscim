@@ -16,35 +16,15 @@
 import { db } from './db.js';
 import { COMPANY_TICKERS } from './tickers.js';
 
-const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' };
+import { yahooSession, fetchBatch, fetchMarketData, UA } from './market-data.js';
 
 /* How old stored quotes may be before an API read triggers a refresh, and the
    floor between refresh attempts. The floor matters most when the upstream is
    failing: without it every request would retry a broken handshake. */
 export const STALE_AFTER_MS = 15 * 60 * 1000;
 const MIN_REFRESH_INTERVAL_MS = 60 * 1000;
-const fetchMarketData = (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(12_000) });
-
 let lastAttempt = 0;
 let inFlight = null;
-
-async function yahooSession() {
-  const r = await fetchMarketData('https://fc.yahoo.com', { headers: UA, redirect: 'manual' }).catch((e) => e);
-  const cookie = (r.headers?.get?.('set-cookie') || '').split(';')[0];
-  if (!cookie) throw new Error('No Yahoo session cookie');
-  const cr = await fetchMarketData('https://query1.finance.yahoo.com/v1/test/getcrumb', { headers: { ...UA, cookie } });
-  const crumb = (await cr.text()).trim();
-  if (!cr.ok || !crumb || crumb.includes('{')) throw new Error(`No crumb (HTTP ${cr.status})`);
-  return { cookie, crumb };
-}
-
-async function fetchBatch(symbols, { cookie, crumb }) {
-  const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbols.join(','))}&crumb=${encodeURIComponent(crumb)}`;
-  const r = await fetchMarketData(url, { headers: { ...UA, cookie } });
-  if (!r.ok) throw new Error(`Quote request failed: HTTP ${r.status}`);
-  const j = await r.json();
-  return j.quoteResponse?.result ?? [];
-}
 
 /* ISO timestamp of the freshest stored quote, or null when the table is empty. */
 export function quotesAsOf() {

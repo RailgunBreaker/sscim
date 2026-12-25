@@ -82,7 +82,15 @@ const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + SHELL_CSS + `
     .dash-hide-xs { display: none; }
     .search-kbd { display: none !important; }
   }
-  @media (max-width: 900px) { .kpi-strip { grid-template-columns: minmax(0, 1fr) !important; } }
+  @media (min-width: 700px) and (max-width: 1079px) {
+    .dash-actions { flex-basis: 100%; flex-wrap: nowrap; }
+    .dash-search-wrap { flex: 1 1 160px !important; }
+    .kpi-strip { grid-template-columns: minmax(0, 1fr) auto !important; gap: 8px !important; }
+    .kpi-strip > :nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+    .map-tools { gap: 6px !important; }
+    .map-tools h3 { flex-basis: 100%; }
+  }
+  @media (max-width: 699px) { .kpi-strip { grid-template-columns: minmax(0, 1fr) !important; } }
   .dash-search:focus { border-color: ${C.copper} !important; box-shadow: 0 0 0 4px rgba(127,163,216,.14); }
   .dash-search::placeholder { color: ${C.faint}; }
   .pane-card > div:first-child h2 { letter-spacing: -.01em; }
@@ -94,6 +102,15 @@ const GLOBAL_STYLE = BASE_CSS + FOOT_CSS + SHELL_CSS + `
   .sscim-map .leaflet-control-zoom a:last-child { border-bottom: 0 !important; }
   .sscim-map .leaflet-control-zoom a:hover { background: ${C.panel} !important; color: ${C.copper} !important; }
   .map-float { position: absolute; z-index: 500; background: rgba(21,24,27,.86); border: 1px solid ${C.line}; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  @media (pointer: coarse) {
+    .map-tools button, .hazard-panel button, .quake-form button, .quake-form input,
+    .financials button, .financials select { min-height: 44px !important; }
+    .map-tools button { min-width: 44px; }
+    .sscim-map .leaflet-control-zoom a { width: 42px !important; height: 42px !important; line-height: 42px !important; }
+    .map-shell .map-float { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .financials select, .quake-form select, .hazard-panel select, .hazard-panel input[type="number"] { min-height: 44px; font-size: 16px !important; }
+    .financials summary, .hazard-panel summary { min-height: 44px; padding-block: 10px; }
+  }
   .map-shell.full { position: fixed !important; inset: 12px; z-index: 1250; background: ${C.bg}; border-radius: 14px; padding: 10px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6); }
   .map-shell.full .sscim-map { height: calc(100vh - 44px) !important; }
   .sscim-map .osm-soft { filter: brightness(.78) invert(1) contrast(1.06) hue-rotate(185deg) saturate(.22); }
@@ -233,7 +250,7 @@ function DashboardBody() {
     if (state.publicNetworkRequest) setTab('intel');
   }, [state.publicNetworkRequest]);
   const [feedTab, setFeedTab] = useState("events");
-  const [wide, setWide] = useState(true);
+  const [wide, setWide] = useState(() => window.matchMedia("(min-width: 1080px)").matches);
   const [showBriefing, setShowBriefing] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const [lang, setLang] = useState("en");
@@ -253,6 +270,16 @@ function DashboardBody() {
                   is a bounded one you place yourself. */
   const [asOfDaysAgo, setAsOfDaysAgo] = useState(0);
   const [hazard, setHazard] = useState(null);
+  // Preserve the screen across tab changes and tablet rotations.
+  const [screen, setScreen] = useState(null);
+  const [severity, setSeverity] = useState(6);
+  const mapProps = {
+    screen, severity, setSeverity, onApplyHazard: setHazard,
+    onScreenChange: next => { setScreen(next); setHazard(null); },
+  };
+  useEffect(() => {
+    if (state.selected?.type === 'company' || (state.selected?.type === 'facility' && state.viewMode !== 'playground')) setTab('intel');
+  }, [state.selected?.type, state.selected?.id]);
 
   /* ---- the desktop frame's own state ----
      Which list view is open beside the workspaces, and the details panel:
@@ -370,7 +397,7 @@ function DashboardBody() {
 
   const displayModel = model;
 
-  const resetScenario = () => setHazard(null);
+  const resetScenario = () => { setHazard(null); setScreen(null); };
 
   // URL state (§12): a lens the URL asked for can only be applied AFTER the
   // hazard-sync effect below has run (an active hazard forces the Δ lens);
@@ -521,7 +548,7 @@ function DashboardBody() {
 
   // Layer-1 content follows the view mode (§9): the world map, or the
   // full-width facility network.
-  const mapPane = <OsmMap model={displayModel} hl={hl} onApplyHazard={setHazard} />;
+  const mapPane = <OsmMap model={displayModel} hl={hl} {...mapProps} />;
   /* THE NETWORK PANE IS GONE FROM LAYER 1, and nothing replaced it.
 
      It held the public supplier network: firm-to-firm relationships, each
@@ -604,7 +631,7 @@ function DashboardBody() {
                 </div>
                 <div className="ov-grid">
                   <Pane id="pane-map" highlight={tourTarget === "pane-map"} title="World map" headless>
-                    <OsmMap model={displayModel} hl={hl} onApplyHazard={setHazard} countries={false} shell />
+                    <OsmMap model={displayModel} hl={hl} {...mapProps} countries={false} shell />
                   </Pane>
                   <Pane id="pane-flow" highlight={tourTarget === "pane-flow"} title="Industry flow" hint="Select a stage to open its subsection">
                     <FlowGraph sel={sel} setSel={setSel} hl={hl} model={displayModel} scenarioActive={model.scenarioActive} />
@@ -692,7 +719,7 @@ function DashboardBody() {
       <LiveBar model={model} whatChanged={whatChanged} hazard={scenario} onClearHazard={resetScenario} source={source} />
       <TimeMachine asOfDaysAgo={asOfDaysAgo} setAsOfDaysAgo={setAsOfDaysAgo} setSel={setSel}
         selectedId={sel.type === 'event' ? sel.id : null} />
-      <LensBar scenarioName={scenario?.name} />
+      <LensBar scenarioName={scenario?.name} onWorkspace={() => setTab('map')} />
 
       <div style={{ padding: '0 16px 12px' }}><TabBar panes={panes} tab={tab} setTab={setTab} /></div>
 

@@ -25,6 +25,23 @@
 
 export const RELEASES = [
   {
+    id: 'company-earthquake-2026-12-25',
+    date: '2026-12-25',
+    version: 'Progress report',
+    title: 'Company profiles, earthquake screening and the December index',
+    lede: 'Since October 14, you can trace a supplier to its plants, read the listed group’s accounts and check which sites experienced shaking during a past earthquake.',
+    report: 'docs/UPDATE_2026-12-25.md.html',
+    changes: [
+      { kind: 'added', text: 'Explore 739 documented relationships across 528 company profiles. All 109 modeled companies have a connection. Follow suppliers or customers up to three levels and open the source behind a link.' },
+      { kind: 'added', text: 'Compare annual and quarterly statements, EBITDA, revenue and price to book alongside price charts. The December 24 snapshot links 343 profiles to 340 listed issuers.' },
+      { kind: 'added', text: 'Search 107,589 USGS earthquakes of magnitude 5 or greater. Nine cases pair ShakeMap estimates with operator reports. Custom scenarios let you vary the assumed capacity remaining by shaking intensity or by site.' },
+      { kind: 'changed', text: 'The redesigned desktop dashboard keeps details beside the charts. Touch controls are larger, and rotating a tablet preserves the earthquake screen.' },
+      { kind: 'fixed', text: 'Narrow screens skip the unused desktop map at startup. The dashboard can fall back to its dated snapshot when the API stalls.' },
+      { kind: 'data', text: 'Nine announcements bring the feed to 201 events. The chain index eased from 5.415 on December 4 to 5.363 on December 25 as existing effects decayed. The new announcements carry no score.' },
+    ],
+    limits: 'Company accounts describe the reporting group. The earthquake screen uses today’s facilities, and the historical catalogue is uneven. Assumed capacity percentages are for testing scenarios. Only dated operator reports describe observed recovery.',
+  },
+  {
     id: 'research-restore-2026-10-14',
     date: '2026-10-14',
     version: 'v0.7.1',

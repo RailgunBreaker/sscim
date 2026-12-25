@@ -292,6 +292,31 @@ press coverage, and TSMC's Arizona Phase 5 groundbreaking, scheduled for
 December 4 local time and so not yet held. SIA's October sales figures had
 not been published.
 
+### December 25, 2026 source review
+
+The [December report](UPDATE_2026-12-25.md#december-source-review) links the
+nine primary sources. The window includes December 4 because the Arizona fab
+groundbreaking and SIA sales figures appeared after that day's JST review.
+The latest selected publication is December 22.
+
+To reproduce the update from the December 4 database, run the following
+commands in `server/`. The import advances the snapshot date once.
+
+```powershell
+node scripts/apply-news.mjs --as-of 2026-12-25 --since 2026-12-03
+npm run sources
+cd ../app
+npm run snapshot
+npm run recovery
+npm run docs:generate
+```
+
+Copy the date, base index and Part B assumption envelope from
+`validation-results.json` into the synthetic recovery report and run
+`npm run verify`. With or without the nine new records, the December 25
+baseline rounds to 5.363259. The audit counts 201 records, 194 incidents
+and 75 scored incidents.
+
 ## Reviewing candidates
 
 Candidates arrive from the ingest feeds and wait for a human. Either interface works:

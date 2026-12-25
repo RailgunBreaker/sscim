@@ -4,6 +4,8 @@ SSCIM is an explainable research tool for exploring how a semiconductor disrupti
 
 **SSCIM is not** a live trading signal, a prediction engine, a measured trade-flow model, or investment advice.
 
+[**December 25 progress report**](UPDATE_2026-12-25.md) covers the changes since October 14, including [financial statements](FINANCIALS.md), [earthquake screening](EARTHQUAKE_SCREENING.md) and the latest news and index review.
+
 ## Public supplier network
 
 The [Network guide](PUBLIC_SUPPLIER_NETWORK.md) covers the current company graph, profiles for every registry firm, the fixed 109-company tracking scope, levels 1-3, citation paths and drag animation. Coverage gaps are shown explicitly.
